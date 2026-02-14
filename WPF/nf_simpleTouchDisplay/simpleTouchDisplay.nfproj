@@ -30,6 +30,7 @@
     <Compile Include="TouchButton.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="packages.config" />
     <None Include="Resources\small.tinyfnt" />
   </ItemGroup>
   <ItemGroup>
@@ -42,13 +43,17 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\nanoframework\CoreLibrary\nanoFramework.CoreLibrary\CoreLibrary.nfproj" />
-    <ProjectReference Include="..\..\..\nanoframework\nanoFramework.ResourceManager\nanoFramework.ResourceManager\nanoFramework.ResourceManager.nfproj" />
-    <ProjectReference Include="..\..\..\nanoframework\nanoFramework.Runtime.Events\nanoFramework.Runtime.Events\nanoFramework.Runtime.Events.nfproj" />
-    <ProjectReference Include="..\..\..\nanoframework\nanoFramework.Runtime.Native\nanoFramework.Runtime.Native\nanoFramework.Runtime.Native.nfproj" />
-    <ProjectReference Include="..\..\..\nanoframework\System.Collections\nanoFramework.System.Collections\nanoFramework.System.Collections.nfproj" />
-    <ProjectReference Include="..\..\nanoFramework.Graphics\nanoFramework.Graphics.Core\nanoFramework.Graphics.Core.nfproj" />
-    <ProjectReference Include="..\..\nanoFramework.Graphics\nanoFramework.Graphics\nanoFramework.Graphics.nfproj" />
+    <Reference Include="mscorlib">
+      <HintPath>..\..\packages\nanoFramework.CoreLibrary.1.17.11\lib\mscorlib.dll</HintPath>
+    </Reference>
+    <Reference Include="nanoFramework.ResourceManager">
+      <HintPath>..\..\packages\nanoFramework.ResourceManager.1.2.32\lib\nanoFramework.ResourceManager.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\nanoframework\nanoFramework.Runtime.Events\nanoFramework.Runtime.Events\nanoFramework.Runtime.Events.nfproj" />
+    <ProjectReference Include="..\..\..\nanoFramework.Graphics\nanoFramework.Graphics.Core\nanoFramework.Graphics.Core.nfproj" />
+    <ProjectReference Include="..\..\..\nanoFramework.Graphics\nanoFramework.Graphics\nanoFramework.Graphics.nfproj" />
   </ItemGroup>
   <Import Project="$(NanoFrameworkProjectSystemPath)NFProjectSystem.CSharp.targets" Condition="Exists('$(NanoFrameworkProjectSystemPath)NFProjectSystem.CSharp.targets')" />
   <ProjectExtensions>

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Colours
+namespace GraphicsPrimitiveTest
 {
     internal class EllipseTests
     {

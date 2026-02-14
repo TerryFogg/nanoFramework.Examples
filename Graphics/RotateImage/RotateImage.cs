@@ -58,20 +58,21 @@ namespace nf_RotateImage
                         InformationBar.DrawInformationBar(fullScreenBitmap, DisplayFont, InfoBarPosition.bottom, $"Rotate Image degrees {degreesIncrement:D3}");
                         fullScreenBitmap.Flush();
 
-                        if (iCounter < 50)
-                        {
-                            degreesIncrement += dynamicIncrease;
-                        }
-                        else if (iCounter == 50)
-                        {
-                            degreesIncrement = 0;
-                            dynamicIncrease = 1;
-                        }
-                        else
-                        {
-                            degreesIncrement -= dynamicIncrease;
-                        }
+                        //if (iCounter < 50)
+                        //{
+                        //    degreesIncrement += dynamicIncrease;
+                        //}
+                        //else if (iCounter == 50)
+                        //{
+                        //    degreesIncrement = 0;
+                        //    dynamicIncrease = 1;
+                        //}
+                        //else
+                        //{
+                        //    degreesIncrement -= dynamicIncrease;
+                        //}
                         dynamicIncrease += 1;
+                        degreesIncrement+=2;
                     }
                 }
             }

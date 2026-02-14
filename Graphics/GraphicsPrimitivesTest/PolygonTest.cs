@@ -4,7 +4,8 @@ using nanoFramework.UI;
 using System;
 using System.Drawing;
 using System.Threading;
-namespace Colours
+
+namespace GraphicsPrimitiveTest
 {
     internal class PolygonTest
     {

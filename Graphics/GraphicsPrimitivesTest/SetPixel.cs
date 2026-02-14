@@ -2,7 +2,7 @@
 using System.Drawing;
 using nanoFramework.UI;
 
-namespace Colours
+namespace GraphicsPrimitiveTest
 {
     internal class SetPixel
     {

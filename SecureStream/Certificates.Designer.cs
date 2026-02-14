@@ -8,41 +8,33 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace TouchExample1
+namespace SecureStream
 {
     
-    internal partial class Resources
+    internal partial class Certificates
     {
         private static System.Resources.ResourceManager manager;
         internal static System.Resources.ResourceManager ResourceManager
         {
             get
             {
-                if ((Resources.manager == null))
+                if ((Certificates.manager == null))
                 {
-                    Resources.manager = new System.Resources.ResourceManager("TouchExample1.Resources", typeof(Resources).Assembly);
+                    Certificates.manager = new System.Resources.ResourceManager("SecureServer.Certificates", typeof(Certificates).Assembly);
                 }
-                return Resources.manager;
+                return Certificates.manager;
             }
         }
-        internal static nanoFramework.UI.Font GetFont(Resources.FontResources id)
-        {
-            return ((nanoFramework.UI.Font)(nanoFramework.Runtime.Native.ResourceUtility.GetObject(ResourceManager, id)));
-        }
-        internal static string GetString(Resources.StringResources id)
+        internal static string GetString(Certificates.StringResources id)
         {
             return ((string)(nanoFramework.Runtime.Native.ResourceUtility.GetObject(ResourceManager, id)));
         }
         [System.SerializableAttribute()]
         internal enum StringResources : short
         {
-            String1 = 1228,
-        }
-        [System.SerializableAttribute()]
-        internal enum FontResources : short
-        {
-            small = 13070,
-            comicsansms16 = 18566,
+            SecureServerCertificate1 = -28683,
+            SecureServerCertificateKey = -9785,
+            SecureServerCertificate = 32524,
         }
     }
 }

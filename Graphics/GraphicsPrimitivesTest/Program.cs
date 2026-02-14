@@ -3,7 +3,7 @@ using System;
 using System.Diagnostics;
 using System.Threading;
 
-namespace Colours
+namespace GraphicsPrimitiveTest
 {
     public class Program
     {
