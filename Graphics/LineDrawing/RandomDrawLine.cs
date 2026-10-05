@@ -10,6 +10,7 @@ namespace nf_LineDrawing
         public RandomDrawLine(Bitmap fullScreenBitmap,  Font DisplayFont)
         {
             Random random = new Random();
+            float xx = random.Next(fullScreenBitmap.Width);
             fullScreenBitmap.Clear();
             fullScreenBitmap.Flush();
             fullScreenBitmap.DrawText("Random Line Drawing", DisplayFont, Color.AliceBlue, 0, 0);

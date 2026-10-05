@@ -25,9 +25,17 @@ namespace nf_WpfDemoApplication
                 return Resources.manager;
             }
         }
+        internal static nanoFramework.UI.Bitmap GetBitmap(Resources.BitmapResources id)
+        {
+            return ((nanoFramework.UI.Bitmap)(nanoFramework.Runtime.Native.ResourceUtility.GetObject(ResourceManager, id)));
+        }
         internal static nanoFramework.UI.Font GetFont(Resources.FontResources id)
         {
             return ((nanoFramework.UI.Font)(nanoFramework.Runtime.Native.ResourceUtility.GetObject(ResourceManager, id)));
+        }
+        internal static string GetString(Resources.StringResources id)
+        {
+            return ((string)(nanoFramework.Runtime.Native.ResourceUtility.GetObject(ResourceManager, id)));
         }
         internal static byte[] GetBytes(Resources.BinaryResources id)
         {
@@ -37,12 +45,40 @@ namespace nf_WpfDemoApplication
         internal enum FontResources : short
         {
             courierregular10 = -25095,
+            small = 13070,
             NinaB = 18060,
+        }
+        [System.SerializableAttribute()]
+        internal enum BitmapResources : short
+        {
+            Scrollable_Panel_Icon = -20164,
+            Diagonal_Panel_Icon = -16011,
+            Canvas_Panel_Icon = -9105,
+            Vertical_Stack_Panel_Icon = -7672,
+            Horizontal_Stack_Panel_Icon_Small = -6042,
+            Diagonal_Panel_Icon_Small = 2069,
+            Scrollable_Panel_Icon_Small = 4749,
+            Free_Drawing_Panel_Icon = 4854,
+            Free_Drawing_Panel_Icon_Small = 15133,
+            Horizontal_Stack_Panel_Icon = 15925,
+            Canvas_Panel_Icon_Small = 20403,
+            Vertical_Stack_Panel_Icon_Small = 31390,
         }
         [System.SerializableAttribute()]
         internal enum BinaryResources : short
         {
             Fairy_Chime = -16418,
+            phone = -2734,
+        }
+        [System.SerializableAttribute()]
+        internal enum StringResources : short
+        {
+            DrawTextSample = -12253,
+            MenuScrolling = -8879,
+            MenuSelection = 9947,
+            ScrollableTextTitle = 14311,
+            ReturnToMenu = 29183,
+            ScrollableText = 31192,
         }
     }
 }

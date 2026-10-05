@@ -1,24 +1,31 @@
+//
+// Copyright (c) .NET Foundation and Contributors
+// See LICENSE file in the project root for full license information.
+//
 using System;
-using System.Device.Wifi;
 using System.Diagnostics;
 using System.Threading;
+using System.Device.Wifi;
 
 namespace WifiScan
 {
     public class Program
     {
+        const string MYSSID = "MySsdid";
+        const string MYPASSWORD = "MyPassword";
         static bool NetworksAvailable = false;
+
         public static void Main()
         {
             try
             {
-                // Get the default adapter, usually only one on a device.
-                WifiAdapter wifi = GetWirelessAdapter();
+                WifiAdapter wifi = WifiAdapter.FindAllAdapters()[0];
 
-                // Connect event
+
                 wifi.AvailableNetworksChanged += Wifi_AvailableNetworksChanged;
 
-                // Wait for networks to be found
+                // give it some time to perform the initial "connect"
+                // trying to scan while the device is still in the connect procedure will throw an exception
                 while (!NetworksAvailable)
                 {
                     Debug.WriteLine("Waiting for Wifi connections");
@@ -30,7 +37,7 @@ namespace WifiScan
                 {
                     try
                     {
-                        Debug.WriteLine($"{DateTime.UtcNow.ToString("HH:mm:ss")} ");
+                        Debug.WriteLine("starting Wi-Fi scan");
                         wifi.ScanAsync();
                     }
                     catch (Exception ex)
@@ -50,29 +57,28 @@ namespace WifiScan
             Thread.Sleep(Timeout.Infinite);
         }
 
-        private static bool IsWifiConnected()
-        {
-            Thread.Sleep(10_000);
-            // Need to add a native method to determine if connected
-            return true;
-        }
-        private static WifiAdapter GetWirelessAdapter()
-        {
-            int SingleWirelessAdapterIndex = 0;
-            WifiAdapter[] wifi = WifiAdapter.FindAllAdapters();
-            return wifi[SingleWirelessAdapterIndex];
-        }
+
+
+         /// <summary>
+        /// Event handler for when Wifi scan completes
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+
         private static void Wifi_AvailableNetworksChanged(WifiAdapter sender, object e)
         {
-            NetworksAvailable = true;
-        }
-    }
-}
+            Debug.WriteLine("Wifi_AvailableNetworksChanged - get report");
 
+            // Get Report of all scanned Wifi networks
+            WifiNetworkReport report = sender.NetworkReport;
 
+            // Enumerate though networks looking for our network
+            foreach (WifiAvailableNetwork net in report.AvailableNetworks)
+            {
+                // Show all networks found
+                Debug.WriteLine($"Net SSID :{net.Ssid},  BSSID : {net.Bsid},  rssi : {net.NetworkRssiInDecibelMilliwatts.ToString()},  signal : {net.SignalBars.ToString()}");
 
-/*
- *                 // If its our Network then try to connect
+                // If its our Network then try to connect
                 if (net.Ssid == MYSSID)
                 {
                     // Disconnect in case we are already connected
@@ -91,6 +97,8 @@ namespace WifiScan
                         Debug.WriteLine($"Error {result.ConnectionStatus.ToString()} connecting o Wifi network");
                     }
                 }
-
-*/
+            }
+        }       
+    }
+}
 

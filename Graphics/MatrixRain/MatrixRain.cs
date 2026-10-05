@@ -1,6 +1,6 @@
 ﻿using nanoFramework.Presentation.Media;
 using nanoFramework.UI;
-using System;                                                              fullScreenBitmap
+using System;
 using System.Drawing;
 using System.Threading;
 
@@ -52,6 +52,7 @@ namespace nf_MatrixRain
         private int[] Drops;
         private System.Drawing.Color BackgroundColour;
         private Color TextColour;
+        private int everysecondone = 0;
 
         //single letter height calculate from glyph typeface
         private int LetterAdvanceWidth;
@@ -67,10 +68,13 @@ namespace nf_MatrixRain
         System.Threading.Timer timer;
 
         private Font MatrixFont { get; set; }
+        private int BoundaryCheck { get; set; }
         public MatrixRain(Bitmap fullScreenBitmap)
         {
+            BoundaryCheck = fullScreenBitmap.Height > fullScreenBitmap.Width ? fullScreenBitmap.Height : fullScreenBitmap.Width;
+
             // The number of mSec between each frame.
-            int timerInterval = 50;                     
+            int timerInterval = 1;                     
 
             FullScreenBitmap = fullScreenBitmap;
             FullScreenBitmap.Clear();
@@ -88,7 +92,7 @@ namespace nf_MatrixRain
             xOffset = 1;
             yOffset = 1;
 
-            Drops = new int[(int)(FullScreenBitmap.Width / LetterAdvanceWidth)];
+            Drops = new int[(int)(BoundaryCheck / LetterAdvanceWidth)];
             for (var x = 0; x < Drops.Length; x++)
             {
                 Drops[x] = 1;
@@ -96,7 +100,13 @@ namespace nf_MatrixRain
         }
         private void _animationTimer_Tick(object state)
         {
-            if (Drops != null & Drops.Length > 0)
+            everysecondone++;
+            if (everysecondone > 1)
+            {
+                everysecondone = 0;
+            }
+
+            if (Drops != null & Drops.Length > 0  && everysecondone == 1)
             {
                 // Black background with opacity to fade characters
                 FullScreenBitmap.DrawRectangle(colorOutline: BackgroundColour, thicknessOutline: 0,
@@ -107,7 +117,7 @@ namespace nf_MatrixRain
                                                 xGradientStart: 0, yGradientStart: 0,
                                                 colorGradientEnd: Color.Black,
                                                 xGradientEnd: FullScreenBitmap.Width, yGradientEnd: FullScreenBitmap.Height,
-                                                opacity: 25);
+                                                opacity: 1);
 
                 PointAndChar pac = new PointAndChar();
                 for (var i = 0; i < Drops.Length; i++)
@@ -117,7 +127,7 @@ namespace nf_MatrixRain
                     double y = yOffset + LetterAdvanceHeight * Drops[i];
 
                     // check if new letter does not go outside the image
-                    if (y + LetterAdvanceHeight < FullScreenBitmap.Height)
+                    if (y + LetterAdvanceHeight < BoundaryCheck)
                     {
                         char randomLetter = AvailableLetterChars[random.Next(AvailableLetterChars.Length - 1)];
                         pac.x = (int)x;
@@ -130,7 +140,7 @@ namespace nf_MatrixRain
                     }
                     //sending the drop back to the top randomly after it has crossed the image
                     //adding a randomness to the reset to make the drops scattered on the Y axis
-                    if (Drops[i] * LetterAdvanceHeight > FullScreenBitmap.Height && random.Next(1000) > 850)
+                    if (Drops[i] * LetterAdvanceHeight > BoundaryCheck && random.Next(1000) > 940)
                     {
                         Drops[i] = 0;
                     }

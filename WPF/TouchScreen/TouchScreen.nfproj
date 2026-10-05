@@ -51,7 +51,7 @@
     <None Include="Resources\fire.bmp" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\nanoFrameworkGraphicsLibrary\nanoFrameworkGraphicsLibrary.nfproj" />
+    <ProjectReference Include="..\..\..\nanoFramework.Graphics\nanoFramework.Graphics\nanoFramework.Graphics.nfproj" />
   </ItemGroup>
   <Import Project="$(NanoFrameworkProjectSystemPath)NFProjectSystem.CSharp.targets" Condition="Exists('$(NanoFrameworkProjectSystemPath)NFProjectSystem.CSharp.targets')" />
   <ProjectExtensions>

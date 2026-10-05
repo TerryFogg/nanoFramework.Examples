@@ -18,7 +18,6 @@ namespace nf_simpleTouchDisplay
             myApplication = new ApplicationMain();
             Touch.Initialize(myApplication);
 
-            // Window mainWindow = myApplication.CreateInkDrawingWindow();
             // Window touchButtonWindow = myApplication.CreateTouchButtonsWindow();
             CreateInkDrawingWindow();
             //     myApplication.Run(mainWindow);

@@ -19,6 +19,7 @@
   <Import Project="$(NanoFrameworkProjectSystemPath)NFProjectSystem.props" Condition="Exists('$(NanoFrameworkProjectSystemPath)NFProjectSystem.props')" />
   <ItemGroup>
     <Compile Include="DeviceCommon.cs" />
+    <Compile Include="ESP32P4.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RP2XXX.cs" />
     <Compile Include="STM32H7B3I_DK.cs" />

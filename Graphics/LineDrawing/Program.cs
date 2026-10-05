@@ -9,9 +9,11 @@ namespace nf_LineDrawing
     {
         public static void Main()
         {
-            Font DisplayFont = Resources.GetFont(Resources.FontResources.segoeuiregular12);
+            DisplayControl.ChangeOrientation(DisplayOrientation.Landscape);
             Bitmap fullScreenBitmap = new Bitmap(DisplayControl.ScreenWidth, DisplayControl.ScreenHeight);
             fullScreenBitmap.Clear();
+
+            Font DisplayFont = Resources.GetFont(Resources.FontResources.segoeuiregular12);
             RandomDrawLine rdlt = new RandomDrawLine(fullScreenBitmap, DisplayFont);
         }
     }

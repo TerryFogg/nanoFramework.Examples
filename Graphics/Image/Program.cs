@@ -9,6 +9,7 @@ namespace nf_Image
     {
         public static void Main()
         {
+            DisplayControl.ChangeOrientation(DisplayOrientation.Portrait);
             Bitmap fullScreenBitmap = new Bitmap(DisplayControl.ScreenWidth, DisplayControl.ScreenHeight);
             fullScreenBitmap.Clear();
 

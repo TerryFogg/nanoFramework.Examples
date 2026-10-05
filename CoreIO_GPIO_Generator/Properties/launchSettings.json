@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "CoreIO_GPIO_Generator": {
+      "commandName": "Project",
+      "commandLineArgs": "soc C:\\repos\\TerryFogg\\nanoFramework.Terry\\CoreIO_GPIO_Generator\\ESP32-P4NRW32.yaml c:\\temp\\esp32p4.cs\r\n"
+    }
+  }
+}

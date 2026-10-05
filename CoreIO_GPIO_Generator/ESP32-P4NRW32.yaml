@@ -1,0 +1,509 @@
+schemaVersion: 1
+
+soc:
+  family: ESP32-P4
+  device: ESP32-P4NRW32
+  package: QFN104
+
+board:
+  name: ESP32-P4-WIFI6 Touch-lcd-10.1
+  manufacturer: WaveShare
+  revision: A
+
+pins:
+
+  - name: GPIO0
+    number: 0
+    capabilities:
+      - Rtc
+    reserved:
+      owner: Clock
+      reason: 32.768KHz crystal
+      preventUsage: true
+
+  - name: GPIO1
+    number: 1
+    capabilities:
+      - Rtc
+    reserved:
+      owner: Clock
+      reason: 32.768KHz crystal
+      preventUsage: true
+
+  - name: GPIO2
+    number: 2
+    connector:
+      name: J8
+      pin: 8
+    accessible: true
+    capabilities:
+      - DigitalInput
+      - DigitalOutput
+      - Interrupt
+      - Touch
+      - McPwm
+      - Adc
+    touch:
+      - channel: 0
+    adc:
+      - unit : 1
+      - channel : 5
+
+  - name: GPIO3
+    number: 3
+    connector:
+      name: J8
+      pin: 12
+    accessible: true
+    capabilities:
+      - DigitalInput
+      - DigitalOutput
+      - Interrupt
+      - Touch
+      - McPwm
+    touch:
+      - channel: 1
+
+  - name: GPIO4
+    number: 4
+    connector:
+      name: J8
+      pin: 14
+    accessible: true
+    capabilities:
+      - DigitalInput
+      - DigitalOutput
+      - Interrupt
+      - Touch
+      - McPwm
+    touch:
+      - channel: 2
+
+  - name: GPIO5
+    number: 5
+    connector:
+      name: J8
+      pin: 11
+    accessible: true
+    capabilities:
+      - DigitalInput
+      - DigitalOutput
+      - Interrupt
+      - Touch
+      - McPwm
+    touch:
+      - channel: 3
+
+  - name: GPIO6
+    number: 6
+    reserved:
+      owner: WiFi
+      reason: Internal WiFi interface
+      preventUsage: true
+
+  - name: GPIO7
+    number: 7
+    boardFunctions:
+      - subsystem: InternalI2C
+        signal: SDA
+    reserved:
+      owner: InternalI2C
+      reason: Onboard I2C1 SDA
+      preventUsage: true
+
+  - name: GPIO8
+    number: 8
+    boardFunctions:
+      - subsystem: InternalI2C
+        signal: SCL
+    reserved:
+      owner: InternalI2C
+      reason: Onboard I2C1 SCL
+      preventUsage: true
+
+  - name: GPIO9
+    number: 9
+    reserved:
+      owner: Onboard Audio
+      reason: I2S DOUT
+      preventUsage: true
+
+  - name: GPIO10
+    number: 10
+    reserved:
+      owner: Onboard Audio
+      reason: I2S LCLK
+      preventUsage: true
+
+  - name: GPIO11
+    number: 11
+    reserved:
+      owner: Onboard Audio
+      reason: I2S DSIN
+      preventUsage: true
+
+  - name: GPIO12
+    number: 12
+    reserved:
+      owner: Onboard Audio
+      reason: I2S SCLK
+      preventUsage: true
+
+  - name: GPIO13
+    number: 13
+    reserved:
+      owner: Onboard Audio
+      reason: I2S MCLK
+      preventUsage: true
+
+  - name: GPIO14
+    number: 14
+    reserved:
+      owner: Onboard WiFi
+      reason: Internal WiFi interface
+      preventUsage: true
+
+  - name: GPIO15
+    number: 15
+    reserved:
+      owner: Onboard WiFi
+      reason: Internal WiFi interface
+      preventUsage: true
+
+  - name: GPIO16
+    number: 16
+    reserved:
+      owner: Onboard WiFi
+      reason: Internal WiFi interface
+      preventUsage: true
+
+  - name: GPIO17
+    number: 17
+    reserved:
+      owner: Onboard WiFi
+      reason: Internal WiFi interface
+      preventUsage: true
+
+  - name: GPIO18
+    number: 18
+    reserved:
+      owner: Onboard WiFi
+      reason: Internal WiFi interface
+      preventUsage: true
+
+  - name: GPIO19
+    number: 19
+    reserved:
+      owner: Onboard WiFi
+      reason: Internal WiFi interface
+      preventUsage: true
+
+  - name: GPIO20
+    number: 20
+    reserved:
+      owner: OnboardPower
+      reason: Battery monitor
+      preventUsage: true
+
+  - name: GPIO21
+    number: 21
+    connector:
+      name: J8
+      pin: 15
+    accessible: true
+    capabilities:
+      - DigitalInput
+      - DigitalOutput
+      - Interrupt
+      - Adc
+
+  - name: GPIO22
+    number: 22
+    connector:
+      name: J8
+      pin: 17
+    accessible: true
+    capabilities:
+      - DigitalInput
+      - DigitalOutput
+      - Interrupt
+      - Adc
+
+  - name: GPIO23
+    number: 23
+    reserved:
+      owner: TouchController
+      reason: Touch reset
+      preventUsage: true
+
+  - name: GPIO24
+    number: 24
+    reserved:
+      owner: USB
+      reason: USB1_N
+      preventUsage: true
+
+  - name: GPIO25
+    number: 25
+    reserved:
+      owner: USB
+      reason: USB1_P
+      preventUsage: true
+
+  - name: GPIO26
+    number: 26
+    reserved:
+      owner: LCD
+      reason: LCD backlight
+      preventUsage: true
+
+  - name: GPIO27
+    number: 27
+    reserved:
+      owner: LCD
+      reason: LCD reset
+      preventUsage: true
+
+  - name: GPIO28
+    number: 28
+    connector:
+      name: J8
+      pin: 16
+    accessible: true
+    capabilities:
+      - DigitalInput
+      - DigitalOutput
+      - Interrupt
+
+  - name: GPIO29
+    number: 29
+    connector:
+      name: J8
+      pin: 20
+    accessible: true
+    capabilities:
+      - DigitalInput
+      - DigitalOutput
+      - Interrupt
+
+  - name: GPIO30
+    number: 30
+    connector:
+      name: J8
+      pin: 22
+    accessible: true
+    capabilities:
+      - DigitalInput
+      - DigitalOutput
+      - Interrupt
+
+  - name: GPIO31
+    number: 31
+    connector:
+      name: J8
+      pin: 24
+    accessible: true
+    capabilities:
+      - DigitalInput
+      - DigitalOutput
+      - Interrupt
+
+  - name: GPIO32
+    number: 32
+    connector:
+      name: J8
+      pin: 31
+
+  - name: GPIO33
+    number: 33
+    reserved:
+      owner: TouchController
+      reason: Touch interrupt
+      preventUsage: true
+
+  - name: GPIO34
+    number: 34
+    connector:
+      name: J8
+      pin: 28
+
+  - name: GPIO35
+    number: 35
+    reserved:
+      owner: Boot
+      reason: Boot button
+      preventUsage: true
+
+  - name: GPIO36
+    number: 36
+    reserved:
+      owner: Boot
+      reason: Boot strapping pullup
+      preventUsage: true
+
+  - name: GPIO37
+    number: 37
+    connector:
+      name: J8
+      pin: 7
+    accessible: true
+    capabilities:
+      - DigitalInput
+      - DigitalOutput
+      - Interrupt
+      - McPwm
+
+  - name: GPIO38
+    number: 38
+    connector:
+      name: J8
+      pin: 9
+    accessible: true
+    capabilities:
+      - DigitalInput
+      - DigitalOutput
+      - Interrupt
+      - McPwm
+
+  - name: GPIO39
+    number: 39
+    reserved:
+      owner: SDMMC
+      reason: SD card interface
+      preventUsage: true
+
+  - name: GPIO40
+    number: 40
+    reserved:
+      owner: SDMMC
+      reason: SD card interface
+      preventUsage: true
+
+  - name: GPIO41
+    number: 41
+    reserved:
+      owner: SDMMC
+      reason: SD card interface
+      preventUsage: true
+
+  - name: GPIO42
+    number: 42
+    reserved:
+      owner: SDMMC
+      reason: SD card interface
+      preventUsage: true
+
+  - name: GPIO43
+    number: 43
+    reserved:
+      owner: SDMMC
+      reason: SD card interface
+      preventUsage: true
+
+  - name: GPIO44
+    number: 44
+    reserved:
+      owner: SDMMC
+      reason: SD card interface
+      preventUsage: true
+
+  - name: GPIO45
+    number: 45
+    reserved:
+      owner: SDMMC
+      reason: SD card interface
+      preventUsage: true
+
+  - name: GPIO46
+    number: 46
+    connector:
+      name: J8
+      pin: 35
+    accessible: true
+    capabilities:
+      - DigitalInput
+      - DigitalOutput
+      - Interrupt
+
+  - name: GPIO47
+    number: 47
+    connector:
+      name: J8
+      pin: 37
+    accessible: true
+    capabilities:
+      - DigitalInput
+      - DigitalOutput
+      - Interrupt
+      - SPI3
+
+  - name: GPIO48
+    number: 48
+    connector:
+      name: J8
+      pin: 39
+    accessible: true
+    capabilities:
+      - DigitalInput
+      - DigitalOutput
+      - Interrupt
+      - Spi3
+
+  - name: GPIO49
+    number: 49
+    connector:
+      name: J8
+      pin: 33
+    accessible: true
+    capabilities:
+      - DigitalInput
+      - DigitalOutput
+      - Interrupt
+
+  - name: GPIO50
+    number: 50
+    connector:
+      name: J8
+      pin: 34
+    accessible: true
+    capabilities:
+      - DigitalInput
+      - DigitalOutput
+      - Interrupt
+
+  - name: GPIO51
+    number: 51
+    connector:
+      name: J8
+      pin: 36
+    accessible: true
+    capabilities:
+      - DigitalInput
+      - DigitalOutput
+      - Interrupt
+
+  - name: GPIO52
+    number: 52
+    connector:
+      name: J8
+      pin: 36
+    accessible: true
+    capabilities:
+      - DigitalInput
+      - DigitalOutput
+      - Interrupt
+      - Spi3
+
+  - name: GPIO53
+    number: 53
+    reserved:
+      owner: Board
+      reason: PA Control
+      preventUsage: false
+
+  - name: GPIO54
+    number: 54
+    reserved:
+      owner: WiFi
+      reason: Internal WiFi interface
+      preventUsage: true

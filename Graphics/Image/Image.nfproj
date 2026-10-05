@@ -47,7 +47,6 @@
     <None Include="app.config" />
     <None Include="packages.config" />
     <None Include="Resources\ninab.tinyfnt" />
-    <None Include="xx.dat" />
   </ItemGroup>
   <ItemGroup>
     <None Include="resources\bmp\res1.bmp" />

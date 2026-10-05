@@ -4,6 +4,7 @@ using nanoFramework.Presentation.Media;
 using nanoFramework.UI;
 using nanoFramework.UI.Input;
 using System;
+using System.Drawing;
 using static nf_WpfDemoApplication.Controls;
 
 namespace nf_WpfDemoApplication
@@ -96,11 +97,11 @@ namespace nf_WpfDemoApplication
                 : base(program)
             {
                 // Create some colors for the text items.
-                Color instructionTextColor = ColorUtility.ColorFromRGB(255, 255, 255);
-                Color backgroundColor = ColorUtility.ColorFromRGB(0, 0, 0);
-                Color upperBackgroundColor = ColorUtility.ColorFromRGB(69, 69, 69);
-                Color unselectedItemColor = ColorUtility.ColorFromRGB(192, 192, 192);
-                Color selectedItemColor = ColorUtility.ColorFromRGB(128, 128, 128);
+                Color instructionTextColor = Color.FromArgb(255, 255, 255);
+                Color backgroundColor = Color.FromArgb(0, 0, 0);
+                Color upperBackgroundColor = Color.FromArgb(69, 69, 69);
+                Color unselectedItemColor = Color.FromArgb(192, 192, 192);
+                Color selectedItemColor = Color.FromArgb(128, 128, 128);
 
                 // The Main window contains a vertical StackPanel.
                 StackPanel panel = new StackPanel(Orientation.Vertical);
@@ -112,11 +113,11 @@ namespace nf_WpfDemoApplication
                 // The top child contains the menu items.  We pass in the small bitmap, 
                 // large bitmap a description and then a large bitmap to use as a common 
                 // sized bitmap for calculating the width and height of a MenuItem.
-                MenuItem menuItem1 = new MenuItem(Resource.BitmapResources.Vertical_Stack_Panel_Icon_Small, Resource.BitmapResources.Vertical_Stack_Panel_Icon, "Vertical Stack Panel", Resource.BitmapResources.Canvas_Panel_Icon);
-                MenuItem menuItem2 = new MenuItem(Resource.BitmapResources.Horizontal_Stack_Panel_Icon_Small, Resource.BitmapResources.Horizontal_Stack_Panel_Icon, "Horizontal Stack Panel", Resource.BitmapResources.Canvas_Panel_Icon);
-                MenuItem menuItem3 = new MenuItem(Resource.BitmapResources.Canvas_Panel_Icon_Small, Resource.BitmapResources.Canvas_Panel_Icon, "Canvas Panel", Resource.BitmapResources.Canvas_Panel_Icon);
-                MenuItem menuItem4 = new MenuItem(Resource.BitmapResources.Scrollable_Panel_Icon_Small, Resource.BitmapResources.Scrollable_Panel_Icon, "Scrollable Panel", Resource.BitmapResources.Canvas_Panel_Icon);
-                MenuItem menuItem5 = new MenuItem(Resource.BitmapResources.Free_Drawing_Panel_Icon_Small, Resource.BitmapResources.Free_Drawing_Panel_Icon, "Free Drawing Panel", Resource.BitmapResources.Canvas_Panel_Icon);
+                MenuItem menuItem1 = new MenuItem(Resources.BitmapResources.Vertical_Stack_Panel_Icon_Small, Resources.BitmapResources.Vertical_Stack_Panel_Icon, "Vertical Stack Panel", Resources.BitmapResources.Canvas_Panel_Icon);
+                MenuItem menuItem2 = new MenuItem(Resources.BitmapResources.Horizontal_Stack_Panel_Icon_Small, Resources.BitmapResources.Horizontal_Stack_Panel_Icon, "Horizontal Stack Panel", Resources.BitmapResources.Canvas_Panel_Icon);
+                MenuItem menuItem3 = new MenuItem(Resources.BitmapResources.Canvas_Panel_Icon_Small, Resources.BitmapResources.Canvas_Panel_Icon, "Canvas Panel", Resources.BitmapResources.Canvas_Panel_Icon);
+                MenuItem menuItem4 = new MenuItem(Resources.BitmapResources.Scrollable_Panel_Icon_Small, Resources.BitmapResources.Scrollable_Panel_Icon, "Scrollable Panel", Resources.BitmapResources.Canvas_Panel_Icon);
+                MenuItem menuItem5 = new MenuItem(Resources.BitmapResources.Free_Drawing_Panel_Icon_Small, Resources.BitmapResources.Free_Drawing_Panel_Icon, "Free Drawing Panel", Resources.BitmapResources.Canvas_Panel_Icon);
 
                 // Add each of the menu items to the menu item panel
                 m_MenuItemPanel.AddMenuItem(menuItem1);

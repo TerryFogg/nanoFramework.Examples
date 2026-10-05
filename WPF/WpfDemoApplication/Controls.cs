@@ -7,6 +7,7 @@ using nanoFramework.UI.Input;
 using nanoFramework.UI.Threading;
 using System;
 using System.Collections;
+using System.Drawing;
 using static nf_WpfDemoApplication.MySimpleWPFApplication;
 
 namespace nf_WpfDemoApplication
@@ -63,7 +64,7 @@ namespace nf_WpfDemoApplication
                 Shape[] shapes = new Shape[] { new Ellipse(0, 0),
                                            new Line(),         // A square.
                                            new Polygon(new Int32[] { 0, 0,    50, 0,    50, 50,    0, 50 }),
-                                           new Rectangle(),
+                                           new nanoFramework.Presentation.Shapes.Rectangle(),
 
                                            new Cross()  // A custom shape.
                                          };
@@ -72,7 +73,7 @@ namespace nf_WpfDemoApplication
                 for (Int32 x = 0; x < shapes.Length; x++)
                 {
                     Shape s = shapes[x];
-                    s.Fill = new SolidColorBrush(ColorUtility.ColorFromRGB(0, 255, 0));
+                    s.Fill = new SolidColorBrush(Color.FromArgb(0, 255, 0));
                     s.Stroke = new Pen(Color.Black, 2);
                     s.Visibility = Visibility.Visible;
                     s.HorizontalAlignment = HorizontalAlignment.Center;
@@ -105,7 +106,7 @@ namespace nf_WpfDemoApplication
             {
                 Canvas canvas = new Canvas();
                 this.Child = canvas;
-                this.Background = new SolidColorBrush(ColorUtility.ColorFromRGB(0, 255, 255));
+                this.Background = new SolidColorBrush(Color.FromArgb(0, 255, 255));
 
                 for (Int32 x = 0; x < Width; x += Width / 4)
                 {
@@ -299,9 +300,9 @@ namespace nf_WpfDemoApplication
 
                 // Make a brush and pen for drawing scroll bars.
                 SolidColorBrush brush =
-                    new SolidColorBrush(ColorUtility.ColorFromRGB(224, 224, 224));
-                SolidColorBrush sliderBrush = new SolidColorBrush(ColorUtility.ColorFromRGB(64, 64, 64));
-                Pen pen = new Pen(ColorUtility.ColorFromRGB(64, 64, 64));
+                    new SolidColorBrush(Color.FromArgb(224, 224, 224));
+                SolidColorBrush sliderBrush = new SolidColorBrush(Color.FromArgb(64, 64, 64));
+                Pen pen = new Pen(Color.FromArgb(64, 64, 64));
 
                 // Draw the horizontal scroll bar.
                 int hOffset = (int)(_viewer.HorizontalOffset * _hScrollRatio);
@@ -355,7 +356,7 @@ namespace nf_WpfDemoApplication
                 this.Child = panel;
 
                 // Set the background color.
-                this.Background = new SolidColorBrush(ColorUtility.ColorFromRGB(64, 64, 255));
+                this.Background = new SolidColorBrush(Color.FromArgb(64, 64, 255));
             }
 
             /// <summary>
@@ -424,15 +425,15 @@ namespace nf_WpfDemoApplication
             public override void OnRender(DrawingContext dc)
             {
                 // Paint the background.
-                dc.DrawRectangle(new SolidColorBrush(ColorUtility.ColorFromRGB(128, 0, 255)), new Pen(ColorUtility.ColorFromRGB(128, 0, 255)), 0, 0, Width, Height);
+                dc.DrawRectangle(new SolidColorBrush(Color.FromArgb(128, 0, 255)), new Pen(Color.FromArgb(128, 0, 255)), 0, 0, Width, Height);
 
                 // Draw some circles.
                 for (int i = 0; i < 3; i++)
-                    dc.DrawEllipse(new SolidColorBrush(ColorUtility.ColorFromRGB((byte)(64 * i), 128, 128)), new Pen(ColorUtility.ColorFromRGB(255, (byte)(64 * i), 255)), Width / 5, Height / 5, i * (Width / 10 - (i * 2)), i * (Height / 10 - (i * 2)));
+                    dc.DrawEllipse(new SolidColorBrush(Color.FromArgb((byte)(64 * i), 128, 128)), new Pen(Color.FromArgb(255, (byte)(64 * i), 255)), Width / 5, Height / 5, i * (Width / 10 - (i * 2)), i * (Height / 10 - (i * 2)));
 
                 // Draw some lines.
                 for (int i = 0; i < 20; i++)
-                    dc.DrawLine(new Pen(ColorUtility.ColorFromRGB((byte)(16 * i),
+                    dc.DrawLine(new Pen(Color.FromArgb((byte)(16 * i),
                         (byte)(16 * (20 - i)), (byte)(16 * (2 * i)))),
                         _random.Next(Width / 2) + Width / 3,
                         _random.Next(Height / 3) + Height / 3,
@@ -440,17 +441,17 @@ namespace nf_WpfDemoApplication
                         _random.Next(Height / 4) + Height / 2);
 
                 // Draw a rectangle.
-                dc.DrawRectangle(new SolidColorBrush(ColorUtility.ColorFromRGB(255, 0, 0)), new Pen(ColorUtility.ColorFromRGB(0, 0, 255)), Width - 40, 0, 30, 100);
+                dc.DrawRectangle(new SolidColorBrush(Color.FromArgb(255, 0, 0)), new Pen(Color.FromArgb(0, 0, 255)), Width - 40, 0, 30, 100);
 
                 // Draw a polyline.
                 int[] points = { 10, 230, 30, 210, 0, 180, 30, 130, 50, 130, 80, 180, 50, 210, 70, 230 };
                 if (Width > Height)
                     for (int i = 1; i < points.Length; i += 2)
                         points[i] -= 20;
-                dc.DrawPolygon(new SolidColorBrush(ColorUtility.ColorFromRGB(32, 0, 128)), new Pen(ColorUtility.ColorFromRGB(0, 0, 0)), points);
+                dc.DrawPolygon(new SolidColorBrush(Color.FromArgb(32, 0, 128)), new Pen(Color.FromArgb(0, 0, 0)), points);
 
                 // Draw some text.
-                dc.DrawText(Resources.GetString(Resources.StringResources.DrawTextSample), Resources.GetFont(Resources.FontResources.NinaB), ColorUtility.ColorFromRGB(255, 255, 255), _random.Next(Width / 4), Height - 20);
+                dc.DrawText(Resources.GetString(Resources.StringResources.DrawTextSample), Resources.GetFont(Resources.FontResources.NinaB), Color.FromArgb(255, 255, 255), _random.Next(Width / 4), Height - 20);
 
             }
         }
@@ -573,7 +574,7 @@ namespace nf_WpfDemoApplication
                 int scale = 0;
 
                 // Set the scaling offset based on the animation step.
-                int scaleOffset = Mathematics.Abs(_animationStep);
+                int scaleOffset = System.Math.Abs(_animationStep);
 
                 // Adjust the x based on the animation step.
                 x += _animationStep * 5;

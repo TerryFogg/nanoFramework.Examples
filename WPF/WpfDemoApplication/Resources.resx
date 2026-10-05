@@ -118,19 +118,98 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="Canvas_Panel_Icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Canvas Panel Icon.JPG;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Canvas_Panel_Icon_Small" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Canvas Panel Icon Small.JPG;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="courierregular10" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>resources\courierregular10.tinyfnt;System.Byte[], mscorlib, Version=1.12.0.4, Culture=neutral, PublicKeyToken=c07d481e9758c731</value>
+    <value>Resources\courierregular10.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Diagonal_Panel_Icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Diagonal Panel Icon.JPG;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Diagonal_Panel_Icon_Small" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Diagonal Panel Icon Small.JPG;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="DrawTextSample" xml:space="preserve">
+    <value>Nano Framework</value>
   </data>
   <data name="Fairy_Chime" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>resources\fairy chime.mp3;System.Byte[], mscorlib, Version=1.12.0.4, Culture=neutral, PublicKeyToken=c07d481e9758c731</value>
   </data>
+  <data name="Free_Drawing_Panel_Icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Free Drawing Panel Icon.JPG;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Free_Drawing_Panel_Icon_Small" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Free Drawing Panel Icon Small.JPG;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Horizontal_Stack_Panel_Icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Horizontal Stack Panel Icon.JPG;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Horizontal_Stack_Panel_Icon_Small" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Horizontal Stack Panel Icon Small.JPG;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="MenuScrolling" xml:space="preserve">
+    <value>Use the left and right buttons to scroll</value>
+  </data>
+  <data name="MenuSelection" xml:space="preserve">
+    <value>Press the center button to begin a demo</value>
+  </data>
   <data name="NinaB" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>resources\ninab.tinyfnt;System.Byte[], mscorlib, Version=1.12.0.4, Culture=neutral, PublicKeyToken=c07d481e9758c731</value>
+    <value>Resources\NinaB.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="phone" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>resources\phone.wav;System.IO.MemoryStream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="ReturnToMenu" xml:space="preserve">
+    <value>Press any key to return to this menu</value>
+  </data>
+  <data name="ScrollableText" xml:space="preserve">
+    <value>'Twas brillig, and the slithy toves
+Did gyre and gimble in the wabe: 
+All mimsy were the borogoves,
+And the mome raths outgrabe. 
+"Beware the Jabberwock, my son! 
+The jaws that bite, the claws that catch! 
+Beware the Jubjub bird, and shun
+The frumious Bandersnatch!" 
+He took his vorpal sword in hand: 
+Long time the manxome foe he sought-
+So rested he by the Tumtum tree,
+And stood awhile in thought. 
+And, as in uffish thought he stood,
+The Jabberwock, with eyes of flame,
+Came whiffling through the tulgey wood, And burbled as it came! 
+One, two! One, two! And through and through The vorpal blade went snicker-snack! 
+He left it dead, and with its head
+He went galumphing back. 
+"And hast thou slain the Jabberwock? 
+Come to my arms, my beamish boy! 
+O frabjous day! Callooh! Callay!" 
+He chortled in his joy. 
+'Twas brillig, and the slithy toves
+Did gyre and gimble in the wabe: 
+All mimsy were the borogoves,
+And the mome raths outgrabe.</value>
+  </data>
+  <data name="ScrollableTextTitle" xml:space="preserve">
+    <value>The Jabberwocky</value>
+  </data>
+  <data name="Scrollable_Panel_Icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Scrollable Panel Icon.JPG;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Scrollable_Panel_Icon_Small" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Scrollable Panel Icon Small.JPG;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="small" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>resources\small.tinyfnt;System.Byte[], mscorlib, Version=1.12.0.4, Culture=neutral, PublicKeyToken=c07d481e9758c731</value>
+    <value>Resources\small.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Vertical_Stack_Panel_Icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Vertical Stack Panel Icon.JPG;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Vertical_Stack_Panel_Icon_Small" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Vertical Stack Panel Icon Small.JPG;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
 </root>

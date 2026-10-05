@@ -9,11 +9,13 @@ namespace GraphicsPrimitiveTest
     {
         public static void Main()
         {
-            Bitmap fullScreenBitmap = new Bitmap(240, 135);
+            DisplayControl.ChangeOrientation(DisplayOrientation.Portrait);
+            Bitmap fullScreenBitmap = new Bitmap(DisplayControl.ScreenWidth, DisplayControl.ScreenHeight);
             fullScreenBitmap.Clear();
 
-            //SetPixel sp = new SetPixel();
-            //sp.SetPixelTest(fullScreenBitmap);
+            SetPixel sp = new SetPixel();
+            sp.SetPixelTest(fullScreenBitmap);
+            Thread.Sleep(1500);
             PolygonTest polygonTest = new PolygonTest();
             polygonTest.PolygonTest1(fullScreenBitmap);
 

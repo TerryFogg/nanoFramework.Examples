@@ -30,17 +30,18 @@ namespace Polygons
                 }
                 DrawPolygon(pts);
             }
+            fullScreenBitmap.Flush();
 
-            void DrawPolygon(object arg)
-            {
-                Polygon _polygon = null;
-                int[] pts = arg as int[];
-                _polygon = new Polygon();
-                _polygon.Points = pts;
-                _polygon.Stroke = new Pen(Color.AliceBlue, 2);
-                _polygon.Fill = new SolidColorBrush(Color.AliceBlue);
+        }
+        static void DrawPolygon(object arg)
+        {
+            Polygon _polygon = null;
+            int[] pts = arg as int[];
+            _polygon = new Polygon();
+            _polygon.Points = pts;
+            _polygon.Stroke = new Pen(Color.AliceBlue, 2);
+            _polygon.Fill = new SolidColorBrush(Color.AliceBlue);
 
-            }
         }
     }
 }
