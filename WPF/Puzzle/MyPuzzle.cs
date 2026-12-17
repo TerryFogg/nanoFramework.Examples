@@ -32,7 +32,7 @@ namespace Puzzle
 
                 // Create the puzzle board.  Default to square, because all of 
                 // the images fit in a square.
-                puzzleBoard = new PuzzleBoard(240, 240);
+                puzzleBoard = new PuzzleBoard(700, 700);
                 puzzleBoard.TouchGestureChanged +=  new TouchGestureEventHandler(puzzleBoard_Gesture);
 
                 // Create the Reset button.

@@ -14,8 +14,6 @@ pins:
 
   - name: GPIO0
     number: 0
-    capabilities:
-      - Rtc
     reserved:
       owner: Clock
       reason: 32.768KHz crystal
@@ -23,8 +21,6 @@ pins:
 
   - name: GPIO1
     number: 1
-    capabilities:
-      - Rtc
     reserved:
       owner: Clock
       reason: 32.768KHz crystal
@@ -41,10 +37,10 @@ pins:
       - DigitalOutput
       - Interrupt
       - Touch
-      - McPwm
+      - Pwm
       - Adc
     touch:
-      - channel: 0
+      - channel: 1
     adc:
       - unit : 1
       - channel : 5
@@ -60,9 +56,9 @@ pins:
       - DigitalOutput
       - Interrupt
       - Touch
-      - McPwm
+      - Pwm
     touch:
-      - channel: 1
+      - channel: 2
 
   - name: GPIO4
     number: 4
@@ -75,24 +71,24 @@ pins:
       - DigitalOutput
       - Interrupt
       - Touch
-      - McPwm
+      - Pwm
     touch:
-      - channel: 2
+      - channel: 3
 
   - name: GPIO5
     number: 5
     connector:
       name: J8
-      pin: 11
+      pin: 29
     accessible: true
     capabilities:
       - DigitalInput
       - DigitalOutput
       - Interrupt
       - Touch
-      - McPwm
+      - Pwm
     touch:
-      - channel: 3
+      - channel: 4
 
   - name: GPIO6
     number: 6
@@ -177,6 +173,7 @@ pins:
       reason: Internal WiFi interface
       preventUsage: true
 
+
   - name: GPIO17
     number: 17
     reserved:
@@ -209,7 +206,7 @@ pins:
     number: 21
     connector:
       name: J8
-      pin: 15
+      pin: 25
     accessible: true
     capabilities:
       - DigitalInput
@@ -221,13 +218,16 @@ pins:
     number: 22
     connector:
       name: J8
-      pin: 17
+      pin: 23
     accessible: true
     capabilities:
       - DigitalInput
       - DigitalOutput
       - Interrupt
       - Adc
+    adc:
+      - unit : 1
+      - channel : 6
 
   - name: GPIO23
     number: 23
@@ -238,6 +238,9 @@ pins:
 
   - name: GPIO24
     number: 24
+    connector:
+      name: J8
+      pin: 19
     reserved:
       owner: USB
       reason: USB1_N
@@ -245,10 +248,14 @@ pins:
 
   - name: GPIO25
     number: 25
+    connector:
+      name: J8
+      pin: 17
     reserved:
       owner: USB
       reason: USB1_P
       preventUsage: true
+
 
   - name: GPIO26
     number: 26
@@ -312,7 +319,7 @@ pins:
     number: 32
     connector:
       name: J8
-      pin: 31
+      pin: 9
 
   - name: GPIO33
     number: 33
@@ -333,6 +340,7 @@ pins:
       owner: Boot
       reason: Boot button
       preventUsage: true
+    capabilities:
 
   - name: GPIO36
     number: 36
@@ -348,22 +356,19 @@ pins:
       pin: 7
     accessible: true
     capabilities:
-      - DigitalInput
-      - DigitalOutput
-      - Interrupt
-      - McPwm
+      - Uart
 
   - name: GPIO38
     number: 38
     connector:
       name: J8
-      pin: 9
+      pin: 32
     accessible: true
     capabilities:
       - DigitalInput
       - DigitalOutput
       - Interrupt
-      - McPwm
+      - Pwm
 
   - name: GPIO39
     number: 39
@@ -418,7 +423,7 @@ pins:
     number: 46
     connector:
       name: J8
-      pin: 35
+      pin: 5
     accessible: true
     capabilities:
       - DigitalInput
@@ -429,25 +434,25 @@ pins:
     number: 47
     connector:
       name: J8
-      pin: 37
+      pin: 3
     accessible: true
     capabilities:
       - DigitalInput
       - DigitalOutput
       - Interrupt
-      - SPI3
+      - Spi
 
   - name: GPIO48
     number: 48
     connector:
       name: J8
-      pin: 39
+      pin: 1
     accessible: true
     capabilities:
       - DigitalInput
       - DigitalOutput
       - Interrupt
-      - Spi3
+      - Spi
 
   - name: GPIO49
     number: 49
@@ -459,6 +464,10 @@ pins:
       - DigitalInput
       - DigitalOutput
       - Interrupt
+      - Adc
+    adc:
+      - unit : 2
+      - channel : 0
 
   - name: GPIO50
     number: 50
@@ -470,7 +479,11 @@ pins:
       - DigitalInput
       - DigitalOutput
       - Interrupt
-
+      - Adc
+    adc:
+      - unit : 2
+      - channel : 1
+  
   - name: GPIO51
     number: 51
     connector:
@@ -481,6 +494,10 @@ pins:
       - DigitalInput
       - DigitalOutput
       - Interrupt
+      - Adc
+    adc:
+      - unit : 2
+      - channel : 2
 
   - name: GPIO52
     number: 52
@@ -492,7 +509,11 @@ pins:
       - DigitalInput
       - DigitalOutput
       - Interrupt
-      - Spi3
+      - Spi
+      - Adc
+    adc:
+      - unit : 2
+      - channel : 3
 
   - name: GPIO53
     number: 53
@@ -500,6 +521,11 @@ pins:
       owner: Board
       reason: PA Control
       preventUsage: false
+    capabilities:
+      - Adc
+    adc:
+      - unit : 2
+      - channel : 4
 
   - name: GPIO54
     number: 54

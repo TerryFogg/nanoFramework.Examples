@@ -8,7 +8,13 @@ namespace nanoFrameworkCoreIO
     {
         public static void Main()
         {
-            Debug.WriteLine("Hello from nanoFramework!");
+            Debug.WriteLine("Starting Tests");
+
+
+            
+            GpioExample gpioExample = new();
+            gpioExample.RunExamples();
+
 
             Thread.Sleep(Timeout.Infinite);
 

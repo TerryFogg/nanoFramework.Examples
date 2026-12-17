@@ -10,17 +10,13 @@ namespace nf_simpleTouchDisplay
     public class ApplicationMain : Application
     {
         static ApplicationMain myApplication;
-        //private WindowTouchButtons touchButtonWindow;
         private static WindowInkDrawing windowInkDrawing;
 
         public static void Start()
         {
             myApplication = new ApplicationMain();
             Touch.Initialize(myApplication);
-
-            // Window touchButtonWindow = myApplication.CreateTouchButtonsWindow();
             CreateInkDrawingWindow();
-            //     myApplication.Run(mainWindow);
             myApplication.Run(windowInkDrawing);
         }
 
@@ -51,7 +47,6 @@ namespace nf_simpleTouchDisplay
             Pen pen2 = new Pen(Color.FromArgb(0, 0, 255));
             Text text = new Text();
             Panel panel = new Panel();
-            ListBox lb = new ListBox();
 
             /// <summary>
             /// The default constructor.
@@ -77,7 +72,7 @@ namespace nf_simpleTouchDisplay
             }
 
             // Create 50 points.
-            const int pointCount = 50;
+            const int pointCount = 250;
             point[] Points = new point[pointCount];
             int pointIndex = 0;
 
@@ -140,7 +135,7 @@ namespace nf_simpleTouchDisplay
                 // Add the first point to the array.
                 AddPoint(x, y);
 
-                r = 10;
+                r = 40;
 
                 // Change the text to show touch down and location.
                 text.TextContent = "TouchDown (" + x.ToString() + "," +

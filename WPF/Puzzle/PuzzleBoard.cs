@@ -10,11 +10,11 @@ namespace Puzzle
     class PuzzleBoard : Canvas
     {
         Pen pen = new Pen(System.Drawing.Color.FromArgb(0, 0, 0), 2);
-        Bitmap[] _blockBitmap = new Bitmap[9];
+        Bitmap[] _blockBitmap = new Bitmap[25];
         private DispatcherTimer _animationTimer;
 
         int blockDimension = 0;
-        int[] _blocks = new int[9];
+        int[] _blocks = new int[25];
 
         /// <summary>
         /// Constructs a PuzzleBoard with the specified settings.
@@ -23,19 +23,40 @@ namespace Puzzle
         /// <param name="height"></param>
         public PuzzleBoard(int width, int height)
         {
-            blockDimension = (width > height ? height : width) / 3;
+            blockDimension = (width > height ? height : width) / 5;
 
            // Load all of the puzzle images.
 
-            _blockBitmap[0] = Resources.GetBitmap(Resources.BitmapResources.b1);
-            _blockBitmap[1] = Resources.GetBitmap(Resources.BitmapResources.b2);
-            _blockBitmap[2] = Resources.GetBitmap(Resources.BitmapResources.b3);
-            _blockBitmap[3] = Resources.GetBitmap(Resources.BitmapResources.b4);
-            _blockBitmap[4] = Resources.GetBitmap(Resources.BitmapResources.b5);
-            _blockBitmap[5] = Resources.GetBitmap(Resources.BitmapResources.b6);
-            _blockBitmap[6] = Resources.GetBitmap(Resources.BitmapResources.b7);
-            _blockBitmap[7] = Resources.GetBitmap(Resources.BitmapResources.b8);
-            _blockBitmap[8] = Resources.GetBitmap(Resources.BitmapResources.b9);
+            _blockBitmap[0] = Resources.GetBitmap(Resources.BitmapResources.tile_r1_c1);
+            _blockBitmap[1] = Resources.GetBitmap(Resources.BitmapResources.tile_r1_c2);
+            _blockBitmap[2] = Resources.GetBitmap(Resources.BitmapResources.tile_r1_c3);
+            _blockBitmap[3] = Resources.GetBitmap(Resources.BitmapResources.tile_r1_c4);
+            _blockBitmap[4] = Resources.GetBitmap(Resources.BitmapResources.tile_r1_c5);
+
+            _blockBitmap[5] = Resources.GetBitmap(Resources.BitmapResources.tile_r2_c1);
+            _blockBitmap[6] = Resources.GetBitmap(Resources.BitmapResources.tile_r2_c2);
+            _blockBitmap[7] = Resources.GetBitmap(Resources.BitmapResources.tile_r2_c3);
+            _blockBitmap[8] = Resources.GetBitmap(Resources.BitmapResources.tile_r2_c4);
+            _blockBitmap[9] = Resources.GetBitmap(Resources.BitmapResources.tile_r2_c5);
+
+            _blockBitmap[10] = Resources.GetBitmap(Resources.BitmapResources.tile_r3_c1);
+            _blockBitmap[11] = Resources.GetBitmap(Resources.BitmapResources.tile_r3_c2);
+            _blockBitmap[12] = Resources.GetBitmap(Resources.BitmapResources.tile_r3_c3);
+            _blockBitmap[13] = Resources.GetBitmap(Resources.BitmapResources.tile_r3_c4);
+            _blockBitmap[14] = Resources.GetBitmap(Resources.BitmapResources.tile_r3_c5);
+
+            _blockBitmap[15]= Resources.GetBitmap(Resources.BitmapResources.tile_r4_c1);
+            _blockBitmap[16] = Resources.GetBitmap(Resources.BitmapResources.tile_r4_c2);
+            _blockBitmap[17] = Resources.GetBitmap(Resources.BitmapResources.tile_r4_c3);
+            _blockBitmap[18] = Resources.GetBitmap(Resources.BitmapResources.tile_r4_c4);
+            _blockBitmap[19] = Resources.GetBitmap(Resources.BitmapResources.tile_r4_c5);
+
+            _blockBitmap[20] = Resources.GetBitmap(Resources.BitmapResources.tile_r5_c1);
+            _blockBitmap[21] = Resources.GetBitmap(Resources.BitmapResources.tile_r5_c2);
+            _blockBitmap[22] = Resources.GetBitmap(Resources.BitmapResources.tile_r5_c3);
+            _blockBitmap[23] = Resources.GetBitmap(Resources.BitmapResources.tile_r5_c4);
+            _blockBitmap[24] = Resources.GetBitmap(Resources.BitmapResources.tile_r5_c5);
+
 
             // Set up the animation timer.
             _animationTimer = new DispatcherTimer(this.Dispatcher);
@@ -86,7 +107,7 @@ namespace Puzzle
             int y = e.Y;
             int c = x / blockDimension;
             int r = y / blockDimension;
-            int b = c + r * 3;
+            int b = c + r * 5;
 
             int nc = c;
             int nr = r;
@@ -203,15 +224,15 @@ namespace Puzzle
             }
 
             // Verify that the target block location is empty.
-            if ((nc >= 0) && (nc < 3) && (nr >= 0) && (nr < 3))
+            if ((nc >= 0) && (nc < 5) && (nr >= 0) && (nr < 5))
             {
-                int nb = nc + nr * 3;
+                int nb = nc + nr * 5;
 
-                if (_blocks[nb] == 8)
+                if (_blocks[nb] == 24)
                 {
                     /// Target location is empty.
                     _blocks[nb] = _blocks[b];
-                    _blocks[b] = 8;
+                    _blocks[b] = 24;
 
                     _animationTargetBlock = nb;
                 }
@@ -258,10 +279,10 @@ namespace Puzzle
             // Loop through all the blocks except the animated block
             // and draw the associated bitmap.
             int i = 0;
-            for (i = 0; i < 9; i++)
+            for (i = 0; i < 25; i++)
             {
-                int x = (i % 3) * blockDimension;
-                int y = (i / 3) * blockDimension;
+                int x = (i % 5) * blockDimension;
+                int y = (i / 5) * blockDimension;
 
                 if (_animationTargetBlock != i)
                 {
@@ -274,10 +295,10 @@ namespace Puzzle
             {
                 lock (_blockBitmap)
                 {
-                    int x = (_animationTargetBlock % 3) * blockDimension;
-                    int y = (_animationTargetBlock / 3) * blockDimension;
+                    int x = (_animationTargetBlock % 5) * blockDimension;
+                    int y = (_animationTargetBlock / 5) * blockDimension;
 
-                    dc.DrawImage(_blockBitmap[8], x, y);
+                    dc.DrawImage(_blockBitmap[24], x, y);
 
                     if (_animationStep < 9 && activeAnimX != null && activeAnimY != null)
                     {
@@ -290,10 +311,10 @@ namespace Puzzle
             }
 
             // Draw a rectangle box around the puzzle.
-            dc.DrawLine(pen, 0, 0, 0, 239);
-            dc.DrawLine(pen, 0, 0, 240, 0);
-            dc.DrawLine(pen, 0, 239, 240, 239);
-            dc.DrawLine(pen, 240, 0, 240, 239);
+            dc.DrawLine(pen, 0, 0, 0, 699);
+            dc.DrawLine(pen, 0, 0, 700, 0);
+            dc.DrawLine(pen, 0, 699, 700, 699);
+            dc.DrawLine(pen, 700, 0, 700, 699);
         }
 
         /// <summary>
@@ -303,7 +324,7 @@ namespace Puzzle
         public void Solve()
         {
             int i = 0;
-            for (i = 0; i < 9; i++)
+            for (i = 0; i < 25; i++)
             {
                 _blocks[i] = i;
             }
@@ -321,15 +342,31 @@ namespace Puzzle
         /// </summary>
         public void Reset()
         {
-            _blocks[0] = 3;
-            _blocks[1] = 8;
-            _blocks[2] = 0;
-            _blocks[3] = 6;
-            _blocks[4] = 2;
-            _blocks[5] = 5;
-            _blocks[6] = 1;
-            _blocks[7] = 4;
-            _blocks[8] = 7;
+            _blocks[0] = 17;
+            _blocks[1] = 4;
+            _blocks[2] = 22;
+            _blocks[3] = 1;
+            _blocks[4] = 13;
+            _blocks[5] = 8;
+            _blocks[6] = 24;
+            _blocks[7] = 6;
+            _blocks[8] = 19;
+            _blocks[9] = 11;
+            _blocks[10] = 3;
+            _blocks[11] = 20;
+            _blocks[12] = 15;
+            _blocks[13] = 9;
+            _blocks[14] = 0;
+            _blocks[15] = 23;
+            _blocks[16] = 5;
+            _blocks[17] = 14;
+            _blocks[18] = 2;
+            _blocks[19] = 18;
+            _blocks[20] = 10;
+            _blocks[21] = 21;
+            _blocks[22] = 7;
+            _blocks[23] = 16;
+            _blocks[24] = 12;
             Invalidate();
         }
 

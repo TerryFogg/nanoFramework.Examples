@@ -160,7 +160,4 @@
   <data name="Two" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Resources\GIF\Two.gif;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="xx" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>xx.dat;System.Byte[], mscorlib, Version=1.12.0.4, Culture=neutral, PublicKeyToken=c07d481e9758c731</value>
-  </data>
 </root>

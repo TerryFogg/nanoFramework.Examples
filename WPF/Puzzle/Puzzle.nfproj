@@ -68,13 +68,32 @@
     <None Include="Resources\Canvas Panel Icon.JPG" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Resources.resx">
-      <Generator>nFResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-  </ItemGroup>
-  <ItemGroup>
     <Content Include="Resources\nanoFramework.jpg" />
+    <Content Include="Resources\tile_r1_c1.jpg" />
+    <Content Include="Resources\tile_r1_c2.jpg" />
+    <Content Include="Resources\tile_r1_c3.jpg" />
+    <Content Include="Resources\tile_r1_c4.jpg" />
+    <Content Include="Resources\tile_r1_c5.jpg" />
+    <Content Include="Resources\tile_r2_c1.jpg" />
+    <Content Include="Resources\tile_r2_c2.jpg" />
+    <Content Include="Resources\tile_r2_c3.jpg" />
+    <Content Include="Resources\tile_r2_c4.jpg" />
+    <Content Include="Resources\tile_r2_c5.jpg" />
+    <Content Include="Resources\tile_r3_c1.jpg" />
+    <Content Include="Resources\tile_r3_c2.jpg" />
+    <Content Include="Resources\tile_r3_c3.jpg" />
+    <Content Include="Resources\tile_r3_c4.jpg" />
+    <Content Include="Resources\tile_r3_c5.jpg" />
+    <Content Include="Resources\tile_r4_c1.jpg" />
+    <Content Include="Resources\tile_r4_c2.jpg" />
+    <Content Include="Resources\tile_r4_c3.jpg" />
+    <Content Include="Resources\tile_r4_c4.jpg" />
+    <Content Include="Resources\tile_r4_c5.jpg" />
+    <Content Include="Resources\tile_r5_c1.jpg" />
+    <Content Include="Resources\tile_r5_c2.jpg" />
+    <Content Include="Resources\tile_r5_c3.jpg" />
+    <Content Include="Resources\tile_r5_c4.jpg" />
+    <Content Include="Resources\tile_r5_c5.jpg" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="mscorlib">
@@ -87,12 +106,19 @@
       <HintPath>..\..\packages\nanoFramework.Runtime.Native.1.7.11\lib\nanoFramework.Runtime.Native.dll</HintPath>
     </Reference>
     <Reference Include="nanoFramework.System.Collections">
-      <HintPath>..\..\packages\nanoFramework.System.Collections.1.5.67\lib\nanoFramework.System.Collections.dll</HintPath>
+      <HintPath>..\..\packages\nanoFramework.System.Collections.1.5.75\lib\nanoFramework.System.Collections.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\..\nanoFramework.Graphics\nanoFramework.Graphics.Core\nanoFramework.Graphics.Core.nfproj" />
     <ProjectReference Include="..\..\..\nanoFramework.Graphics\nanoFramework.Graphics\nanoFramework.Graphics.nfproj" />
+    <ProjectReference Include="..\..\..\nanoFramework.Runtime.Events\nanoFramework.Runtime.Events\nanoFramework.Runtime.Events.nfproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources.resx">
+      <Generator>nFResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(NanoFrameworkProjectSystemPath)NFProjectSystem.CSharp.targets" Condition="Exists('$(NanoFrameworkProjectSystemPath)NFProjectSystem.CSharp.targets')" />
   <ProjectExtensions>

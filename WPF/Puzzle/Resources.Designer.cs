@@ -33,18 +33,43 @@ namespace Puzzle
         {
             return ((nanoFramework.UI.Font)(nanoFramework.Runtime.Native.ResourceUtility.GetObject(ResourceManager, id)));
         }
+        internal static string GetString(Resources.StringResources id)
+        {
+            return ((string)(nanoFramework.Runtime.Native.ResourceUtility.GetObject(ResourceManager, id)));
+        }
         [System.SerializableAttribute()]
         internal enum BitmapResources : short
         {
-            b3 = -28145,
-            b4 = -27204,
-            b9 = -26019,
-            b5 = -20880,
-            b2 = -8183,
-            b1 = 10850,
-            b6 = 26679,
-            b7 = 31481,
-            b8 = 31966,
+            tile_r5_c1 = -27108,
+            tile_r2_c1 = -27075,
+            tile_r4_c1 = -27009,
+            tile_r1_c1 = -26728,
+            tile_r3_c1 = -26662,
+            tile_r4_c4 = -10237,
+            tile_r5_c4 = -10206,
+            tile_r2_c4 = -10171,
+            tile_r3_c4 = -10140,
+            tile_r1_c4 = -9306,
+            tile_r5_c5 = -1514,
+            tile_r2_c5 = -1481,
+            tile_r4_c5 = -1419,
+            tile_r1_c5 = -1382,
+            tile_r3_c5 = -1320,
+            tile_r3_c2 = 19482,
+            tile_r1_c2 = 19556,
+            tile_r4_c2 = 19641,
+            tile_r5_c2 = 19672,
+            tile_r2_c2 = 19707,
+            tile_r5_c3 = 30165,
+            tile_r4_c3 = 30202,
+            tile_r3_c3 = 30231,
+            tile_r2_c3 = 30260,
+            tile_r1_c3 = 30289,
+        }
+        [System.SerializableAttribute()]
+        internal enum StringResources : short
+        {
+            String1 = 1228,
         }
         [System.SerializableAttribute()]
         internal enum FontResources : short

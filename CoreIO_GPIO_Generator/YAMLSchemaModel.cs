@@ -36,7 +36,8 @@ public sealed class Pin
     public List<Adc>? Adc { get; set; }
     public List<Dac>? Dac { get; set; }
     public List<Touch>? Touch { get; set; }
-    public List<McPwm>? McPwm { get; set; }
+    public List<Pwm>? Pwm { get; set; }
+    public List<Uart>? Uart { get; set; }
     public Reserved? Reserved { get; set; }
 }
 
@@ -80,9 +81,19 @@ public sealed class Reserved
     public string Reason { get; set; } = "";
     public bool PreventUsage { get; set; }
 }
-public sealed class McPwm
+public sealed class Pwm
 {
     public string? Unit { get; set; } = "";
     public int Operator { get; set; }
     public string Signal { get; set; } = "";
 }
+public sealed class Uart
+{
+    public string? Unit { get; set; } = "";
+    public string Signal { get; set; } = "";
+}
+
+
+
+
+

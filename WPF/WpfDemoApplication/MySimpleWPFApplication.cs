@@ -26,25 +26,12 @@ namespace nf_WpfDemoApplication
         /// <summary>
         /// Sets focus on the main window.
         /// </summary>
+
+
         public void GoHome()
         {
             Buttons.Focus(MySimpleWPFApplication.mainWindow);
         }
-
-        static int PinNumber(char port, byte pin)
-        {
-            if (port < 'A' || port > 'J')
-                throw new ArgumentException();
-
-            return ((port - 'A') * 16) + pin;
-        }
-
-        internal void Start()
-        {
-           
-        }
-
-
 
         internal class PresentationWindow : Window
         {
@@ -125,6 +112,8 @@ namespace nf_WpfDemoApplication
                 m_MenuItemPanel.AddMenuItem(menuItem3);
                 m_MenuItemPanel.AddMenuItem(menuItem4);
                 m_MenuItemPanel.AddMenuItem(menuItem5);
+
+                
 
                 // Add the menu item panel to the main window panel
                 panel.Children.Add(m_MenuItemPanel);

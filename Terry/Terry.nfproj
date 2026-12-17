@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <NanoFrameworkProjectSystemPath>$(MSBuildExtensionsPath)\nanoFramework\v1.0\</NanoFrameworkProjectSystemPath>
+  </PropertyGroup>
+  <Import Project="$(NanoFrameworkProjectSystemPath)NFProjectSystem.Default.props" Condition="Exists('$(NanoFrameworkProjectSystemPath)NFProjectSystem.Default.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectTypeGuids>{11A8DD76-328B-46DF-9F39-F559912D0360};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <ProjectGuid>{35CC870A-7207-4010-AC7A-06A7DC5B8D7E}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <FileAlignment>512</FileAlignment>
+    <RootNamespace>Terry</RootNamespace>
+    <AssemblyName>Terry</AssemblyName>
+    <TargetFrameworkVersion>v1.0</TargetFrameworkVersion>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>direct</NuGetAuditMode>
+    <NuGetAuditLevel>low</NuGetAuditLevel>
+  </PropertyGroup>
+  <Import Project="$(NanoFrameworkProjectSystemPath)NFProjectSystem.props" Condition="Exists('$(NanoFrameworkProjectSystemPath)NFProjectSystem.props')" />
+  <ItemGroup>
+    <Compile Include="FontStyles.cs" />
+    <Compile Include="ImagesAsByteArrays\Canvas_Panel_IconJpg.cs" />
+    <Compile Include="ImagesAsByteArrays\Canvas_Panel_Icon_SmallJpg.cs" />
+    <Compile Include="ImagesAsByteArrays\Diagonal_Panel_IconJpg.cs" />
+    <Compile Include="ImagesAsByteArrays\Diagonal_Panel_Icon_SmallJpg.cs" />
+    <Compile Include="ImagesAsByteArrays\Free_Drawing_Panel_IconJpg.cs" />
+    <Compile Include="ImagesAsByteArrays\Free_Drawing_Panel_Icon_SmallJpg.cs" />
+    <Compile Include="ImagesAsByteArrays\Horizontal_Stack_Panel_IconJpg.cs" />
+    <Compile Include="ImagesAsByteArrays\Horizontal_Stack_Panel_Icon_SmallJpg.cs" />
+    <Compile Include="ImagesAsByteArrays\Scrollable_Panel_IconJpg.cs" />
+    <Compile Include="ImagesAsByteArrays\Scrollable_Panel_Icon_SmallJpg.cs" />
+    <Compile Include="ImagesAsByteArrays\Vertical_Stack_Panel_IconJpg.cs" />
+    <Compile Include="ImagesAsByteArrays\Vertical_Stack_Panel_Icon_SmallJpg.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\ResourceStrings.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <None Include="Resources\comicsansms16.tinyfnt" />
+    <None Include="Resources\courierregular10.tinyfnt" />
+    <None Include="Resources\ninab.tinyfnt" />
+    <None Include="Resources\segoeuiregular12.tinyfnt" />
+    <None Include="Resources\small.tinyfnt" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources.resx">
+      <Generator>nFResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\nanoFramework.Graphics\nanoFramework.Graphics.Core\nanoFramework.Graphics.Core.nfproj" />
+    <ProjectReference Include="..\..\nanoFramework.Graphics\nanoFramework.Graphics\nanoFramework.Graphics.nfproj" />
+    <ProjectReference Include="..\..\nanoFramework.IO\nanoFramework.IO.nfproj" />
+    <ProjectReference Include="..\..\nanoFramework.NativeIO\nanoFramework.NativeCalls.nfproj" />
+    <ProjectReference Include="..\..\nanoFramework.Runtime.Events\nanoFramework.Runtime.Events\nanoFramework.Runtime.Events.nfproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="mscorlib">
+      <HintPath>..\packages\nanoFramework.CoreLibrary.1.17.11\lib\mscorlib.dll</HintPath>
+    </Reference>
+    <Reference Include="nanoFramework.ResourceManager">
+      <HintPath>..\packages\nanoFramework.ResourceManager.1.2.32\lib\nanoFramework.ResourceManager.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Math">
+      <HintPath>..\packages\nanoFramework.System.Math.1.5.116\lib\System.Math.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <Import Project="$(NanoFrameworkProjectSystemPath)NFProjectSystem.CSharp.targets" Condition="Exists('$(NanoFrameworkProjectSystemPath)NFProjectSystem.CSharp.targets')" />
+  <ProjectExtensions>
+    <ProjectCapabilities>
+      <ProjectConfigurationsDeclaredAsItems />
+    </ProjectCapabilities>
+  </ProjectExtensions>
+</Project>
