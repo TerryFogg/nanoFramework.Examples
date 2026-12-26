@@ -1,14 +1,16 @@
 ﻿using nanoFramework.Presentation.Controls;
 using nanoFramework.Presentation.Media;
 using nanoFramework.UI;
-using nf_Fonts;
 using System.Drawing;
 using GraphicsDiagnostics;
+using Terry;
 
 public sealed class GraphicsDiagnosticsView : Panel
 {
 
     private int _currentTest = 1;
+    private readonly int _contentLeft;
+    private readonly int _contentWidth;
 
     public int CurrentTest
     {
@@ -20,8 +22,10 @@ public sealed class GraphicsDiagnosticsView : Panel
         }
     }
 
-    public GraphicsDiagnosticsView()
+    public GraphicsDiagnosticsView(int contentLeft, int screenWidth)
     {
+        _contentLeft = contentLeft;
+        _contentWidth = screenWidth - contentLeft;
     }
 
     protected override void MeasureOverride(int availableWidth, int availableHeight, out int desiredWidth, out int desiredHeight)
@@ -36,45 +40,146 @@ public sealed class GraphicsDiagnosticsView : Panel
 
     public override void OnRender(DrawingContext dc)
     {
-        Font font = Resources.GetFont(Resources.FontResources.small);
+        if (_currentTest != 10)
+        {
+            dc.Bitmap.FillRectangle(_contentLeft, 0, _contentWidth, ActualHeight, Color.Black);
+            DrawCompactTest(dc);
+        }
+    }
 
-        dc.Bitmap.FillRectangle(0, 0, ActualWidth, ActualHeight, Color.Black);
-
+    private void DrawCompactTest(DrawingContext dc)
+    {
         switch (_currentTest)
         {
             case 1:
-                DrawOpacityTest(dc);
+                DrawCompactHeader(dc, "1 - OPACITY", "Alpha blending", "More opaque to right");
+                DrawOpacitySamples(dc);
                 break;
-
             case 2:
-                DrawArgbTest(dc);
+                DrawCompactHeader(dc, "2 - ARGB ALPHA", "ARGB alpha channel", "A255 solid, A1 clear");
+                DrawArgbSamples(dc);
                 break;
-
             case 3:
-                DrawLineTest(dc);
+                DrawCompactHeader(dc, "3 - LINES", "Line primitives", "Smooth colored strokes");
+                DrawLineSamples(dc);
                 break;
-
             case 4:
-                DrawOutlineRectangleTest(dc);
+                DrawCompactHeader(dc, "4 - OUTLINES", "Border rendering", "Closed, even edges");
+                DrawOutlineSample(dc);
                 break;
-
             case 5:
-                DrawGradientRectangleTest(dc);
+                DrawCompactHeader(dc, "5 - GRADIENT", "Color interpolation", "Red blends into blue");
+                DrawGradientSample(dc);
                 break;
-
             case 6:
-                DrawRoundedRectangleTest(dc);
+                DrawCompactHeader(dc, "6 - ROUNDED", "Corner clipping", "Smooth, clean corners");
+                DrawRoundedSample(dc);
                 break;
-
             case 7:
-                DrawAeroButtonTest(dc);
+                DrawCompactHeader(dc, "7 - AERO", "Gloss composition", "Highlight and caption");
+                DrawAeroSample(dc);
                 break;
-
             case 8:
-                DrawGlassButtonTest(dc);
+                DrawCompactHeader(dc, "8 - GLASS", "Glass composition", "Reflection and glow");
+                DrawGlassButton(dc, _contentLeft + 12, 118, _contentWidth - 24, 44, Color.Cyan, "Glass");
+                DrawGlassButtonPressed(dc, _contentLeft + 12, 174, _contentWidth - 24, 44, Color.Cyan, "Pressed");
+                break;
+            case 9:
+                DrawCompactHeader(dc, "9 - RANDOM LINES", "Animated line rendering", "Random colors and thicknesses");
+                break;
+            case 10:
+                DrawCompactHeader(dc, "10 - MATRIX RAIN", "Animated character rendering", "Green glyphs fade as they fall");
+                break;
+            case 11:
+                DrawCompactHeader(dc, "11 - POLYGONS", "Polygon edge rendering", "Closed shapes with 3 to 8 sides");
+                break;
+            case 12:
+                DrawCompactHeader(dc, "12 - SHAPES", "Random filled shapes", "100 shapes then clear and repeat");
                 break;
         }
     }
+
+    private void DrawCompactHeader(DrawingContext dc, string title, string purpose, string expected)
+    {
+        dc.Bitmap.DrawText(title, Program.TitleFont, Color.White, _contentLeft + 5, 5);
+        dc.Bitmap.DrawText("Purpose", Program.NinaBFont, Color.Yellow, _contentLeft + 5, 32);
+        dc.Bitmap.DrawText(purpose, Program.SmallFont, Color.White, _contentLeft + 5, 49);
+        dc.Bitmap.DrawText("Look for", Program.NinaBFont, Color.Yellow, _contentLeft + 5, 72);
+        dc.Bitmap.DrawText(expected, Program.SmallFont, Color.White, _contentLeft + 5, 89);
+    }
+
+    private void DrawOpacitySamples(DrawingContext dc)
+    {
+        int width = (_contentWidth - 48) / 5;
+        int gap = 6;
+        int x = _contentLeft + (_contentWidth - (width * 5 + gap * 4)) / 2;
+        ushort[] opacity = new ushort[] { 0, 64, 128, 192, 256 };
+
+        for (int i = 0; i < opacity.Length; i++)
+        {
+            int sampleX = x + i * (width + gap);
+            dc.Bitmap.FillRectangle(sampleX, 126, width, 32, Color.Blue, opacity[i]);
+            dc.Bitmap.DrawText(opacity[i].ToString(), Program.SmallFont, Color.White, sampleX, 165);
+        }
+    }
+
+    private void DrawArgbSamples(DrawingContext dc)
+    {
+        int width = (_contentWidth - 52) / 3;
+        int gap = 10;
+        int x = _contentLeft + (_contentWidth - (width * 3 + gap * 2)) / 2;
+        int[] alpha = new int[] { 255, 128, 1 };
+
+        for (int i = 0; i < alpha.Length; i++)
+        {
+            int sampleX = x + i * (width + gap);
+            dc.Bitmap.FillRectangle(sampleX, 128, width, 42, Color.FromArgb(alpha[i], 255, 0, 0), Bitmap.OpacityOpaque);
+            dc.Bitmap.DrawText("A" + alpha[i].ToString(), Program.SmallFont, Color.White, sampleX, 177);
+        }
+    }
+
+    private void DrawLineSamples(DrawingContext dc)
+    {
+        int left = _contentLeft + 12;
+        int right = _contentLeft + _contentWidth - 12;
+        dc.Bitmap.DrawLine(Color.Red, 2, left, 126, right, 126);
+        dc.Bitmap.DrawLine(Color.Green, 2, left, 151, right, 183);
+        dc.Bitmap.DrawLine(Color.Blue, 2, left, 183, right, 151);
+    }
+
+    private void DrawOutlineSample(DrawingContext dc)
+    {
+        int width = _contentWidth - 36;
+        int x = _contentLeft + (_contentWidth - width) / 2;
+        dc.Bitmap.DrawRectangle(Color.Yellow, 2, x, 124, width, 82, 0, 0, Color.Black, 0, 0, Color.Black, 0, 0, Bitmap.OpacityTransparent);
+    }
+
+    private void DrawGradientSample(DrawingContext dc)
+    {
+        int width = _contentWidth - 28;
+        int x = _contentLeft + (_contentWidth - width) / 2;
+        dc.Bitmap.DrawRectangle(Color.White, 1, x, 127, width, 62, 0, 0, Color.Red, x, 127, Color.Blue, x + width, 127, Bitmap.OpacityOpaque);
+    }
+
+    private void DrawRoundedSample(DrawingContext dc)
+    {
+        int width = _contentWidth - 28;
+        int x = _contentLeft + (_contentWidth - width) / 2;
+        dc.Bitmap.DrawRectangle(Color.White, 2, x, 121, width, 84, 16, 16, Color.LightBlue, x, 121, Color.DarkBlue, x, 205, Bitmap.OpacityOpaque);
+    }
+
+    private void DrawAeroSample(DrawingContext dc)
+    {
+        int x = _contentLeft + 12;
+        int y = 131;
+        int width = _contentWidth - 24;
+        int height = 60;
+        dc.Bitmap.DrawRectangle(Color.Cyan, 1, x, y, width, height, 10, 10, Color.DeepSkyBlue, x, y, Color.DarkBlue, x, y + height, Bitmap.OpacityOpaque);
+        dc.Bitmap.DrawRectangle(Color.White, 0, x + 5, y + 4, width - 10, 8, 6, 6, Color.White, 0, 0, Color.White, 0, 0, 128);
+        dc.Bitmap.DrawRoundRectangle(x + 1, y + 1, width - 2, height - 2, 1, 9, 9, Color.White);
+        dc.Bitmap.DrawText("Aero", Program.NinaBFont, Color.White, x + width / 2 - 18, y + 32);
+    }
+
     private void DrawOpacityTest(DrawingContext dc)
     {
         dc.Bitmap.DrawText("TEST 1 - OPACITY", Program.TitleFont, Color.White, 5, 5);
@@ -303,6 +408,6 @@ public sealed class GraphicsDiagnosticsView : Panel
         // Inner border.
         dc.Bitmap.DrawRoundRectangle(x + 1, y + 1, width - 2, height - 2, 1, 11, 11, Color.LightGray);
         // Caption.
-        dc.Bitmap.DrawText(caption, Program.NinaBFont, Color.White, x + 55, y + 17);
+        dc.Bitmap.DrawText(caption, Program.NinaBFont, Color.White, x + width / 2 - 24, y + 17);
     }
 }

@@ -29,10 +29,48 @@ namespace NFApp1
         {
             return ((nanoFramework.UI.Bitmap)(nanoFramework.Runtime.Native.ResourceUtility.GetObject(ResourceManager, id)));
         }
+        internal static nanoFramework.UI.Font GetFont(Resource1.FontResources id)
+        {
+            return ((nanoFramework.UI.Font)(nanoFramework.Runtime.Native.ResourceUtility.GetObject(ResourceManager, id)));
+        }
+        internal static string GetString(Resource1.StringResources id)
+        {
+            return ((string)(nanoFramework.Runtime.Native.ResourceUtility.GetObject(ResourceManager, id)));
+        }
+        internal static byte[] GetBytes(Resource1.BinaryResources id)
+        {
+            return ((byte[])(nanoFramework.Runtime.Native.ResourceUtility.GetObject(ResourceManager, id)));
+        }
         [System.SerializableAttribute()]
         internal enum BitmapResources : short
         {
-            Res1 = 30480,
+            Res4 = -24229,
+            Res32 = -16932,
+            BestCompression = -14752,
+            Football = -9274,
+            Res8 = 6505,
+            nanoframeworkingicons = 9384,
+            BestCompressionLowQuality = 17511,
+            Res24 = 18010,
+            BestQuality = 29112,
+            res1 = 29552,
+        }
+        [System.SerializableAttribute()]
+        internal enum BinaryResources : short
+        {
+            touchgfx = -2968,
+        }
+        [System.SerializableAttribute()]
+        internal enum StringResources : short
+        {
+            String2 = 1225,
+            String1 = 1228,
+            String3 = 1230,
+        }
+        [System.SerializableAttribute()]
+        internal enum FontResources : short
+        {
+            comicsansms16 = 18566,
         }
     }
 }

@@ -118,7 +118,49 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="Res1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\Res1.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="BestCompression" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\BestCompression.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="BestCompressionLowQuality" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\BestCompressionLowQuality.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="BestQuality" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\BestQuality.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="comicsansms16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\comicsansms16.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Football" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Football.gif;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="nanoframeworkingicons" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\nanoframeworkingicons.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="res1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>res1.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Res4" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Res4.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Res8" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Res8.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Res24" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Res24.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Res32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Res32.bmp;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="String1" xml:space="preserve">
+    <value>This is a string</value>
+  </data>
+  <data name="String2" xml:space="preserve">
+    <value>This is another string</value>
+  </data>
+  <data name="String3" xml:space="preserve">
+    <value>sssss</value>
+  </data>
+  <data name="touchgfx" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\touchgfx.ico;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
 </root>

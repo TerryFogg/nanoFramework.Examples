@@ -39,10 +39,6 @@
     <None Include="CoreIO.md" />
     <None Include="packages.config" />
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\..\nanoFramework.IO\nanoFramework.IO.nfproj" />
-    <ProjectReference Include="..\..\nanoFramework.NativeIO\nanoFramework.NativeCalls.nfproj" />
-  </ItemGroup>
   <Import Project="$(NanoFrameworkProjectSystemPath)NFProjectSystem.CSharp.targets" Condition="Exists('$(NanoFrameworkProjectSystemPath)NFProjectSystem.CSharp.targets')" />
   <ProjectExtensions>
     <ProjectCapabilities>
