@@ -22,6 +22,16 @@
   </PropertyGroup>
   <Import Project="$(NanoFrameworkProjectSystemPath)NFProjectSystem.props" Condition="Exists('$(NanoFrameworkProjectSystemPath)NFProjectSystem.props')" />
   <ItemGroup>
+    <Compile Include="DiagnosticSample.cs" />
+    <Compile Include="DrawAeroSamples.cs" />
+    <Compile Include="DrawArgbSamples.cs" />
+    <Compile Include="DrawGlassSamples.cs" />
+    <Compile Include="DrawLineSamples.cs" />
+    <Compile Include="DrawOpacitySamples.cs" />
+    <Compile Include="DrawOutlineSamples.cs" />
+    <Compile Include="DrawRoundedSamples.cs" />
+    <Compile Include="FireworksPanel.cs" />
+    <Compile Include="GradientPanel.cs" />
     <Compile Include="ImagesAsByteArrays\Canvas_Panel_IconJpg.cs" />
     <Compile Include="ImagesAsByteArrays\Canvas_Panel_Icon_SmallJpg.cs" />
     <Compile Include="ImagesAsByteArrays\Diagonal_Panel_IconJpg.cs" />
@@ -47,6 +57,7 @@
       <DependentUpon>Resource1.resx</DependentUpon>
     </Compile>
     <Compile Include="ShapesPanel.cs" />
+    <Compile Include="TouchDisplayDrawingPanel.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\comicsansms16.tinyfnt" />

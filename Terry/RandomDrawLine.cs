@@ -13,6 +13,7 @@ namespace GraphicsDiagnostics
     {
         private const int AccumulatedLineCount = 100;
         private const int MaximumLineThickness = 5;
+        private const int HeaderHeight = 84;
 
         private enum AnimationPhase
         {
@@ -40,6 +41,7 @@ namespace GraphicsDiagnostics
             }
         }
 
+        private readonly int _screenLeft;
         private readonly int _panelWidth;
         private readonly int _panelHeight;
         private readonly Random _random = new Random();
@@ -49,8 +51,9 @@ namespace GraphicsDiagnostics
         private AnimationPhase _phase;
         private int _lineCount;
 
-        public RandomDrawLine(int panelWidth, int panelHeight)
+        public RandomDrawLine(int screenLeft, int panelWidth, int panelHeight)
         {
+            _screenLeft = screenLeft;
             _panelWidth = panelWidth;
             _panelHeight = panelHeight;
             Width = panelWidth;
@@ -158,11 +161,12 @@ namespace GraphicsDiagnostics
 
         private LineData CreateRandomLine(int maximumThickness)
         {
+            int drawingHeight = _panelHeight - HeaderHeight;
             return new LineData(
                 _random.Next(_panelWidth),
-                _random.Next(_panelHeight),
+                HeaderHeight + _random.Next(drawingHeight),
                 _random.Next(_panelWidth),
-                _random.Next(_panelHeight),
+                HeaderHeight + _random.Next(drawingHeight),
                 (ushort)(_random.Next(maximumThickness) + 1),
                 Color.FromArgb(_random.Next(256), _random.Next(256), _random.Next(256)));
         }
@@ -170,6 +174,7 @@ namespace GraphicsDiagnostics
         private void DrawBackground(DrawingContext dc)
         {
             dc.DrawRectangle(new SolidColorBrush(Color.Black), new Pen(Color.Black), 0, 0, _panelWidth, _panelHeight);
+            DiagnosticSample.DrawHeader(dc.Bitmap, _screenLeft, _panelWidth, "9 - RANDOM LINES", "Random lines", "Color + width");
         }
 
         private static void DrawLine(DrawingContext dc, LineData line)

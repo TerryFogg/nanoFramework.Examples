@@ -10,8 +10,9 @@ namespace GraphicsDiagnostics
 {
     public sealed class PolygonPanel : Panel
     {
-        private const int PolygonCount = 6;
+        private const int PolygonCount = 12;
         private const int FirstSideCount = 3;
+        private const int ColumnCount = 3;
         private static readonly int[] TriangleVertices = new int[] { 0, -100, 87, 50, -87, 50 };
         private static readonly int[] SquareVertices = new int[] { 0, -100, 100, 0, 0, 100, -100, 0 };
         private static readonly int[] PentagonVertices = new int[] { 0, -100, 95, -31, 59, 81, -59, 81, -95, -31 };
@@ -56,48 +57,61 @@ namespace GraphicsDiagnostics
         public override void OnRender(DrawingContext dc)
         {
             dc.Bitmap.FillRectangle(_screenLeft, 0, _panelWidth, _panelHeight, Color.Black);
-            dc.Bitmap.DrawText("11 - POLYGONS", Program.TitleFont, Color.White, _screenLeft + 5, 5);
-            dc.Bitmap.DrawText("Outline test: 3 to 8 sides", Program.SmallFont, Color.Yellow, _screenLeft + 5, 27);
+            DiagnosticSample.DrawHeader(dc.Bitmap, _screenLeft, _panelWidth, "11 - POLYGONS", "Polygon styles", "Line / fill + stroke");
 
-            int sampleTop = 48;
-            int sampleHeight = (_panelHeight - sampleTop) / 3;
-            int cellWidth = _panelWidth / 2;
+            int sampleTop = 90;
+            int sampleHeight = (_panelHeight - sampleTop) / 4;
+            int cellWidth = _panelWidth / ColumnCount;
 
             for (int index = 0; index < PolygonCount; index++)
             {
-                int sides = FirstSideCount + index;
-                int column = index % 2;
-                int row = index / 2;
+                int style = index / 6;
+                int sides = FirstSideCount + index % 6;
+                int column = index % ColumnCount;
+                int row = index / ColumnCount;
                 int cellX = _screenLeft + column * cellWidth;
                 int cellY = sampleTop + row * sampleHeight;
                 int centerX = cellX + cellWidth / 2;
-                int centerY = cellY + sampleHeight / 2 + 10;
+                int centerY = cellY + sampleHeight / 2 + 6;
                 int radiusX = cellWidth / 2 - 8;
-                int radiusY = sampleHeight / 2 - 12;
+                int radiusY = sampleHeight / 2 - 9;
                 int radius = radiusX < radiusY ? radiusX : radiusY;
 
-                if (radius < 4)
+                if (radius < 3)
                 {
-                    radius = 4;
+                    radius = 3;
                 }
 
-                dc.Bitmap.DrawText(sides.ToString() + " sides", Program.SmallFont, Color.White, cellX + 4, cellY + 1);
-                DrawPolygon(dc, centerX, centerY, radius, sides, ColorForIndex(index));
+                string label = (style == 0 ? "Line " : "Fill ") + sides.ToString();
+                dc.Bitmap.DrawText(label, Program.SmallFont, Color.White, cellX + 3, cellY + 1);
+                DrawPolygon(dc, centerX, centerY, radius, sides, style != 0, index % 6);
             }
         }
 
-        private void DrawPolygon(DrawingContext dc, int centerX, int centerY, int radius, int sides, Color color)
+        private void DrawPolygon(DrawingContext dc, int centerX, int centerY, int radius, int sides, bool filled, int colorIndex)
         {
             int[] vertices = GetVertices(sides);
+            int[] points = new int[sides * 2];
+
+            for (int vertex = 0; vertex < sides; vertex++)
+            {
+                points[vertex * 2] = centerX + vertices[vertex * 2] * radius / 100;
+                points[vertex * 2 + 1] = centerY + vertices[vertex * 2 + 1] * radius / 100;
+            }
+
+            Color strokeColor = ColorForIndex(colorIndex);
+            if (filled)
+            {
+                dc.DrawPolygon(new SolidColorBrush(FillColorForIndex(colorIndex)), new Pen(strokeColor, 2), points);
+                return;
+            }
 
             for (int vertex = 0; vertex < sides; vertex++)
             {
                 int nextVertex = (vertex + 1) % sides;
-                int startX = centerX + vertices[vertex * 2] * radius / 100;
-                int startY = centerY + vertices[vertex * 2 + 1] * radius / 100;
-                int endX = centerX + vertices[nextVertex * 2] * radius / 100;
-                int endY = centerY + vertices[nextVertex * 2 + 1] * radius / 100;
-                dc.Bitmap.DrawLine(color, 2, startX, startY, endX, endY);
+                dc.Bitmap.DrawLine(strokeColor, 2,
+                    points[vertex * 2], points[vertex * 2 + 1],
+                    points[nextVertex * 2], points[nextVertex * 2 + 1]);
             }
         }
 
@@ -136,6 +150,25 @@ namespace GraphicsDiagnostics
                     return Color.Orange;
                 default:
                     return Color.LightBlue;
+            }
+        }
+
+        private static Color FillColorForIndex(int index)
+        {
+            switch (index)
+            {
+                case 0:
+                    return Color.Red;
+                case 1:
+                    return Color.Blue;
+                case 2:
+                    return Color.Magenta;
+                case 3:
+                    return Color.Green;
+                case 4:
+                    return Color.Cyan;
+                default:
+                    return Color.Yellow;
             }
         }
     }

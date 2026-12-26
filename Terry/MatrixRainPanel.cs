@@ -39,9 +39,11 @@ namespace GraphicsDiagnostics
     {
         private const string AvailableLetterChars = "abcdefghijklmnopqrstuvwxyz1234567890";
         private const ushort FadeOpacity = 1;
+        private const int HeaderHeight = 84;
 
         private readonly int _screenLeft;
         private readonly int _rowCount;
+        private readonly int _rainHeight;
         private readonly Bitmap _frameBitmap;
         private Timer _frameTimer;
         private bool _frameQueued;
@@ -63,8 +65,6 @@ namespace GraphicsDiagnostics
         private int _panelWidth;
         private int _panelHeight;
 
-        private int BoundaryCheck { get; set; }
-
         public MatrixRainPanel(int screenLeft, int panelWidth, int panelHeight)
         {
             _screenLeft = screenLeft;
@@ -72,14 +72,14 @@ namespace GraphicsDiagnostics
             _panelHeight = panelHeight;
             Width = panelWidth;
             Height = panelHeight;
-            BoundaryCheck = panelHeight;
 
             xOffset = 1;
             yOffset = 1;
             MatrixFont = Resource1.GetFont(Resource1.FontResources.MatrixFont);
             LetterAdvanceWidth = MatrixFont.CharWidth('c');
             LetterAdvanceHeight = MatrixFont.Height;
-            _rowCount = (panelHeight + LetterAdvanceHeight - 1) / LetterAdvanceHeight;
+            _rainHeight = panelHeight - HeaderHeight;
+            _rowCount = (_rainHeight + LetterAdvanceHeight - 1) / LetterAdvanceHeight;
             Drops = new int[panelWidth / LetterAdvanceWidth];
             _frameBitmap = new Bitmap(panelWidth, panelHeight);
             _frameBitmap.FillRectangle(0, 0, panelWidth, panelHeight, Color.Black, Bitmap.OpacityOpaque);
@@ -100,6 +100,7 @@ namespace GraphicsDiagnostics
             }
 
             _frameBitmap.FillRectangle(0, 0, _panelWidth, _panelHeight, Color.Black, Bitmap.OpacityOpaque);
+            DrawHeader();
             _isAnimating = true;
             Visibility = Visibility.Visible;
             _frameTimer = new Timer(OnFrameTimer, null, 0, 50);
@@ -137,6 +138,11 @@ namespace GraphicsDiagnostics
             }
         }
 
+        private void DrawHeader()
+        {
+            DiagnosticSample.DrawHeader(_frameBitmap, 0, _panelWidth, "10 - MATRIX RAIN", "Falling glyphs", "Green fade trail");
+        }
+
         private object RenderFrameOnDispatcher(object state)
         {
             _frameQueued = false;
@@ -146,11 +152,11 @@ namespace GraphicsDiagnostics
             }
 
             _frameBitmap.DrawRectangle(Color.Black, thicknessOutline: 0,
-                                       x: 0, y: 0,
-                                       width: _panelWidth, height: _panelHeight,
+                                       x: 0, y: HeaderHeight,
+                                       width: _panelWidth, height: _rainHeight,
                                        xCornerRadius: 0, yCornerRadius: 0,
                                        colorGradientStart: Color.Black,
-                                       xGradientStart: 0, yGradientStart: 0,
+                                       xGradientStart: 0, yGradientStart: HeaderHeight,
                                        colorGradientEnd: Color.Black,
                                        xGradientEnd: _panelWidth, yGradientEnd: _panelHeight,
                                        opacity: FadeOpacity);
@@ -158,14 +164,14 @@ namespace GraphicsDiagnostics
             for (int column = 0; column < Drops.Length; column++)
             {
                 int drop = Drops[column];
-                int y = yOffset + LetterAdvanceHeight * drop;
+                int y = HeaderHeight + yOffset + LetterAdvanceHeight * drop;
                 if (y + LetterAdvanceHeight < _panelHeight)
                 {
                     char glyph = AvailableLetterChars[random.Next(AvailableLetterChars.Length - 1)];
                     _frameBitmap.DrawChar(glyph, xOffset + LetterAdvanceWidth * column, y, TextColour, MatrixFont);
                 }
 
-                if (drop * LetterAdvanceHeight > BoundaryCheck && random.Next(1000) > 940)
+                if (drop * LetterAdvanceHeight > _rainHeight && random.Next(1000) > 940)
                 {
                     drop = 0;
                 }

@@ -12,7 +12,7 @@ namespace GraphicsDiagnostics
     public sealed class ShapesPanel : Panel
     {
         private const int AccumulatedShapeCount = 100;
-        private const int HeaderHeight = 42;
+        private const int HeaderHeight = 84;
 
         private enum AnimationPhase
         {
@@ -101,8 +101,7 @@ namespace GraphicsDiagnostics
             if (_phase == AnimationPhase.ClearAccumulation)
             {
                 dc.Bitmap.FillRectangle(_screenLeft, 0, _panelWidth, _panelHeight, Color.Black);
-                dc.Bitmap.DrawText("12 - SHAPES", Program.TitleFont, Color.White, _screenLeft + 5, 5);
-                dc.Bitmap.DrawText("100 random squares, rectangles and ellipses", Program.SmallFont, Color.Yellow, _screenLeft + 5, 27);
+                DrawHeader(dc);
             }
             else
             {
@@ -117,6 +116,11 @@ namespace GraphicsDiagnostics
                 _nextShapeQueued = true;
                 Dispatcher.BeginInvoke(new DispatcherOperationCallback(AdvanceAnimationAfterRender), null);
             }
+        }
+
+        private void DrawHeader(DrawingContext dc)
+        {
+            DiagnosticSample.DrawHeader(dc.Bitmap, _screenLeft, _panelWidth, "12 - SHAPES", "Filled shapes", "100 then clear");
         }
 
         private object AdvanceAnimationAfterRender(object state)

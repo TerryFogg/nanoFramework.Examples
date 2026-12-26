@@ -16,7 +16,7 @@ namespace GraphicsDiagnostics
         {
             "1 Opacity", "2 ARGB", "3 Lines", "4 Outline",
             "5 Gradient", "6 Rounded", "7 Aero", "8 Glass",
-            "9 Random Lines", "10 Matrix Rain", "11 Polygons", "12 Shapes"
+            "9 Random Lines", "10 Matrix Rain", "11 Polygons", "12 Shapes", "13 Fireworks", "14 Touch Drawing"
         };
 
         private readonly int _navigationWidth;
@@ -25,6 +25,8 @@ namespace GraphicsDiagnostics
         private readonly MatrixRainPanel _matrixRainPanel;
         private readonly PolygonPanel _polygonPanel;
         private readonly ShapesPanel _shapesPanel;
+        private readonly FireworksPanel _fireworksPanel;
+        private readonly TouchDisplayDrawingPanel _touchDisplayDrawingPanel;
         private readonly NavigationPanel _navigationPanel;
 
         public GraphicsDiagnosticsWindow()
@@ -60,7 +62,7 @@ namespace GraphicsDiagnostics
             _diagnosticsView.Height = Height;
             root.Children.Add(_diagnosticsView);
 
-            _randomDrawLine = new RandomDrawLine(Width - _navigationWidth, Height);
+            _randomDrawLine = new RandomDrawLine(_navigationWidth, Width - _navigationWidth, Height);
             Canvas.SetLeft(_randomDrawLine, _navigationWidth);
             Canvas.SetTop(_randomDrawLine, 0);
             root.Children.Add(_randomDrawLine);
@@ -80,8 +82,27 @@ namespace GraphicsDiagnostics
             Canvas.SetTop(_shapesPanel, 0);
             root.Children.Add(_shapesPanel);
 
+            _fireworksPanel = new FireworksPanel(_navigationWidth, Width - _navigationWidth, Height);
+            Canvas.SetLeft(_fireworksPanel, _navigationWidth);
+            Canvas.SetTop(_fireworksPanel, 0);
+            root.Children.Add(_fireworksPanel);
+
+            _touchDisplayDrawingPanel = new TouchDisplayDrawingPanel(_navigationWidth, Width - _navigationWidth, Height);
+            Canvas.SetLeft(_touchDisplayDrawingPanel, _navigationWidth);
+            Canvas.SetTop(_touchDisplayDrawingPanel, 0);
+            root.Children.Add(_touchDisplayDrawingPanel);
+
             _navigationPanel = new NavigationPanel(_navigationWidth, Height);
             root.Children.Add(_navigationPanel);
+            TouchGestureChanged += OnTouchGestureChanged;
+        }
+
+        private void OnTouchGestureChanged(object sender, TouchGestureEventArgs e)
+        {
+            if (_navigationPanel.SelectedTest == 14)
+            {
+                _touchDisplayDrawingPanel.ShowGesture(e.Gesture);
+            }
         }
 
         protected override void OnTouchDown(TouchEventArgs e)
@@ -163,11 +184,29 @@ namespace GraphicsDiagnostics
             {
                 _shapesPanel.Stop();
             }
+
+            if (testNumber == 13)
+            {
+                _fireworksPanel.Start();
+            }
+            else
+            {
+                _fireworksPanel.Stop();
+            }
+
+            if (testNumber == 14)
+            {
+                _touchDisplayDrawingPanel.Start();
+            }
+            else
+            {
+                _touchDisplayDrawingPanel.Stop();
+            }
         }
 
         private sealed class NavigationPanel : Panel
         {
-            private const int PreferredButtonHeight = 48;
+            private const int ButtonHeight = 64;
             private readonly int _panelWidth;
             private readonly int _panelHeight;
             private int _selectedTest = 1;
@@ -206,7 +245,15 @@ namespace GraphicsDiagnostics
                     return -1;
                 }
 
-                return (y - listTop) / GetRowHeight(listBottom - listTop);
+                int rowOffset = y - listTop;
+                int row = rowOffset / ButtonHeight;
+                int positionInRow = rowOffset % ButtonHeight;
+                if (row >= GetVisibleTestCount() || positionInRow < 2 || positionInRow >= ButtonHeight - 2)
+                {
+                    return -1;
+                }
+
+                return row;
             }
 
             public void Scroll(int direction)
@@ -246,8 +293,6 @@ namespace GraphicsDiagnostics
                 DrawArrowButton(dc, 4, _panelHeight - ArrowHeight, arrowWidth, ArrowHeight, _firstVisibleTest + GetVisibleTestCount() < TestLabels.Length, true);
 
                 int listTop = HeaderHeight + ArrowHeight + 4;
-                int listBottom = _panelHeight - ArrowHeight - 4;
-                int rowHeight = GetRowHeight(listBottom - listTop);
 
                 for (int row = 0; row < GetVisibleTestCount(); row++)
                 {
@@ -258,9 +303,9 @@ namespace GraphicsDiagnostics
                     }
 
                     int x = 4;
-                    int y = listTop + row * rowHeight + 2;
+                    int y = listTop + row * ButtonHeight + 2;
                     int buttonWidth = _panelWidth - 8;
-                    int buttonHeight = rowHeight - 4;
+                    int buttonHeight = ButtonHeight - 4;
                     Color fill = testIndex + 1 == _selectedTest ? Color.DarkBlue : Color.FromArgb(38, 48, 62);
                     Color border = testIndex + 1 == _selectedTest ? Color.Cyan : Color.Gray;
 
@@ -273,7 +318,7 @@ namespace GraphicsDiagnostics
             private int GetVisibleTestCount()
             {
                 int listHeight = _panelHeight - HeaderHeight - 2 * ArrowHeight - 8;
-                int visibleCount = listHeight / PreferredButtonHeight;
+                int visibleCount = listHeight / ButtonHeight;
                 if (visibleCount < 1)
                 {
                     visibleCount = 1;
@@ -285,12 +330,6 @@ namespace GraphicsDiagnostics
                 }
 
                 return visibleCount;
-            }
-
-            private int GetRowHeight(int listHeight)
-            {
-                int rowHeight = listHeight / GetVisibleTestCount();
-                return rowHeight > 0 ? rowHeight : 1;
             }
 
             private void EnsureSelectedTestVisible()
