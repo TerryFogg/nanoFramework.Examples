@@ -11,7 +11,16 @@ namespace GraphicsDiagnostics
     public sealed class TouchDisplayDrawingPanel : Panel
     {
         private const int HeaderHeight = 84;
+        private const int StatusHeight = 24;
+        private const int GradientHeight = 40;
+        private const int GradientTop = HeaderHeight + StatusHeight;
+        private const int DrawingTop = GradientTop + GradientHeight;
         private const int PointCapacity = 250;
+
+        private static readonly Color[] GradientColors = new Color[]
+        {
+            Color.Red, Color.Yellow, Color.Lime, Color.Cyan, Color.Blue, Color.Magenta, Color.Red
+        };
 
         private struct TouchPoint
         {
@@ -27,7 +36,10 @@ namespace GraphicsDiagnostics
         private int _nextPoint;
         private int _touchX;
         private int _touchY;
+        private int _selectedColorX;
+        private Color _selectedDrawingColor = Color.Blue;
         private bool _isTouching;
+        private bool _isSelectingColor;
         private string _gestureDirection;
         private string _touchStatus = "Touch and drag to draw";
 
@@ -46,6 +58,9 @@ namespace GraphicsDiagnostics
             _pointCount = 0;
             _nextPoint = 0;
             _isTouching = false;
+            _isSelectingColor = false;
+            _selectedColorX = _panelWidth / 2;
+            _selectedDrawingColor = GetGradientColor(_selectedColorX);
             _gestureDirection = null;
             _touchStatus = "Touch and drag to draw";
             Visibility = Visibility.Visible;
@@ -74,7 +89,15 @@ namespace GraphicsDiagnostics
             int x;
             int y;
             e.GetPosition((UIElement)this, 0, out x, out y);
-            if (y < HeaderHeight)
+            if (y >= GradientTop && y < DrawingTop)
+            {
+                _isSelectingColor = true;
+                SelectDrawingColor(x);
+                e.Handled = true;
+                return;
+            }
+
+            if (y < DrawingTop)
             {
                 return;
             }
@@ -94,17 +117,24 @@ namespace GraphicsDiagnostics
         protected override void OnTouchMove(TouchEventArgs e)
         {
             base.OnTouchMove(e);
+            int x;
+            int y;
+            e.GetPosition((UIElement)this, 0, out x, out y);
+            if (_isSelectingColor)
+            {
+                SelectDrawingColor(x);
+                e.Handled = true;
+                return;
+            }
+
             if (!_isTouching)
             {
                 return;
             }
 
-            int x;
-            int y;
-            e.GetPosition((UIElement)this, 0, out x, out y);
-            if (y < HeaderHeight)
+            if (y < DrawingTop)
             {
-                y = HeaderHeight;
+                y = DrawingTop;
             }
             else if (y >= _panelHeight)
             {
@@ -124,6 +154,13 @@ namespace GraphicsDiagnostics
         protected override void OnTouchUp(TouchEventArgs e)
         {
             base.OnTouchUp(e);
+            if (_isSelectingColor)
+            {
+                _isSelectingColor = false;
+                e.Handled = true;
+                return;
+            }
+
             if (!_isTouching)
             {
                 return;
@@ -132,6 +169,15 @@ namespace GraphicsDiagnostics
             int x;
             int y;
             e.GetPosition((UIElement)this, 0, out x, out y);
+            if (y < DrawingTop)
+            {
+                y = DrawingTop;
+            }
+            else if (y >= _panelHeight)
+            {
+                y = _panelHeight - 1;
+            }
+
             _touchX = x;
             _touchY = y;
             AddPoint(x, y);
@@ -183,14 +229,18 @@ namespace GraphicsDiagnostics
             dc.DrawRectangle(new SolidColorBrush(Color.Black), new Pen(Color.Black), 0, 0, _panelWidth, _panelHeight);
             DiagnosticSample.DrawHeader(dc.Bitmap, _screenLeft, _panelWidth,
                 "14 - TOUCH DRAWING", "Touch input", "Drag to draw a path");
-            dc.Bitmap.DrawText(_touchStatus, Program.SmallFont, Color.Cyan, _screenLeft + 8, HeaderHeight + 4);
+            string status = _isTouching
+                ? "Drawing (" + _touchX.ToString() + "," + _touchY.ToString() + ")"
+                : _touchStatus;
+            dc.Bitmap.DrawText(status, Program.SmallFont, Color.Cyan, _screenLeft + 8, HeaderHeight + 4);
+            DrawColorGradient(dc.Bitmap);
 
             int firstPoint = _pointCount == PointCapacity ? _nextPoint : 0;
             for (int index = 1; index < _pointCount; index++)
             {
                 TouchPoint start = _points[(firstPoint + index - 1) % PointCapacity];
                 TouchPoint end = _points[(firstPoint + index) % PointCapacity];
-                dc.DrawLine(new Pen(Color.Blue, 3), start.X, start.Y, end.X, end.Y);
+                dc.DrawLine(new Pen(_selectedDrawingColor, 3), start.X, start.Y, end.X, end.Y);
             }
 
             if (_pointCount > 0)
@@ -200,12 +250,73 @@ namespace GraphicsDiagnostics
                 dc.DrawEllipse(new SolidColorBrush(Color.Lime), new Pen(Color.White, 1), first.X - 4, first.Y - 4, 4, 4);
                 dc.DrawEllipse(new SolidColorBrush(Color.Red), new Pen(Color.White, 1), last.X - 4, last.Y - 4, 4, 4);
             }
+        }
 
-            if (_isTouching)
+        private void SelectDrawingColor(int x)
+        {
+            if (_panelWidth <= 0)
             {
-                dc.Bitmap.DrawText("(" + _touchX.ToString() + "," + _touchY.ToString() + ")",
-                    Program.SmallFont, Color.White, _screenLeft + 8, HeaderHeight + 24);
+                return;
             }
+
+            if (x < 0)
+            {
+                x = 0;
+            }
+            else if (x >= _panelWidth)
+            {
+                x = _panelWidth - 1;
+            }
+
+            _selectedColorX = x;
+            _selectedDrawingColor = GetGradientColor(x);
+            _touchStatus = "Drawing color selected";
+            InvalidateRect(0, HeaderHeight, _panelWidth, StatusHeight + GradientHeight);
+        }
+
+        private void DrawColorGradient(Bitmap bitmap)
+        {
+            int segmentWidth = _panelWidth / (GradientColors.Length - 1);
+            if (segmentWidth <= 0)
+            {
+                return;
+            }
+
+            for (int segment = 0; segment < GradientColors.Length - 1; segment++)
+            {
+                int x = segment * segmentWidth;
+                int width = segment == GradientColors.Length - 2 ? _panelWidth - x : segmentWidth;
+                bitmap.DrawRectangle(Color.Black, 0, _screenLeft + x, GradientTop, width, GradientHeight,
+                    0, 0, GradientColors[segment], _screenLeft + x, GradientTop,
+                    GradientColors[segment + 1], _screenLeft + x + width, GradientTop, Bitmap.OpacityOpaque);
+            }
+
+            bitmap.DrawRectangle(_screenLeft, GradientTop, _panelWidth, GradientHeight, 1, Color.White);
+            int markerX = _screenLeft + _selectedColorX;
+            bitmap.DrawLine(Color.White, 2, markerX, GradientTop, markerX, GradientTop + GradientHeight - 1);
+        }
+
+        private Color GetGradientColor(int x)
+        {
+            if (_panelWidth <= 1)
+            {
+                return GradientColors[0];
+            }
+
+            int scaledPosition = x * (GradientColors.Length - 1) * 255 / (_panelWidth - 1);
+            int segment = scaledPosition / 255;
+            if (segment >= GradientColors.Length - 1)
+            {
+                return GradientColors[GradientColors.Length - 1];
+            }
+
+            int fraction = scaledPosition - segment * 255;
+            Color start = GradientColors[segment];
+            Color end = GradientColors[segment + 1];
+            return Color.FromArgb(
+                start.R + (end.R - start.R) * fraction / 255,
+                start.G + (end.G - start.G) * fraction / 255,
+                start.B + (end.B - start.B) * fraction / 255);
         }
 
         private void AddPoint(int x, int y)

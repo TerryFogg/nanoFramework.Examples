@@ -22,6 +22,7 @@
   </PropertyGroup>
   <Import Project="$(NanoFrameworkProjectSystemPath)NFProjectSystem.props" Condition="Exists('$(NanoFrameworkProjectSystemPath)NFProjectSystem.props')" />
   <ItemGroup>
+    <Compile Include="ConsolePanel.cs" />
     <Compile Include="DiagnosticSample.cs" />
     <Compile Include="DrawAeroSamples.cs" />
     <Compile Include="DrawArgbSamples.cs" />
@@ -44,9 +45,9 @@
     <Compile Include="ImagesAsByteArrays\Scrollable_Panel_Icon_SmallJpg.cs" />
     <Compile Include="ImagesAsByteArrays\Vertical_Stack_Panel_IconJpg.cs" />
     <Compile Include="ImagesAsByteArrays\Vertical_Stack_Panel_Icon_SmallJpg.cs" />
-    <Compile Include="GraphicsDiagnosticsView.cs" />
     <Compile Include="GraphicsDiagnosticsWindow.cs" />
     <Compile Include="MatrixRainPanel.cs" />
+    <Compile Include="OscilloscopeControl.cs" />
     <Compile Include="PolygonPanel.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -56,16 +57,32 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resource1.resx</DependentUpon>
     </Compile>
+    <Compile Include="SetPixelPanel.cs" />
     <Compile Include="ShapesPanel.cs" />
     <Compile Include="TouchDisplayDrawingPanel.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Resources\Arial14.tinyfnt" />
+    <None Include="Resources\Arial20.tinyfnt" />
+    <None Include="Resources\arialcisla.tinyfnt" />
+    <None Include="Resources\ArialNumbers18Point.tinyfnt" />
+    <None Include="Resources\arrows.tinyfnt" />
     <None Include="Resources\comicsansms16.tinyfnt" />
+    <None Include="Resources\CourierNew.tinyfnt" />
     <None Include="Resources\courierregular10.tinyfnt" />
+    <None Include="Resources\DotMatrix24.tinyfnt" />
     <None Include="Resources\MatrixFont.tinyfnt" />
+    <None Include="Resources\nina14.tinyfnt" />
+    <None Include="Resources\nina48.tinyfnt" />
     <None Include="Resources\ninab.tinyfnt" />
     <None Include="Resources\segoeuiregular12.tinyfnt" />
     <None Include="Resources\small.tinyfnt" />
+    <None Include="Resources\Verdana12.tinyfnt" />
+    <None Include="Resources\Verdana12b.tinyfnt" />
+    <None Include="Resources\Verdana14.tinyfnt" />
+    <None Include="Resources\Verdana16.tinyfnt" />
+    <None Include="Resources\Verdana20.tinyfnt" />
+    <None Include="Resources\Verdana48b.tinyfnt" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\CoreV2\Collections\System.Collections\nanoFramework.System.Collections\nanoFramework.System.Collections.nfproj" />

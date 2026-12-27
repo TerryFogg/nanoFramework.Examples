@@ -16,17 +16,21 @@ namespace GraphicsDiagnostics
         {
             "1 Opacity", "2 ARGB", "3 Lines", "4 Outline",
             "5 Gradient", "6 Rounded", "7 Aero", "8 Glass",
-            "9 Random Lines", "10 Matrix Rain", "11 Polygons", "12 Shapes", "13 Fireworks", "14 Touch Drawing"
+            "9 Random Lines", "10 Matrix Rain", "11 Polygons", "12 Shapes", "13 Fireworks",
+            "14 Touch Drawing", "15 Set Pixel", "16 Console", "17 Oscilloscope"
         };
 
         private readonly int _navigationWidth;
-        private readonly GraphicsDiagnosticsView _diagnosticsView;
+        private readonly DiagnosticsPanel _diagnosticsPanel;
         private readonly RandomDrawLine _randomDrawLine;
         private readonly MatrixRainPanel _matrixRainPanel;
         private readonly PolygonPanel _polygonPanel;
         private readonly ShapesPanel _shapesPanel;
         private readonly FireworksPanel _fireworksPanel;
         private readonly TouchDisplayDrawingPanel _touchDisplayDrawingPanel;
+        private readonly SetPixelPanel _setPixelPanel;
+        private readonly ConsolePanel _consolePanel;
+        private readonly OscilloscopeControl _oscilloscopeControl;
         private readonly NavigationPanel _navigationPanel;
 
         public GraphicsDiagnosticsWindow()
@@ -55,12 +59,12 @@ namespace GraphicsDiagnostics
             Canvas root = new Canvas();
             Child = root;
 
-            _diagnosticsView = new GraphicsDiagnosticsView(_navigationWidth, Width);
-            Canvas.SetLeft(_diagnosticsView, 0);
-            Canvas.SetTop(_diagnosticsView, 0);
-            _diagnosticsView.Width = Width;
-            _diagnosticsView.Height = Height;
-            root.Children.Add(_diagnosticsView);
+            _diagnosticsPanel = new DiagnosticsPanel(_navigationWidth, Width);
+            Canvas.SetLeft(_diagnosticsPanel, 0);
+            Canvas.SetTop(_diagnosticsPanel, 0);
+            _diagnosticsPanel.Width = Width;
+            _diagnosticsPanel.Height = Height;
+            root.Children.Add(_diagnosticsPanel);
 
             _randomDrawLine = new RandomDrawLine(_navigationWidth, Width - _navigationWidth, Height);
             Canvas.SetLeft(_randomDrawLine, _navigationWidth);
@@ -91,6 +95,21 @@ namespace GraphicsDiagnostics
             Canvas.SetLeft(_touchDisplayDrawingPanel, _navigationWidth);
             Canvas.SetTop(_touchDisplayDrawingPanel, 0);
             root.Children.Add(_touchDisplayDrawingPanel);
+
+            _setPixelPanel = new SetPixelPanel(_navigationWidth, Width - _navigationWidth, Height);
+            Canvas.SetLeft(_setPixelPanel, _navigationWidth);
+            Canvas.SetTop(_setPixelPanel, 0);
+            root.Children.Add(_setPixelPanel);
+
+            _consolePanel = new ConsolePanel(_navigationWidth, Width - _navigationWidth, Height);
+            Canvas.SetLeft(_consolePanel, _navigationWidth);
+            Canvas.SetTop(_consolePanel, 0);
+            root.Children.Add(_consolePanel);
+
+            _oscilloscopeControl = new OscilloscopeControl(_navigationWidth, Width - _navigationWidth, Height);
+            Canvas.SetLeft(_oscilloscopeControl, _navigationWidth);
+            Canvas.SetTop(_oscilloscopeControl, 0);
+            root.Children.Add(_oscilloscopeControl);
 
             _navigationPanel = new NavigationPanel(_navigationWidth, Height);
             root.Children.Add(_navigationPanel);
@@ -146,7 +165,7 @@ namespace GraphicsDiagnostics
 
         private void SelectTest(int testNumber)
         {
-            _diagnosticsView.CurrentTest = testNumber;
+            _diagnosticsPanel.CurrentTest = testNumber;
             _navigationPanel.SelectedTest = testNumber;
 
             if (testNumber == 9)
@@ -201,6 +220,107 @@ namespace GraphicsDiagnostics
             else
             {
                 _touchDisplayDrawingPanel.Stop();
+            }
+
+            if (testNumber == 15)
+            {
+                _setPixelPanel.Start();
+            }
+            else
+            {
+                _setPixelPanel.Stop();
+            }
+
+            if (testNumber == 16)
+            {
+                _consolePanel.Start();
+            }
+            else
+            {
+                _consolePanel.Stop();
+            }
+
+            if (testNumber == 17)
+            {
+                _oscilloscopeControl.Start();
+            }
+            else
+            {
+                _oscilloscopeControl.Stop();
+            }
+        }
+
+        private sealed class DiagnosticsPanel : Panel
+        {
+            private int _currentTest = 1;
+            private readonly int _contentLeft;
+            private readonly int _contentWidth;
+
+            public int CurrentTest
+            {
+                get { return _currentTest; }
+                set
+                {
+                    _currentTest = value;
+                    Invalidate();
+                }
+            }
+
+            public DiagnosticsPanel(int contentLeft, int screenWidth)
+            {
+                _contentLeft = contentLeft;
+                _contentWidth = screenWidth - contentLeft;
+            }
+
+            protected override void MeasureOverride(int availableWidth, int availableHeight, out int desiredWidth, out int desiredHeight)
+            {
+                desiredWidth = availableWidth;
+                desiredHeight = availableHeight;
+            }
+
+            protected override void ArrangeOverride(int arrangeWidth, int arrangeHeight)
+            {
+            }
+
+            public override void OnRender(DrawingContext dc)
+            {
+                if (_currentTest != 10 && _currentTest != 13 && _currentTest != 14 &&
+                    _currentTest != 15 && _currentTest != 16 && _currentTest != 17)
+                {
+                    dc.Bitmap.FillRectangle(_contentLeft, 0, _contentWidth, ActualHeight, Color.Black);
+                    DrawCompactTest(dc);
+                }
+            }
+
+            private void DrawCompactTest(DrawingContext dc)
+            {
+                switch (_currentTest)
+                {
+                    case 1:
+                        DrawOpacitySamples.Render(dc, _contentLeft, _contentWidth);
+                        break;
+                    case 2:
+                        DrawArgbSamples.Render(dc, _contentLeft, _contentWidth);
+                        break;
+                    case 3:
+                        DrawLineSamples.Render(dc, _contentLeft, _contentWidth);
+                        break;
+                    case 4:
+                        DrawOutlineSamples.Render(dc, _contentLeft, _contentWidth);
+                        break;
+                    case 5:
+                        GradientPanel.Render(dc, _contentLeft, _contentWidth);
+                        break;
+                    case 6:
+                        DrawRoundedSamples.Render(dc, _contentLeft, _contentWidth);
+                        break;
+                    case 7:
+                        DrawAeroSamples.Render(dc, _contentLeft, _contentWidth);
+                        break;
+                    case 8:
+                        DrawGlassSamples.Render(dc, _contentLeft, _contentWidth);
+                        break;
+                }
             }
         }
 

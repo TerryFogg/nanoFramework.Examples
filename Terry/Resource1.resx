@@ -118,14 +118,41 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="Arial14" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Arial14.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Arial20" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Arial20.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="arialcisla" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\arialcisla.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="ArialNumbers18Point" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\ArialNumbers18Point.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="arrows" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\arrows.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="comicsansms16" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Resources\comicsansms16.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="CourierNew" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\CourierNew.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="courierregular10" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Resources\courierregular10.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="DotMatrix24" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\DotMatrix24.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="MatrixFont" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Resources\MatrixFont.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="nina14" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\nina14.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="nina48" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\nina48.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="ninab" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Resources\ninab.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -138,5 +165,23 @@
   </data>
   <data name="String1" xml:space="preserve">
     <value />
+  </data>
+  <data name="Verdana12" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Verdana12.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Verdana12b" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Verdana12b.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Verdana14" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Verdana14.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Verdana16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Verdana16.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Verdana20" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Verdana20.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Verdana48b" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Verdana48b.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
 </root>
