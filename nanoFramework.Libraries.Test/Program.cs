@@ -13,8 +13,18 @@ namespace nanoFramework.Libraries.Test
 {
     public class Program
     {
+        // ------------------------------------------------------------
+        // RawPanel test fields
+        // ------------------------------------------------------------
 
+        private static TestBar _statusBar;
+        private static int _statusUpdateCount;
         private static RawFrameScheduler _frameScheduler;
+
+        // ------------------------------------------------------------
+        // Original graph test fields
+        // ------------------------------------------------------------
+
         private const int TestIntervalMs = 3;
         private const int GraphRefreshIntervalMs = 200;
         private const int StaticTestDurationMs = 1500;
@@ -37,6 +47,10 @@ namespace nanoFramework.Libraries.Test
         private static RollingDataBuffer _rollingBuffer;
 
         private static readonly Random _random = new Random();
+
+        // ------------------------------------------------------------
+        // Main: RawPanel shared scheduler test
+        // ------------------------------------------------------------
 
         public static void Main()
         {
@@ -76,9 +90,9 @@ namespace nanoFramework.Libraries.Test
 
             GraphFonts fonts = new GraphFonts();
 
-            // ------------------------------------------------------------
+            // --------------------------------------------------------
             // Presentation menu bar
-            // ------------------------------------------------------------
+            // --------------------------------------------------------
 
             TestBar menuBar = new TestBar(
                 screenWidth,
@@ -92,9 +106,9 @@ namespace nanoFramework.Libraries.Test
 
             root.Children.Add(menuBar);
 
-            // ------------------------------------------------------------
-            // RawPanel 1: Fast animation
-            // ------------------------------------------------------------
+            // --------------------------------------------------------
+            // RawPanel 1
+            // --------------------------------------------------------
 
             RawPanelTest rawPanel1 = new RawPanelTest(
                 0,
@@ -107,9 +121,9 @@ namespace nanoFramework.Libraries.Test
 
             root.Children.Add(rawPanel1);
 
-            // ------------------------------------------------------------
-            // RawPanel 2: Slower animation
-            // ------------------------------------------------------------
+            // --------------------------------------------------------
+            // RawPanel 2
+            // --------------------------------------------------------
 
             RawPanelTest rawPanel2 = new RawPanelTest(
                 0,
@@ -122,40 +136,48 @@ namespace nanoFramework.Libraries.Test
 
             root.Children.Add(rawPanel2);
 
-            // ------------------------------------------------------------
+            // --------------------------------------------------------
             // Presentation status bar
-            // ------------------------------------------------------------
+            // --------------------------------------------------------
 
-            TestBar statusBar = new TestBar(
+            _statusBar = new TestBar(
                 screenWidth,
                 statusHeight,
                 "Ready     Two RawPanels - Shared Scheduler",
                 fonts.AxisValues,
                 Color.FromArgb(30, 30, 35));
 
-            Canvas.SetLeft(statusBar, 0);
+            Canvas.SetLeft(_statusBar, 0);
 
             Canvas.SetTop(
-                statusBar,
+                _statusBar,
                 screenHeight - statusHeight);
 
-            root.Children.Add(statusBar);
+            root.Children.Add(_statusBar);
 
-            // ------------------------------------------------------------
+            // --------------------------------------------------------
             // Application
-            // ------------------------------------------------------------
+            // --------------------------------------------------------
 
             Application app = new Application();
 
             Touch.Initialize(app);
 
-            // One scheduler, shared by both panels.
+            // One scheduler shared by both RawPanels.
             _frameScheduler = new RawFrameScheduler(
                 rawPanel1.Dispatcher,
                 3);
 
+            // Both panels run at the scheduler's maximum
+            // available update frequency.
             _frameScheduler.Register(rawPanel1, 1);
             _frameScheduler.Register(rawPanel2, 3);
+
+            // Update Presentation text every 500 ms.
+            _frameScheduler.Register(
+                new RawFrameScheduler.RawFrameCallback(
+                    UpdateStatusText),
+                50);
 
             // Initialise both raw panels after Presentation starts.
             rawPanel1.Dispatcher.BeginInvoke(
@@ -163,12 +185,27 @@ namespace nanoFramework.Libraries.Test
                     StartRawRendering),
                 new RawPanelTest[]
                 {
-            rawPanel1,
-            rawPanel2
+                    rawPanel1,
+                    rawPanel2
                 });
 
             app.Run(window);
         }
+
+        // ------------------------------------------------------------
+        // Presentation status update
+        // ------------------------------------------------------------
+
+        private static void UpdateStatusText()
+        {
+            _statusUpdateCount++;
+
+            _statusBar.SetRedrawCount(_statusUpdateCount);
+        }
+
+        // ------------------------------------------------------------
+        // Start raw rendering
+        // ------------------------------------------------------------
 
         private static object StartRawRendering(object state)
         {
@@ -185,6 +222,10 @@ namespace nanoFramework.Libraries.Test
 
             return null;
         }
+
+        // ------------------------------------------------------------
+        // MainOther: Original LineGraph tests
+        // ------------------------------------------------------------
 
         public static void MainOther()
         {
@@ -278,7 +319,7 @@ namespace nanoFramework.Libraries.Test
 
             RunTest(_testIndex);
 
-            // Timer runs every 50 ms.
+            // Timer runs every TestIntervalMs.
             _testTimer = new Timer(
                 OnTestTimer,
                 null,
@@ -292,6 +333,10 @@ namespace nanoFramework.Libraries.Test
 
             app.Run(window);
         }
+
+        // ------------------------------------------------------------
+        // Graph creation
+        // ------------------------------------------------------------
 
         private static LineGraph CreateTestGraph(
             int width,
@@ -335,6 +380,10 @@ namespace nanoFramework.Libraries.Test
             return graph;
         }
 
+        // ------------------------------------------------------------
+        // Static test execution
+        // ------------------------------------------------------------
+
         private static void RunTest(int index)
         {
             if (_testData == null ||
@@ -344,7 +393,6 @@ namespace nanoFramework.Libraries.Test
                 return;
             }
 
-            // Static tests display the complete dataset.
             _largeGraph.ViewMode = GraphViewMode.FullScale;
             _smallGraph.ViewMode = GraphViewMode.FullScale;
 
@@ -376,7 +424,6 @@ namespace nanoFramework.Libraries.Test
 
         private static void NextTest()
         {
-            // Clear pause and touch navigation state.
             _largeGraph.Resume();
             _smallGraph.Resume();
 
@@ -384,31 +431,31 @@ namespace nanoFramework.Libraries.Test
             _testElapsedMs = 0;
             _graphRefreshElapsedMs = 0;
 
-            // Tests 1-10: Fixed datasets.
             if (_testIndex < _testData.Length)
             {
                 RunTest(_testIndex);
                 return;
             }
 
-            // Test 11: Multiple series.
             if (_testIndex == _testData.Length)
             {
                 RunMultipleSeriesTest();
                 return;
             }
 
-            // Test 12: Rolling buffer.
             if (_testIndex == _testData.Length + 1)
             {
                 StartRollingTest();
                 return;
             }
 
-            // Restart from Test 1.
             _testIndex = 0;
             RunTest(_testIndex);
         }
+
+        // ------------------------------------------------------------
+        // Graph test timer
+        // ------------------------------------------------------------
 
         private static void OnTestTimer(object state)
         {
@@ -431,7 +478,6 @@ namespace nanoFramework.Libraries.Test
 
             _testElapsedMs += TestIntervalMs;
 
-            // Rolling buffer test.
             if (_testIndex == _testData.Length + 1)
             {
                 if (_testElapsedMs >= RollingTestDurationMs)
@@ -446,7 +492,6 @@ namespace nanoFramework.Libraries.Test
                 return null;
             }
 
-            // Static tests.
             if (_testElapsedMs >= StaticTestDurationMs)
             {
                 NextTest();
@@ -454,6 +499,10 @@ namespace nanoFramework.Libraries.Test
 
             return null;
         }
+
+        // ------------------------------------------------------------
+        // Rolling buffer test
+        // ------------------------------------------------------------
 
         private static void StartRollingTest()
         {
@@ -469,7 +518,6 @@ namespace nanoFramework.Libraries.Test
             _smallGraph.Title =
                 "Small Graph - FullScale";
 
-            // Large graph: progressively fill 100 points.
             _largeGraph.ViewMode =
                 GraphViewMode.Windowed;
 
@@ -482,11 +530,9 @@ namespace nanoFramework.Libraries.Test
             _largeGraph.ExpectedSampleInterval =
                 TestIntervalMs / 1000.0;
 
-            // Small graph: show all retained readings.
             _smallGraph.ViewMode =
                 GraphViewMode.FullScale;
 
-            // Create shared rolling buffer.
             _rollingBuffer =
                 new RollingDataBuffer(
                     InitialRollingBufferCapacity);
@@ -507,7 +553,6 @@ namespace nanoFramework.Libraries.Test
                     Visible = true
                 });
 
-            // Add the first reading.
             AddRollingReading();
 
             _largeGraph.Refresh();
@@ -516,10 +561,8 @@ namespace nanoFramework.Libraries.Test
 
         private static void UpdateRollingTest()
         {
-            // Collect a reading every 50 ms.
             AddRollingReading();
 
-            // Refresh graphs every 200 ms.
             _graphRefreshElapsedMs += TestIntervalMs;
 
             if (_graphRefreshElapsedMs >=
@@ -545,6 +588,10 @@ namespace nanoFramework.Libraries.Test
 
             _rollingBuffer.Add(time, temperature);
         }
+
+        // ------------------------------------------------------------
+        // Multiple series test
+        // ------------------------------------------------------------
 
         private static void RunMultipleSeriesTest()
         {
@@ -660,6 +707,10 @@ namespace nanoFramework.Libraries.Test
             _smallGraph.Refresh();
         }
 
+        // ------------------------------------------------------------
+        // Series helper
+        // ------------------------------------------------------------
+
         private static void AddTestSeries(
             LineGraph graph,
             string name,
@@ -674,6 +725,10 @@ namespace nanoFramework.Libraries.Test
                     Visible = true
                 });
         }
+
+        // ------------------------------------------------------------
+        // Test datasets
+        // ------------------------------------------------------------
 
         private static DataPoint[][] CreateTestData()
         {

@@ -8,10 +8,23 @@ namespace nanoFramework.Visualisations
 {
     /// <summary>
     /// Coordinates frame updates for multiple RawPanel instances
-    /// using a single timer and dispatcher.
+    /// and scheduled callbacks using one timer and dispatcher.
+    ///
+    /// Scheduling uses actual elapsed time rather than counting
+    /// nominal timer ticks.
     /// </summary>
     public sealed class RawFrameScheduler : IDisposable
     {
+        // ------------------------------------------------------------
+        // Callback delegate
+        // ------------------------------------------------------------
+
+        public delegate void RawFrameCallback();
+
+        // ------------------------------------------------------------
+        // Registration records
+        // ------------------------------------------------------------
+
         private sealed class FrameRegistration
         {
             public RawPanel Panel;
@@ -19,10 +32,24 @@ namespace nanoFramework.Visualisations
             public int ElapsedMs;
         }
 
+        private sealed class CallbackRegistration
+        {
+            public RawFrameCallback Callback;
+            public int IntervalMs;
+            public int ElapsedMs;
+        }
+
+        // ------------------------------------------------------------
+        // Fields
+        // ------------------------------------------------------------
+
         private readonly Dispatcher _dispatcher;
         private readonly int _baseIntervalMs;
 
         private readonly ArrayList _registrations =
+            new ArrayList();
+
+        private readonly ArrayList _callbacks =
             new ArrayList();
 
         private readonly object _sync = new object();
@@ -32,6 +59,12 @@ namespace nanoFramework.Visualisations
         private bool _running;
         private bool _frameQueued;
         private bool _disposed;
+
+        private long _lastFrameTicks;
+
+        // ------------------------------------------------------------
+        // Construction
+        // ------------------------------------------------------------
 
         public RawFrameScheduler(
             Dispatcher dispatcher,
@@ -53,7 +86,7 @@ namespace nanoFramework.Visualisations
         }
 
         // ------------------------------------------------------------
-        // Registration
+        // RawPanel registration
         // ------------------------------------------------------------
 
         public void Register(
@@ -120,6 +153,40 @@ namespace nanoFramework.Visualisations
         }
 
         // ------------------------------------------------------------
+        // Callback registration
+        // ------------------------------------------------------------
+
+        public void Register(
+            RawFrameCallback callback,
+            int intervalMs)
+        {
+            CheckDisposed();
+
+            if (callback == null)
+            {
+                throw new ArgumentNullException("callback");
+            }
+
+            if (intervalMs <= 0)
+            {
+                throw new ArgumentOutOfRangeException(
+                    "intervalMs");
+            }
+
+            lock (_sync)
+            {
+                CallbackRegistration registration =
+                    new CallbackRegistration();
+
+                registration.Callback = callback;
+                registration.IntervalMs = intervalMs;
+                registration.ElapsedMs = 0;
+
+                _callbacks.Add(registration);
+            }
+        }
+
+        // ------------------------------------------------------------
         // Start / Stop
         // ------------------------------------------------------------
 
@@ -132,6 +199,25 @@ namespace nanoFramework.Visualisations
                 if (_running)
                 {
                     return;
+                }
+
+                // Reset elapsed-time tracking.
+                _lastFrameTicks = DateTime.UtcNow.Ticks;
+
+                for (int i = 0; i < _registrations.Count; i++)
+                {
+                    FrameRegistration registration =
+                        (FrameRegistration)_registrations[i];
+
+                    registration.ElapsedMs = 0;
+                }
+
+                for (int i = 0; i < _callbacks.Count; i++)
+                {
+                    CallbackRegistration registration =
+                        (CallbackRegistration)_callbacks[i];
+
+                    registration.ElapsedMs = 0;
                 }
 
                 _running = true;
@@ -156,14 +242,11 @@ namespace nanoFramework.Visualisations
                     _timer.Dispose();
                     _timer = null;
                 }
-
-                // A previously queued dispatcher operation
-                // will check _running before processing.
             }
         }
 
         // ------------------------------------------------------------
-        // Timer
+        // Timer callback
         // ------------------------------------------------------------
 
         private void OnTimer(object state)
@@ -211,6 +294,34 @@ namespace nanoFramework.Visualisations
                         return null;
                     }
 
+                    // Measure actual elapsed time.
+                    long nowTicks = DateTime.UtcNow.Ticks;
+
+                    long elapsedTicks =
+                        nowTicks - _lastFrameTicks;
+
+                    _lastFrameTicks = nowTicks;
+
+                    int elapsedMs =
+                        (int)(elapsedTicks /
+                        TimeSpan.TicksPerMillisecond);
+
+                    // Protect against clock changes.
+                    if (elapsedMs < 0)
+                    {
+                        elapsedMs = 0;
+                    }
+
+                    // Limit unusually large time jumps.
+                    if (elapsedMs > 1000)
+                    {
+                        elapsedMs = 1000;
+                    }
+
+                    // ------------------------------------------------
+                    // Process RawPanels
+                    // ------------------------------------------------
+
                     for (int i = 0;
                         i < _registrations.Count;
                         i++)
@@ -218,19 +329,63 @@ namespace nanoFramework.Visualisations
                         FrameRegistration registration =
                             (FrameRegistration)_registrations[i];
 
-                        registration.ElapsedMs += _baseIntervalMs;
+                        registration.ElapsedMs += elapsedMs;
 
-                        if (registration.ElapsedMs < registration.IntervalMs)
+                        if (registration.ElapsedMs <
+                            registration.IntervalMs)
                         {
                             continue;
                         }
 
-                        // Preserve fractional scheduling progress.
-                        registration.ElapsedMs -= registration.IntervalMs;
+                        // Preserve scheduling progress.
+                        registration.ElapsedMs -=
+                            registration.IntervalMs;
 
-                        // Process one frame only.
-                        // Do not attempt to catch up by drawing multiple frames.
+                        // Prevent missed-frame accumulation.
+                        if (registration.ElapsedMs >=
+                            registration.IntervalMs)
+                        {
+                            registration.ElapsedMs =
+                                registration.IntervalMs - 1;
+                        }
+
+                        // Draw one frame only.
                         registration.Panel.ProcessFrame();
+                    }
+
+                    // ------------------------------------------------
+                    // Process scheduled callbacks
+                    // ------------------------------------------------
+
+                    for (int i = 0;
+                        i < _callbacks.Count;
+                        i++)
+                    {
+                        CallbackRegistration registration =
+                            (CallbackRegistration)_callbacks[i];
+
+                        registration.ElapsedMs += elapsedMs;
+
+                        if (registration.ElapsedMs <
+                            registration.IntervalMs)
+                        {
+                            continue;
+                        }
+
+                        // Preserve scheduling progress.
+                        registration.ElapsedMs -=
+                            registration.IntervalMs;
+
+                        // Prevent callback accumulation.
+                        if (registration.ElapsedMs >=
+                            registration.IntervalMs)
+                        {
+                            registration.ElapsedMs =
+                                registration.IntervalMs - 1;
+                        }
+
+                        // Execute on the UI dispatcher.
+                        registration.Callback();
                     }
                 }
             }
@@ -270,6 +425,8 @@ namespace nanoFramework.Visualisations
             lock (_sync)
             {
                 _registrations.Clear();
+                _callbacks.Clear();
+
                 _disposed = true;
             }
         }
