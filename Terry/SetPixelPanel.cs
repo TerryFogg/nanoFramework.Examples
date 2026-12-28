@@ -90,7 +90,7 @@ namespace GraphicsDiagnostics
         {
             dc.Bitmap.FillRectangle(_screenLeft, 0, _panelWidth, _panelHeight, Color.Black);
             DiagnosticSample.DrawHeader(dc.Bitmap, _screenLeft, _panelWidth,
-                "15 - SET PIXEL", "Bitmap.SetPixel", "10,000 pixels / 80 colors");
+                "11 - SET PIXEL", "Bitmap.SetPixel", "10,000 pixels / 80 colors");
 
             if (_isWaiting)
             {

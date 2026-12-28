@@ -7,6 +7,14 @@ namespace GraphicsDiagnostics
 {
     internal static class DiagnosticSample
     {
+        public static Font NinaBFont;
+
+        static DiagnosticSample()
+        {
+            Font testFont = Resource1.GetFont(Resource1.FontResources.nina14);
+
+        }
+
         public static void DrawHeader(DrawingContext dc, int contentLeft, int contentWidth, string title, string purpose, string expected)
         {
             DrawHeader(dc.Bitmap, contentLeft, contentWidth, title, purpose, expected);

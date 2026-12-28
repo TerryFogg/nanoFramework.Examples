@@ -57,7 +57,7 @@ namespace GraphicsDiagnostics
         public override void OnRender(DrawingContext dc)
         {
             dc.Bitmap.FillRectangle(_screenLeft, 0, _panelWidth, _panelHeight, Color.Black);
-            DiagnosticSample.DrawHeader(dc.Bitmap, _screenLeft, _panelWidth, "11 - POLYGONS", "Polygon styles", "Line / fill + stroke");
+            DiagnosticSample.DrawHeader(dc.Bitmap, _screenLeft, _panelWidth, "7 - POLYGONS", "Polygon styles", "Line / fill + stroke");
 
             int sampleTop = 90;
             int sampleHeight = (_panelHeight - sampleTop) / 4;

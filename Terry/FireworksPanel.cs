@@ -92,7 +92,7 @@ namespace GraphicsDiagnostics
             }
 
             _frameBitmap.FillRectangle(0, 0, _panelWidth, _panelHeight, Color.Black, Bitmap.OpacityOpaque);
-            DiagnosticSample.DrawHeader(_frameBitmap, 0, _panelWidth, "13 - FIREWORKS", "Rising rockets", "Bursts at 50-90% height");
+            DiagnosticSample.DrawHeader(_frameBitmap, 0, _panelWidth, "9 - FIREWORKS", "Rising rockets", "Bursts at 50-90% height");
             _frameBitmap.Flush(0, 0, _panelWidth, HeaderHeight, _screenLeft, 0);
 
             for (int index = 0; index < _fireworks.Length; index++)
@@ -268,7 +268,7 @@ namespace GraphicsDiagnostics
                     Color trailColor = Color.FromArgb(alpha, firework.Color.R, firework.Color.G, firework.Color.B);
                     if (point % DotSpacing == 0)
                     {
-                        _frameBitmap.DrawLine(trailColor, 2, firework.TrailX[point], firework.TrailY[point], firework.TrailX[point], firework.TrailY[point]);
+                        _frameBitmap.DrawLine(trailColor, 1, firework.TrailX[point], firework.TrailY[point], firework.TrailX[point], firework.TrailY[point]);
                     }
 
                     firework.TrailAges[point]++;

@@ -120,7 +120,7 @@ namespace GraphicsDiagnostics
 
         private void DrawHeader(DrawingContext dc)
         {
-            DiagnosticSample.DrawHeader(dc.Bitmap, _screenLeft, _panelWidth, "12 - SHAPES", "Filled shapes", "100 then clear");
+            DiagnosticSample.DrawHeader(dc.Bitmap, _screenLeft, _panelWidth, "8 - SHAPES", "Filled shapes", "100 then clear");
         }
 
         private object AdvanceAnimationAfterRender(object state)

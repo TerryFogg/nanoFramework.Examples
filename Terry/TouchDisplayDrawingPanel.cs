@@ -228,7 +228,7 @@ namespace GraphicsDiagnostics
         {
             dc.DrawRectangle(new SolidColorBrush(Color.Black), new Pen(Color.Black), 0, 0, _panelWidth, _panelHeight);
             DiagnosticSample.DrawHeader(dc.Bitmap, _screenLeft, _panelWidth,
-                "14 - TOUCH DRAWING", "Touch input", "Drag to draw a path");
+                "10 - TOUCH DRAWING", "Touch input", "Drag to draw a path");
             string status = _isTouching
                 ? "Drawing (" + _touchX.ToString() + "," + _touchY.ToString() + ")"
                 : _touchStatus;

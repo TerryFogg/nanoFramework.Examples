@@ -300,19 +300,15 @@ namespace GraphicsDiagnostics
                         DrawOpacitySamples.Render(dc, _contentLeft, _contentWidth);
                         break;
                     case 2:
-                        DrawArgbSamples.Render(dc, _contentLeft, _contentWidth);
                         break;
                     case 3:
-                        DrawLineSamples.Render(dc, _contentLeft, _contentWidth);
                         break;
                     case 4:
-                        DrawOutlineSamples.Render(dc, _contentLeft, _contentWidth);
                         break;
                     case 5:
                         GradientPanel.Render(dc, _contentLeft, _contentWidth);
                         break;
                     case 6:
-                        DrawRoundedSamples.Render(dc, _contentLeft, _contentWidth);
                         break;
                     case 7:
                         DrawAeroSamples.Render(dc, _contentLeft, _contentWidth);

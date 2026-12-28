@@ -140,7 +140,7 @@ namespace GraphicsDiagnostics
 
         private void DrawHeader()
         {
-            DiagnosticSample.DrawHeader(_frameBitmap, 0, _panelWidth, "10 - MATRIX RAIN", "Falling glyphs", "Green fade trail");
+            DiagnosticSample.DrawHeader(_frameBitmap, 0, _panelWidth, "6 - MATRIX RAIN", "Falling glyphs", "Green fade trail");
         }
 
         private object RenderFrameOnDispatcher(object state)

@@ -15,7 +15,7 @@ namespace GraphicsDiagnostics
         private const int HeaderHeight = 84;
         private const int QuickLineCount = 20;
         private const int SlowLineCount = 40;
-        private const int LinesPerSecond = 2;
+        private const int LinesPerSecond = 6;
         private const int CyclePauseMilliseconds = 750;
         private const int StatusHeight = 24;
         private const int GradientHeight = 40;
@@ -177,7 +177,7 @@ namespace GraphicsDiagnostics
                 dc.Bitmap.FillRectangle(_screenLeft, 0, _panelWidth,
                     GradientTop + GradientHeight, Color.Black);
                 DiagnosticSample.DrawHeader(dc.Bitmap, _screenLeft, _panelWidth,
-                    "16 - CONSOLE", "Queued text output", "Touch gradient to color text");
+                    "12 - CONSOLE", "Queued text output", "Touch gradient to color text");
             }
 
             DrawStatus(dc.Bitmap);

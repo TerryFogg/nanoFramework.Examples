@@ -174,7 +174,7 @@ namespace GraphicsDiagnostics
         private void DrawBackground(DrawingContext dc)
         {
             dc.DrawRectangle(new SolidColorBrush(Color.Black), new Pen(Color.Black), 0, 0, _panelWidth, _panelHeight);
-            DiagnosticSample.DrawHeader(dc.Bitmap, _screenLeft, _panelWidth, "9 - RANDOM LINES", "Random lines", "Color + width");
+            DiagnosticSample.DrawHeader(dc.Bitmap, _screenLeft, _panelWidth, "5 - RANDOM LINES", "Random lines", "Color + width");
         }
 
         private static void DrawLine(DrawingContext dc, LineData line)

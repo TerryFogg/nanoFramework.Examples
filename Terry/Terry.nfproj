@@ -25,12 +25,8 @@
     <Compile Include="ConsolePanel.cs" />
     <Compile Include="DiagnosticSample.cs" />
     <Compile Include="DrawAeroSamples.cs" />
-    <Compile Include="DrawArgbSamples.cs" />
     <Compile Include="DrawGlassSamples.cs" />
-    <Compile Include="DrawLineSamples.cs" />
     <Compile Include="DrawOpacitySamples.cs" />
-    <Compile Include="DrawOutlineSamples.cs" />
-    <Compile Include="DrawRoundedSamples.cs" />
     <Compile Include="FireworksPanel.cs" />
     <Compile Include="GradientPanel.cs" />
     <Compile Include="ImagesAsByteArrays\Canvas_Panel_IconJpg.cs" />

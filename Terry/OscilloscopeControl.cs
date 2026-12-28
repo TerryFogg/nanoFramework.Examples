@@ -88,7 +88,7 @@ namespace GraphicsDiagnostics
             dc.DrawRectangle(new SolidColorBrush(Color.Black), new Pen(Color.Black),
                 0, 0, _panelWidth, _panelHeight);
             DiagnosticSample.DrawHeader(dc.Bitmap, _screenLeft, _panelWidth,
-                "17 - OSCILLOSCOPE", "Simulated input signals", "Sine / square / mixed");
+                "13 - OSCILLOSCOPE", "Simulated input signals", "Sine / square / mixed");
             dc.Bitmap.DrawText("LIVE  |  10 samples/sec", Program.SmallFont, Color.Cyan,
                 _screenLeft + 8, HeaderHeight + 4);
 
