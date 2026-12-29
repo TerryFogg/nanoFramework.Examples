@@ -29,39 +29,16 @@ namespace Terry
         {
             return ((nanoFramework.UI.Font)(nanoFramework.Runtime.Native.ResourceUtility.GetObject(ResourceManager, id)));
         }
-        internal static string GetString(Resource1.StringResources id)
-        {
-            return ((string)(nanoFramework.Runtime.Native.ResourceUtility.GetObject(ResourceManager, id)));
-        }
         [System.SerializableAttribute()]
         internal enum FontResources : short
         {
-            CourierNew = -31430,
             courierregular10 = -25095,
-            Arial14 = -18263,
-            ninab = -14709,
-            arrows = -10459,
             DotMatrix24 = -8374,
-            nina48 = 1528,
-            Verdana12b = 2496,
-            arialcisla = 2763,
             small = 13070,
             Verdana48b = 17603,
             Verdana20 = 18123,
             comicsansms16 = 18566,
             nina14 = 19188,
-            Verdana14 = 19248,
-            Verdana16 = 19250,
-            Verdana12 = 19254,
-            segoeuiregular12 = 21930,
-            ArialNumbers18Point = 24515,
-            MatrixFont = 28174,
-            Arial20 = 32397,
-        }
-        [System.SerializableAttribute()]
-        internal enum StringResources : short
-        {
-            String1 = 1228,
         }
     }
 }

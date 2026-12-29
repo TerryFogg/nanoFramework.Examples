@@ -118,28 +118,18 @@ namespace GraphicsDiagnostics
             root.Children.Add(_oscilloscopeControl);
 
             _lineGraphTest = new LineGraphTest(Width - _navigationWidth, Height);
-
             Canvas.SetLeft(_lineGraphTest, _navigationWidth);
             Canvas.SetTop(_lineGraphTest, 0);
-
             root.Children.Add(_lineGraphTest);
 
-            _lineGraphRollingTest = new LineGraphRollingTest(
-                Width - _navigationWidth,
-                Height);
-
+            _lineGraphRollingTest = new LineGraphRollingTest(Width - _navigationWidth, Height);
             Canvas.SetLeft(_lineGraphRollingTest, _navigationWidth);
             Canvas.SetTop(_lineGraphRollingTest, 0);
-
             root.Children.Add(_lineGraphRollingTest);
 
-            _radialGaugeTest = new RadialGaugeTest(
-                Width - _navigationWidth,
-                Height);
-
+            _radialGaugeTest = new RadialGaugeTest(Width - _navigationWidth, Height);
             Canvas.SetLeft(_radialGaugeTest, _navigationWidth);
             Canvas.SetTop(_radialGaugeTest, 0);
-
             root.Children.Add(_radialGaugeTest);
 
             _navigationPanel = new NavigationPanel(_navigationWidth, Height);

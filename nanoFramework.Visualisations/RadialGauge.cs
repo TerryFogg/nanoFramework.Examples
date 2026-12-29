@@ -296,7 +296,10 @@ namespace nanoFramework.Visualisations
                 return;
             }
 
-            // Clear background.
+            // ------------------------------------------------------------
+            // Background
+            // ------------------------------------------------------------
+
             dc.DrawRectangle(
                 new SolidColorBrush(_backgroundColor),
                 null,
@@ -305,45 +308,85 @@ namespace nanoFramework.Visualisations
                 width,
                 height);
 
-            int topMargin = 16;
+            // ------------------------------------------------------------
+            // Available drawing area
+            // ------------------------------------------------------------
 
-            if (ShowTitle && Title != null &&
-                Title.Length > 0)
+            int topMargin = 8;
+
+            if (ShowTitle && Title != null && Title.Length > 0)
             {
-                topMargin += 30;
+                topMargin += 18;
             }
 
-            int bottomMargin = 20;
-            int sideMargin = 35;
+            int bottomMargin = 12;
+            int sideMargin = 24;
 
-            int availableWidth =
-                width - sideMargin * 2;
+            int availableWidth = width - sideMargin * 2;
+            int availableHeight = height - topMargin - bottomMargin;
 
-            int availableHeight =
-                height - topMargin - bottomMargin;
-
-            int radius = availableWidth / 2;
-
-            if (radius > availableHeight)
-            {
-                radius = availableHeight;
-            }
-
-            if (radius < MinimumRadius)
+            if (availableWidth <= 0 || availableHeight <= 0)
             {
                 return;
             }
 
-            int centerX = width / 2;
-            int centerY = height - bottomMargin;
+            // ------------------------------------------------------------
+            // Calculate gauge geometry
+            // ------------------------------------------------------------
 
-            int outerRadius = radius;
-            int innerRadius = radius - _arcThickness;
+            int centerX = width / 2;
+            int centerY;
+            int outerRadius;
+
+            if (Style == RadialGaugeStyle.SegmentedNeedle)
+            {
+                // 270-degree gauge.
+                // Centre within the space below the title.
+
+                int radiusFromWidth = availableWidth / 2;
+                int radiusFromHeight = availableHeight / 2;
+
+                outerRadius = radiusFromWidth;
+
+                if (outerRadius > radiusFromHeight)
+                {
+                    outerRadius = radiusFromHeight;
+                }
+
+                centerY = topMargin + availableHeight / 2;
+            }
+            else
+            {
+                // Original 180-degree semicircular gauge.
+
+                int radiusFromWidth = availableWidth / 2;
+                int radiusFromHeight = availableHeight;
+
+                outerRadius = radiusFromWidth;
+
+                if (outerRadius > radiusFromHeight)
+                {
+                    outerRadius = radiusFromHeight;
+                }
+
+                centerY = height - bottomMargin;
+            }
+
+            if (outerRadius < MinimumRadius)
+            {
+                return;
+            }
+
+            int innerRadius = outerRadius - _arcThickness;
 
             if (innerRadius < 1)
             {
                 innerRadius = 1;
             }
+
+            // ------------------------------------------------------------
+            // Segmented needle gauge
+            // ------------------------------------------------------------
 
             if (Style == RadialGaugeStyle.SegmentedNeedle)
             {
@@ -360,9 +403,11 @@ namespace nanoFramework.Visualisations
                 return;
             }
 
+            // ------------------------------------------------------------
+            // Standard progress gauge
+            // ------------------------------------------------------------
 
-            // Full track.
-            DrawArcFill(
+            DrawArcSegment(
                 dc,
                 centerX,
                 centerY,
@@ -372,7 +417,6 @@ namespace nanoFramework.Visualisations
                 0,
                 _trackColor);
 
-            // Progress.
             double fraction =
                 (_value - _minimum) /
                 (_maximum - _minimum);
@@ -389,7 +433,7 @@ namespace nanoFramework.Visualisations
 
             if (fraction > 0)
             {
-                DrawArcFill(
+                DrawArcSegment(
                     dc,
                     centerX,
                     centerY,
@@ -400,7 +444,10 @@ namespace nanoFramework.Visualisations
                     _progressColor);
             }
 
-            // Thin outer and inner boundaries.
+            // ------------------------------------------------------------
+            // Outlines and ticks
+            // ------------------------------------------------------------
+
             DrawArcOutline(
                 dc,
                 centerX,
@@ -419,9 +466,14 @@ namespace nanoFramework.Visualisations
                 centerY,
                 outerRadius);
 
+            // ------------------------------------------------------------
+            // Text
+            // ------------------------------------------------------------
+
             DrawTitle(dc, width);
             DrawValue(dc, centerX, centerY, innerRadius);
         }
+
 
         // ------------------------------------------------------------
         // Track polygon caching
@@ -657,7 +709,7 @@ namespace nanoFramework.Visualisations
                 Fonts.Title,
                 _titleColor,
                 x,
-                8);
+                4);
         }
 
         // ------------------------------------------------------------
@@ -855,16 +907,16 @@ namespace nanoFramework.Visualisations
         }
 
         private void DrawArcFillDegrees(
-    DrawingContext dc,
-    int centerX,
-    int centerY,
-    int outerRadius,
-    int innerRadius,
-    double startDegrees,
-    double endDegrees,
-    Color color)
+            DrawingContext dc,
+            int centerX,
+            int centerY,
+            int outerRadius,
+            int innerRadius,
+            double startDegrees,
+            double endDegrees,
+            Color color)
         {
-            DrawArcFill(
+            DrawArcSegment(
                 dc,
                 centerX,
                 centerY,
@@ -918,6 +970,47 @@ namespace nanoFramework.Visualisations
                 Color.DarkGray,
                 x - textWidth / 2,
                 y - textHeight / 2);
+        }
+
+        private void DrawArcSegment(
+            DrawingContext dc,
+            int centerX,
+            int centerY,
+            int outerRadius,
+            int innerRadius,
+            double startAngle,
+            double endAngle,
+            Color color)
+        {
+
+            double sweep = Math.Abs(startAngle - endAngle);
+
+            if (sweep <= 0)
+            {
+                return;
+            }
+
+            // Approximately one vertex per 3 degrees.
+            int segments = (int)(sweep * 180.0 / Math.PI / 3.0);
+
+            if (segments < 2)
+            {
+                segments = 2;
+            }
+
+            int[] points = CreateArcPolygon(
+                centerX,
+                centerY,
+                outerRadius,
+                innerRadius,
+                startAngle,
+                endAngle,
+                segments);
+            
+            dc.DrawPolygon(
+                new SolidColorBrush(color),
+                null,
+                points);
         }
 
     }

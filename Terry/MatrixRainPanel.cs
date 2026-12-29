@@ -75,7 +75,7 @@ namespace GraphicsDiagnostics
 
             xOffset = 1;
             yOffset = 1;
-            MatrixFont = Resource1.GetFont(Resource1.FontResources.MatrixFont);
+            MatrixFont = Resource1.GetFont(Resource1.FontResources.DotMatrix24);
             LetterAdvanceWidth = MatrixFont.CharWidth('c');
             LetterAdvanceHeight = MatrixFont.Height;
             _rainHeight = panelHeight - HeaderHeight;

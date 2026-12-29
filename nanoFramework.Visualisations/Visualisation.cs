@@ -3,7 +3,7 @@ using nanoFramework.Presentation.Media;
 
 namespace nanoFramework.Visualisations
 {
-    public abstract class Visualisation : Control
+    public abstract class Visualisation : Panel
     {
         protected Visualisation()
         {
