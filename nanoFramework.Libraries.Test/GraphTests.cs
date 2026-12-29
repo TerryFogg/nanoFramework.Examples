@@ -18,12 +18,12 @@ namespace nanoFramework.Libraries.Test
         // ------------------------------------------------------------
 
         private static GraphDiagnosticBar _diagnosticBar;
-        private const int TestIntervalMs = 50;
+        private const int TestIntervalMs = 100;
         private const int GraphRefreshIntervalMs = 200;
         private const int StaticTestDurationMs = 300;
 
         private const int RollingBufferCapacity = 3000;
-        private const int VisiblePointCount = 100;
+        private const int VisiblePointCount = 200;
 
         private const int StaticMode = 0;
         private const int MultipleMode = 1;

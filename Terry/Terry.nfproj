@@ -42,11 +42,14 @@
     <Compile Include="ImagesAsByteArrays\Vertical_Stack_Panel_IconJpg.cs" />
     <Compile Include="ImagesAsByteArrays\Vertical_Stack_Panel_Icon_SmallJpg.cs" />
     <Compile Include="GraphicsDiagnosticsWindow.cs" />
+    <Compile Include="LineGraphRollingTest.cs" />
+    <Compile Include="LineGraphTest.cs" />
     <Compile Include="MatrixRainPanel.cs" />
     <Compile Include="OscilloscopeControl.cs" />
     <Compile Include="PolygonPanel.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RadialGaugeTest.cs" />
     <Compile Include="RandomDrawLine.cs" />
     <Compile Include="Resource1.Designer.cs">
       <DesignTime>True</DesignTime>
@@ -88,6 +91,7 @@
     <ProjectReference Include="..\..\CoreV2\ResourceManager\nanoFramework.ResourceManager\nanoFramework.ResourceManager.nfproj" />
     <ProjectReference Include="..\..\CoreV2\RuntimeEvents\nanoFramework.Runtime.Events\nanoFramework.Runtime.Events\nanoFramework.Runtime.Events.nfproj" />
     <ProjectReference Include="..\..\CoreV2\System.Math\nanoFramework.System.Math\nanoFramework.System.Math.nfproj" />
+    <ProjectReference Include="..\nanoFramework.Visualisations\nanoFramework.Visualisations.nfproj" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Resource1.resx">

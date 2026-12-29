@@ -295,7 +295,8 @@ namespace nanoFramework.Visualisations
             DrawBackground(dc);
             DrawTitle(dc);
 
-            if (PlotArea.Width <= 1 || PlotArea.Height <= 1)
+            if (PlotArea.Width <= 1 ||
+                PlotArea.Height <= 1)
             {
                 return;
             }
@@ -307,11 +308,13 @@ namespace nanoFramework.Visualisations
             DrawXAxisTitle(dc);
             DrawYAxisTitle(dc);
             DrawLegend(dc);
+
+            // Retain the bottom buffer navigator.
             DrawBufferNavigator(dc);
+
+            // Retain the Resume button.
             DrawOverlay(dc);
-
         }
-
 
         protected virtual void DrawOverlay(DrawingContext dc)
         {
@@ -1770,5 +1773,6 @@ namespace nanoFramework.Visualisations
                 return false;
             }
         }
+
     }
 }

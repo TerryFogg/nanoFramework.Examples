@@ -469,8 +469,6 @@ namespace nanoFramework.Visualisations
 
             _dragRemainder = 0;
 
-            YAxis.AutoScale = true;
-
             if (wasPaused)
             {
                 Refresh();
