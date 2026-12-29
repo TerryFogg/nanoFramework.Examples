@@ -18,10 +18,13 @@
   </PropertyGroup>
   <Import Project="$(NanoFrameworkProjectSystemPath)NFProjectSystem.props" Condition="Exists('$(NanoFrameworkProjectSystemPath)NFProjectSystem.props')" />
   <ItemGroup>
+    <Compile Include="GraphDiagnosticBar.cs" />
+    <Compile Include="GraphTests.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RawFrameScheduler.cs" />
     <Compile Include="RawPanelTest.cs" />
+    <Compile Include="RawPanelTests.cs" />
     <Compile Include="TestBar.cs" />
   </ItemGroup>
   <ItemGroup>

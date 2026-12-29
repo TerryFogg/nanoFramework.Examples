@@ -9,12 +9,29 @@ namespace nanoFramework.Visualisations
 {
     public abstract class Graph : Visualisation
     {
+        private const int ResumeButtonWidth = 90;
+        private const int ResumeButtonSpacing = 10;
+        public Color NavigatorLiveColor { get; set; }
+
+        public Color NavigatorPausedColor { get; set; }
+        public bool ShowBufferNavigator { get; set; }
+
+        public Color NavigatorTrackColor { get; set; }
+
+        public Color NavigatorWindowColor { get; set; }
+
         private const int Padding = 6;
         private const int MinimumPlotWidth = 60;
         private const int MinimumPlotHeight = 40;
         private const int LegendLineWidth = 20;
         private const int LegendItemSpacing = 12;
         private const int MaximumTicks = 100;
+
+        private const int NavigatorHeight = 12;
+        private const int NavigatorSpacing = 8;
+
+        private int _navigatorY;
+        private bool _drawNavigator;
 
         private GraphViewMode _viewMode = GraphViewMode.FullScale;
         private int _visiblePointCount = 100;
@@ -174,6 +191,10 @@ namespace nanoFramework.Visualisations
 
         protected Graph()
         {
+
+            NavigatorLiveColor = Color.Lime;
+            NavigatorPausedColor = Color.Orange;
+
             _series = new ArrayList();
 
             XAxis = new Axis();
@@ -190,6 +211,11 @@ namespace nanoFramework.Visualisations
             AxisColor = Color.White;
             TitleColor = Color.White;
             LegendTextColor = Color.White;
+
+            ShowBufferNavigator = false;
+
+            NavigatorTrackColor = Color.DarkGray;
+            NavigatorWindowColor = Color.Cyan;
         }
 
         // ------------------------------------------------------------
@@ -281,6 +307,14 @@ namespace nanoFramework.Visualisations
             DrawXAxisTitle(dc);
             DrawYAxisTitle(dc);
             DrawLegend(dc);
+            DrawBufferNavigator(dc);
+            DrawOverlay(dc);
+
+        }
+
+
+        protected virtual void DrawOverlay(DrawingContext dc)
+        {
         }
 
         // ------------------------------------------------------------
@@ -292,6 +326,7 @@ namespace nanoFramework.Visualisations
             int width = ActualWidth;
             int height = ActualHeight;
 
+            _drawNavigator = false;
             _drawTitle = false;
             _drawXAxisTitle = false;
             _drawYAxisTitle = false;
@@ -443,6 +478,19 @@ namespace nanoFramework.Visualisations
                 }
             }
 
+            if (ShowBufferNavigator && ViewMode == GraphViewMode.Windowed)
+            {
+                int requiredHeight =
+                    NavigatorHeight + NavigatorSpacing;
+
+                if (height - top - bottom -
+                    requiredHeight >= MinimumPlotHeight)
+                {
+                    _drawNavigator = true;
+                    bottom += requiredHeight;
+                }
+            }
+
             int plotWidth = width - left - right;
             int plotHeight = height - top - bottom;
 
@@ -488,6 +536,13 @@ namespace nanoFramework.Visualisations
             {
                 _legendY = nextY;
             }
+
+            if (_drawNavigator)
+            {
+                _navigatorY =
+                    height - _marginBottom - NavigatorHeight;
+            }
+
         }
 
         private static bool HasText(string text)
@@ -1609,10 +1664,111 @@ namespace nanoFramework.Visualisations
             }
         }
 
+        private void DrawBufferNavigator(DrawingContext dc)
+        {
+            if (!_drawNavigator || SeriesCount == 0)
+            {
+                return;
+            }
+
+            DataSeries series = GetSeries(0);
+
+            if (series == null || series.Count <= 0)
+            {
+                return;
+            }
+
+            int totalCount = series.Count;
+            int visibleCount = VisiblePointCount;
+
+            if (visibleCount > totalCount)
+            {
+                visibleCount = totalCount;
+            }
+
+            if (visibleCount <= 0)
+            {
+                return;
+            }
+
+            int firstIndex;
+            int count;
+
+            GetVisibleRange(
+                series,
+                out firstIndex,
+                out count);
+
+            int barX = PlotArea.X;
+            int barWidth =
+                PlotArea.Width -
+                ResumeButtonWidth -
+                ResumeButtonSpacing;
+
+            if (barWidth <= 0)
+            {
+                return;
+            }
+
+            int indicatorWidth =
+                (int)((double)barWidth *
+                visibleCount / totalCount);
+
+            if (indicatorWidth < 4)
+            {
+                indicatorWidth = 4;
+            }
+
+            if (indicatorWidth > barWidth)
+            {
+                indicatorWidth = barWidth;
+            }
+
+            int maximumStart = totalCount - visibleCount;
+
+            int indicatorX = barX;
+
+            if (maximumStart > 0)
+            {
+                indicatorX +=
+                    (barWidth - indicatorWidth) *
+                    firstIndex / maximumStart;
+            }
+
+            dc.DrawRectangle(
+                new SolidColorBrush(NavigatorTrackColor),
+                new Pen(Color.Gray, 1),
+                barX,
+                _navigatorY,
+                barWidth,
+                NavigatorHeight);
+
+            Color indicatorColor = NavigatorIsPaused
+                ? NavigatorPausedColor
+                : NavigatorLiveColor;
+
+
+            dc.DrawRectangle(
+                new SolidColorBrush(indicatorColor),
+                null,
+                indicatorX,
+                _navigatorY,
+                indicatorWidth,
+                NavigatorHeight);
+        }
+
         // ------------------------------------------------------------
         // Implemented by derived graph types
         // ------------------------------------------------------------
 
         protected abstract void DrawSeries(DrawingContext dc);
+
+        protected virtual bool NavigatorIsPaused
+        {
+            get
+            {
+                return false;
+            }
+        }
     }
 }

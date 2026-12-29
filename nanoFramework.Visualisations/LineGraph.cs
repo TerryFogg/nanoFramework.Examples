@@ -1,41 +1,25 @@
-﻿using nanoFramework.Presentation.Media;
+﻿using System;
+using System.Drawing;
+using System.Threading;
+
+using nanoFramework.Presentation;
+using nanoFramework.Presentation.Media;
 using nanoFramework.UI;
 using nanoFramework.UI.Input;
 using nanoFramework.UI.Threading;
-using System;
-using System.Drawing;
-using System.Threading;
-using nanoFramework.Presentation;
 
 namespace nanoFramework.Visualisations
 {
     public class LineGraph : Graph
     {
-
-        private const int OverviewBarHeight = 10;
-        private const int OverviewBarWidthPercent = 15;
-        private const int OverviewBarRightMargin = 12;
-        private const int OverviewBarVerticalGap = 6;
-        private const int OverviewBarMargin = 12;
-
-        private readonly Pen _overviewBorderPen =
-            new Pen(Color.Orange, 1);
-
-        private readonly Pen _overviewFillPen =
-            new Pen(Color.Orange, 1);
-
-        private readonly SolidColorBrush _overviewFillBrush =
-            new SolidColorBrush(Color.Orange);
         private const int MarkerSize = 4;
+
+        private const int ResumeButtonWidth = 90;
+        private const int ResumeButtonHeight = 44;
+        private const int ResumeButtonBottomMargin = 10;
+
         private const int ResumeSwipeDistance = 60;
         private const int DragRefreshIntervalMs = 33;
-        private const int PausedBorderWidth = 3;
-
-        private const string PausedMessage =
-            "PAUSED - Swipe down to resume live view";
-
-        private readonly Pen _pausedBorderPen =
-            new Pen(Color.Orange, PausedBorderWidth);
 
         private bool _isPaused;
         private bool _isDragging;
@@ -50,12 +34,26 @@ namespace nanoFramework.Visualisations
         private double _dragSensitivity = 2.0;
 
         private Timer _dragRefreshTimer;
-        private  bool _dragRefreshQueued;
-        private  bool _dragRefreshNeeded;
+        private bool _dragRefreshQueued;
+        private bool _dragRefreshNeeded;
+
+        private readonly SolidColorBrush _resumeBrush =
+            new SolidColorBrush(Color.DarkGreen);
+
+        private readonly Pen _resumeBorderPen =
+            new Pen(Color.White, 1);
 
         // ------------------------------------------------------------
         // Properties
         // ------------------------------------------------------------
+
+        protected override bool NavigatorIsPaused
+        {
+            get
+            {
+                return _isPaused;
+            }
+        }
 
         public bool IsPaused
         {
@@ -91,21 +89,64 @@ namespace nanoFramework.Visualisations
         }
 
         // ------------------------------------------------------------
-        // Rendering
+        // Data updates
         // ------------------------------------------------------------
 
-        protected override void Render(DrawingContext dc)
+        /// <summary>
+        /// Called after new readings have been added to the
+        /// graph's rolling buffer.
+        /// </summary>
+        public void NotifyDataChanged()
         {
-            base.Render(dc);
+            VerifyAccess();
 
+            if (_isPaused)
+            {
+                ClampPausedPosition();
+            }
+            else
+            {
+                Refresh();
+            }
+        }
+
+        /// <summary>
+        /// Keeps the paused window inside the retained
+        /// rolling-buffer history.
+        /// </summary>
+        private void ClampPausedPosition()
+        {
             if (!_isPaused)
             {
                 return;
             }
 
-            DrawOverviewBar(dc);
-            DrawPausedIndicator(dc);
+            DataSeries series = GetNavigationSeries();
+
+            if (series == null || series.Count == 0)
+            {
+                return;
+            }
+
+            int minimumIndex = VisiblePointCount - 1;
+
+            if (minimumIndex >= series.Count)
+            {
+                minimumIndex = series.Count - 1;
+            }
+
+            double minimumX =
+                series.GetPoint(minimumIndex).X;
+
+            if (_pausedLastX < minimumX)
+            {
+                _pausedLastX = minimumX;
+            }
         }
+
+        // ------------------------------------------------------------
+        // Rendering
+        // ------------------------------------------------------------
 
         protected override void DrawSeries(DrawingContext dc)
         {
@@ -113,7 +154,8 @@ namespace nanoFramework.Visualisations
             {
                 DataSeries series = GetSeries(i);
 
-                if (series == null || !series.Visible ||
+                if (series == null ||
+                    !series.Visible ||
                     series.Count == 0)
                 {
                     continue;
@@ -134,7 +176,6 @@ namespace nanoFramework.Visualisations
 
                 if (count == 1)
                 {
-                    // Suppress cross for rolling buffers.
                     if (series.Buffer == null)
                     {
                         DrawSinglePoint(
@@ -391,17 +432,13 @@ namespace nanoFramework.Visualisations
         }
 
         // ------------------------------------------------------------
-        // Pause and resume
+        // Pause / Resume
         // ------------------------------------------------------------
 
         public void Pause()
         {
-            if (_isPaused)
-            {
-                return;
-            }
-
-            if (ViewMode != GraphViewMode.Windowed)
+            if (_isPaused ||
+                ViewMode != GraphViewMode.Windowed)
             {
                 return;
             }
@@ -432,7 +469,6 @@ namespace nanoFramework.Visualisations
 
             _dragRemainder = 0;
 
-            // Restore automatic Y-axis scaling.
             YAxis.AutoScale = true;
 
             if (wasPaused)
@@ -447,7 +483,8 @@ namespace nanoFramework.Visualisations
             {
                 DataSeries series = GetSeries(i);
 
-                if (series != null && series.Visible &&
+                if (series != null &&
+                    series.Visible &&
                     series.Count > 0)
                 {
                     return series;
@@ -458,7 +495,7 @@ namespace nanoFramework.Visualisations
         }
 
         // ------------------------------------------------------------
-        // Historical data lookup
+        // Historical lookup
         // ------------------------------------------------------------
 
         private int FindPointAtOrBefore(
@@ -513,24 +550,37 @@ namespace nanoFramework.Visualisations
                 return;
             }
 
+            int totalCount = series.Count;
+
+            count = VisiblePointCount;
+
+            if (count > totalCount)
+            {
+                count = totalCount;
+            }
+
             int lastIndex = FindPointAtOrBefore(
                 series,
                 _pausedLastX);
 
-            // Selected data may have been overwritten.
             if (lastIndex < 0)
             {
                 lastIndex = 0;
             }
 
-            count = VisiblePointCount;
+            firstIndex = lastIndex - count + 1;
 
-            if (count > lastIndex + 1)
+            if (firstIndex < 0)
             {
-                count = lastIndex + 1;
+                firstIndex = 0;
             }
 
-            firstIndex = lastIndex - count + 1;
+            int maximumStart = totalCount - count;
+
+            if (firstIndex > maximumStart)
+            {
+                firstIndex = maximumStart;
+            }
         }
 
         // ------------------------------------------------------------
@@ -551,6 +601,19 @@ namespace nanoFramework.Visualisations
                 return;
             }
 
+            int totalCount = series.Count;
+
+            int visibleCount = VisiblePointCount;
+
+            if (visibleCount > totalCount)
+            {
+                visibleCount = totalCount;
+            }
+
+            // The first visible index can range from zero
+            // to the last complete window in the buffer.
+            int maximumStart = totalCount - visibleCount;
+
             int lastIndex = FindPointAtOrBefore(
                 series,
                 _pausedLastX);
@@ -560,35 +623,45 @@ namespace nanoFramework.Visualisations
                 lastIndex = 0;
             }
 
-            int newIndex = lastIndex + pointOffset;
+            int firstIndex = lastIndex - visibleCount + 1;
 
-            int minimumIndex = VisiblePointCount - 1;
-
-            if (minimumIndex >= series.Count)
+            if (firstIndex < 0)
             {
-                minimumIndex = series.Count - 1;
+                firstIndex = 0;
             }
 
-            if (newIndex < minimumIndex)
+            if (firstIndex > maximumStart)
             {
-                newIndex = minimumIndex;
+                firstIndex = maximumStart;
             }
 
-            if (newIndex >= series.Count)
+            // Move the complete visible window.
+            int newFirstIndex = firstIndex + pointOffset;
+
+            if (newFirstIndex < 0)
             {
-                newIndex = series.Count - 1;
+                newFirstIndex = 0;
             }
 
-            double newX = series.GetPoint(newIndex).X;
+            if (newFirstIndex > maximumStart)
+            {
+                newFirstIndex = maximumStart;
+            }
 
-            if (newX == _pausedLastX)
+            // Stop if we've reached either boundary.
+            if (newFirstIndex == firstIndex)
             {
                 return;
             }
 
-            _pausedLastX = newX;
+            // Store the X coordinate of the last visible point.
+            int newLastIndex =
+                newFirstIndex + visibleCount - 1;
 
-            Refresh();
+            _pausedLastX =
+                series.GetPoint(newLastIndex).X;
+
+            RequestDragRefresh();
         }
 
         // ------------------------------------------------------------
@@ -597,10 +670,9 @@ namespace nanoFramework.Visualisations
 
         protected override void OnTouchDown(TouchEventArgs e)
         {
-            base.OnTouchDown(e);
-
             if (ViewMode != GraphViewMode.Windowed)
             {
+                base.OnTouchDown(e);
                 return;
             }
 
@@ -609,11 +681,19 @@ namespace nanoFramework.Visualisations
 
             e.GetPosition((UIElement)this, 0, out x, out y);
 
+            if (IsResumeButtonTouch(x, y))
+            {
+                Resume();
+                e.Handled = true;
+                return;
+            }
+
             if (x < PlotArea.X ||
                 x >= PlotArea.X + PlotArea.Width ||
                 y < PlotArea.Y ||
                 y >= PlotArea.Y + PlotArea.Height)
             {
+                base.OnTouchDown(e);
                 return;
             }
 
@@ -665,12 +745,10 @@ namespace nanoFramework.Visualisations
             int totalX = x - _touchDownX;
             int totalY = y - _touchDownY;
 
-            // Swipe down to resume live display.
             if (totalY >= ResumeSwipeDistance &&
                 totalY > Math.Abs(totalX))
             {
                 Resume();
-
                 e.Handled = true;
                 return;
             }
@@ -686,7 +764,6 @@ namespace nanoFramework.Visualisations
                 return;
             }
 
-            // Convert pixels to fractional point movement.
             double movement =
                 deltaX * VisiblePointCount *
                 _dragSensitivity / plotWidth;
@@ -697,9 +774,7 @@ namespace nanoFramework.Visualisations
 
             if (pointOffset != 0)
             {
-                // Drag right to show older readings.
                 ScrollBy(-pointOffset);
-
                 _dragRemainder -= pointOffset;
             }
 
@@ -719,7 +794,6 @@ namespace nanoFramework.Visualisations
 
             StopDragRefreshTimer();
 
-            // Remain paused for additional swipes.
             Refresh();
 
             e.Handled = true;
@@ -736,12 +810,9 @@ namespace nanoFramework.Visualisations
 
         private void OnDragRefreshTimer(object state)
         {
-            if (!_isDragging || _dragRefreshQueued)
-            {
-                return;
-            }
-
-            if (!_dragRefreshNeeded)
+            if (!_isDragging ||
+                _dragRefreshQueued ||
+                !_dragRefreshNeeded)
             {
                 return;
             }
@@ -758,12 +829,9 @@ namespace nanoFramework.Visualisations
         {
             _dragRefreshQueued = false;
 
-            if (!_isDragging || !_isPaused)
-            {
-                return null;
-            }
-
-            if (!_dragRefreshNeeded)
+            if (!_isDragging ||
+                !_isPaused ||
+                !_dragRefreshNeeded)
             {
                 return null;
             }
@@ -787,166 +855,141 @@ namespace nanoFramework.Visualisations
         }
 
         // ------------------------------------------------------------
-        // Paused indicator
+        // Resume button
         // ------------------------------------------------------------
 
-        private void DrawPausedIndicator(DrawingContext dc)
-        {
-            int width = ActualWidth;
-            int height = ActualHeight;
-
-            if (width <= 0 || height <= 0)
-            {
-                return;
-            }
-
-            dc.DrawRectangle(
-                null,
-                _pausedBorderPen,
-                1,
-                1,
-                width - 2,
-                height - 2);
-
-            Font font =
-                Fonts == null ? null : Fonts.AxisValues;
-
-            if (font == null)
-            {
-                return;
-            }
-
-            int textWidth =
-                TextHelper.GetTextWidth(font, PausedMessage);
-
-            int x = width - textWidth - 12;
-            int y = 8;
-
-            if (x < 8)
-            {
-                x = 8;
-            }
-
-            dc.DrawText(
-                PausedMessage,
-                font,
-                Color.Orange,
-                x,
-                y);
-        }
-
-        private void DrawOverviewBar(DrawingContext dc)
+        private void DrawResumeButton(DrawingContext dc)
         {
             if (!_isPaused ||
-                ViewMode != GraphViewMode.Windowed)
+                Fonts == null ||
+                Fonts.AxisValues == null)
             {
                 return;
             }
 
-            DataSeries series = GetNavigationSeries();
+            int buttonX =
+                PlotArea.X + PlotArea.Width -
+                ResumeButtonWidth;
 
-            if (series == null || series.Count == 0)
-            {
-                return;
-            }
+            int buttonY =
+                ActualHeight -
+                ResumeButtonBottomMargin -
+                ResumeButtonHeight;
 
-            int firstIndex;
-            int visibleCount;
-
-            GetVisibleRange(
-                series,
-                out firstIndex,
-                out visibleCount);
-
-            int totalCount = series.Count;
-
-            if (visibleCount <= 0 || totalCount <= 0)
-            {
-                return;
-            }
-
-            // Bar occupies 15% of the graph width.
-            int barWidth =
-                ActualWidth * OverviewBarWidthPercent / 100;
-
-            int barHeight = OverviewBarHeight;
-
-            if (barWidth < 20)
-            {
-                barWidth = 20;
-            }
-
-            // Align to the right edge of the graph.
-            int barX =
-                ActualWidth - barWidth - OverviewBarRightMargin;
-
-            // Position below the paused message.
-            Font font = Fonts == null ? null : Fonts.AxisValues;
-
-            int textHeight = font == null
-                ? 12
-                : TextHelper.GetTextHeight(font);
-
-            int barY =
-                8 + textHeight + OverviewBarVerticalGap;
-
-            if (barX < 2 || barY + barHeight >= ActualHeight)
-            {
-                return;
-            }
-
-            // Outline represents all retained readings.
             dc.DrawRectangle(
-                null,
-                _overviewBorderPen,
-                barX,
-                barY,
-                barWidth,
-                barHeight);
+                _resumeBrush,
+                _resumeBorderPen,
+                buttonX,
+                buttonY,
+                ResumeButtonWidth,
+                ResumeButtonHeight);
 
-            int innerWidth = barWidth - 2;
+            int textY =
+                buttonY +
+                (ResumeButtonHeight -
+                Fonts.AxisValues.Height) / 2;
 
-            if (innerWidth <= 0)
-            {
-                return;
-            }
-
-            // Width represents the visible proportion.
-            int fillWidth =
-                (int)((long)visibleCount * innerWidth /
-                totalCount);
-
-            if (fillWidth < 2)
-            {
-                fillWidth = 2;
-            }
-
-            if (fillWidth > innerWidth)
-            {
-                fillWidth = innerWidth;
-            }
-
-            // Position represents the selected history.
-            int fillX = barX + 1 +
-                (int)((long)firstIndex * innerWidth /
-                totalCount);
-
-            int maximumX =
-                barX + 1 + innerWidth - fillWidth;
-
-            if (fillX > maximumX)
-            {
-                fillX = maximumX;
-            }
-
-            // Draw filled window indicator.
-            dc.DrawRectangle(
-                _overviewFillBrush,
-                _overviewFillPen,
-                fillX,
-                barY + 1,
-                fillWidth,
-                barHeight - 2);
+            dc.DrawText(
+                "RESUME",
+                Fonts.AxisValues,
+                Color.White,
+                buttonX + 12,
+                textY);
         }
+
+        protected override void DrawOverlay(DrawingContext dc)
+        {
+            DrawResumeButton(dc);
+        }
+
+        private bool IsResumeButtonTouch(int x, int y)
+        {
+            if (!_isPaused)
+            {
+                return false;
+            }
+
+            int buttonX =
+                PlotArea.X + PlotArea.Width -
+                ResumeButtonWidth;
+
+            int buttonY =
+                ActualHeight -
+                ResumeButtonBottomMargin -
+                ResumeButtonHeight;
+
+            return
+                x >= buttonX &&
+                x < buttonX + ResumeButtonWidth &&
+                y >= buttonY &&
+                y < buttonY + ResumeButtonHeight;
+        }
+
+        public int DiagnosticBufferCount
+        {
+            get
+            {
+                DataSeries series = GetNavigationSeries();
+
+                return series == null ? 0 : series.Count;
+            }
+        }
+
+        public int DiagnosticFirstIndex
+        {
+            get
+            {
+                DataSeries series = GetNavigationSeries();
+
+                if (series == null)
+                {
+                    return -1;
+                }
+
+                int firstIndex;
+                int count;
+
+                GetVisibleRange(
+                    series,
+                    out firstIndex,
+                    out count);
+
+                return count > 0 ? firstIndex : -1;
+            }
+        }
+
+        public int DiagnosticLastIndex
+        {
+            get
+            {
+                DataSeries series = GetNavigationSeries();
+
+                if (series == null)
+                {
+                    return -1;
+                }
+
+                int firstIndex;
+                int count;
+
+                GetVisibleRange(
+                    series,
+                    out firstIndex,
+                    out count);
+
+                return count > 0
+                    ? firstIndex + count - 1
+                    : -1;
+            }
+        }
+
+        public double DiagnosticPausedLastX
+        {
+            get
+            {
+                return _pausedLastX;
+            }
+        }
+
     }
 }
