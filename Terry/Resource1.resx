@@ -127,6 +127,9 @@
   <data name="DotMatrix24" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Resources\DotMatrix24.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="MatrixFont" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\MatrixFont.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="nina14" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Resources\nina14.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>

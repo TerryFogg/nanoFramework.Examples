@@ -233,7 +233,7 @@ namespace GraphicsDiagnostics
                 firework.CurveVelocity = -firework.CurveVelocity;
             }
 
-            firework.Y -= 5;
+            firework.Y -= 9;
             if (firework.Y <= firework.TargetY)
             {
                 firework.Y = firework.TargetY;

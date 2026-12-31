@@ -22,13 +22,24 @@
     <Compile Include="AxisHelper.cs" />
     <Compile Include="DataPoint.cs" />
     <Compile Include="DataSeries.cs" />
+    <Compile Include="DatePicker.cs" />
+    <Compile Include="DateTimePicker.cs" />
+    <Compile Include="DateTimePickerSize.cs" />
     <Compile Include="GaugeZone.cs" />
     <Compile Include="Graph.cs" />
     <Compile Include="GraphFonts.cs" />
     <Compile Include="GraphRect.cs" />
     <Compile Include="GraphViewMode.cs" />
+    <Compile Include="LinearDial.cs" />
+    <Compile Include="LinearDialOrientation.cs" />
+    <Compile Include="LinearDialStyle.cs" />
+    <Compile Include="LinearGauage.cs" />
+    <Compile Include="LinearGaugeOrientation.cs" />
+    <Compile Include="LinearGaugeStyle.cs" />
     <Compile Include="LineGraph.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RadialDial.cs" />
+    <Compile Include="RadialDialStyle.cs" />
     <Compile Include="RadialGauge.cs" />
     <Compile Include="RadialGaugeStyle.cs" />
     <Compile Include="RawDrawingContext.cs" />
@@ -39,7 +50,11 @@
       <DependentUpon>Resource1.resx</DependentUpon>
     </Compile>
     <Compile Include="RollingDataBuffer.cs" />
+    <Compile Include="ScaleHelper.cs" />
     <Compile Include="TextHelper.cs" />
+    <Compile Include="TimeSelector.cs" />
+    <Compile Include="UIButton.cs" />
+    <Compile Include="UIButtonStyle.cs" />
     <Compile Include="Visualisation.cs" />
     <Compile Include="WindowFillMode.cs" />
   </ItemGroup>

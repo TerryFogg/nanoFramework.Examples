@@ -1,10 +1,7 @@
-﻿namespace nanoFramework.Visualisations
+﻿public enum RadialGaugeStyle
 {
-    public enum RadialGaugeStyle
-    {
-        ProgressArc,
-        SegmentedArc,
-        Needle,
-        SegmentedNeedle
-    }
+    Classic,
+    Segmented,
+    Speedometer,
+    Instrument
 }

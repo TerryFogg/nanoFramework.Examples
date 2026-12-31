@@ -12,7 +12,7 @@ namespace GraphicsDiagnostics
     public sealed class RandomDrawLine : Panel
     {
         private const int AccumulatedLineCount = 100;
-        private const int MaximumLineThickness = 5;
+        private const int MaximumLineThickness = 25;
         private const int HeaderHeight = 84;
 
         private enum AnimationPhase

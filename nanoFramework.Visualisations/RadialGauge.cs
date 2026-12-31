@@ -2,48 +2,24 @@
 using System.Drawing;
 
 using nanoFramework.Presentation.Media;
+using nanoFramework.UI;
 
 namespace nanoFramework.Visualisations
 {
-    /// <summary>
-    /// Semicircular gauge for displaying a value within
-    /// a configurable numerical range.
-    /// </summary>
     public class RadialGauge : Visualisation
     {
-        public RadialGaugeStyle Style { get; set; }
+        private const int MinimumRadius = 18;
+        private const int ArcStepDegrees = 4;
 
-        public double StartAngle { get; set; }
-        public double SweepAngle { get; set; }
-
-        public GaugeZone[] Zones { get; set; }
-
-        public Color NeedleColor { get; set; }
-        public int NeedleThickness { get; set; }
-
-        private const int DefaultSegments = 64;
-        private const int MinimumRadius = 20;
+        private const double InstrumentStart = 225;
+        private const double InstrumentSweep = 129;
 
         private double _minimum = 0;
-        private double _maximum = 30000;
+        private double _maximum = 100;
         private double _value = 0;
 
-        private int _arcThickness = 24;
-        private int _tickCount = 6;
-
-        private int[] _trackPoints;
-
-        private int _cachedCenterX;
-        private int _cachedCenterY;
-        private int _cachedOuterRadius;
-        private int _cachedInnerRadius;
-
-        private readonly SolidColorBrush _trackBrush;
-        private readonly SolidColorBrush _progressBrush;
-        private readonly SolidColorBrush _backgroundBrush;
-
-        private readonly Pen _outlinePen;
-        private readonly Pen _tickPen;
+        private RadialGaugeStyle _style =
+            RadialGaugeStyle.Classic;
 
         private Color _progressColor = Color.Green;
         private Color _trackColor = Color.LightGray;
@@ -51,6 +27,8 @@ namespace nanoFramework.Visualisations
         private Color _scaleColor = Color.DarkGray;
         private Color _valueColor = Color.DarkGray;
         private Color _titleColor = Color.DarkGray;
+
+        private GaugeZone[] _zones;
 
         public GraphFonts Fonts { get; set; }
 
@@ -60,10 +38,6 @@ namespace nanoFramework.Visualisations
         public bool ShowValue { get; set; }
         public bool ShowTickLabels { get; set; }
 
-        // ------------------------------------------------------------
-        // Construction
-        // ------------------------------------------------------------
-
         public RadialGauge()
         {
             Fonts = new GraphFonts();
@@ -72,40 +46,30 @@ namespace nanoFramework.Visualisations
             ShowTitle = true;
             ShowValue = true;
             ShowTickLabels = true;
-
-            _trackBrush = new SolidColorBrush(_trackColor);
-            _progressBrush = new SolidColorBrush(_progressColor);
-            _backgroundBrush = new SolidColorBrush(_backgroundColor);
-
-            _outlinePen = new Pen(_scaleColor, 1);
-            _tickPen = new Pen(_scaleColor, 1);
-
-            Style = RadialGaugeStyle.ProgressArc;
-
-            StartAngle = 180;
-            SweepAngle = 180;
-
-            Zones = null;
-
-            NeedleColor = Color.DarkGray;
-            NeedleThickness = 2;
-
         }
 
         // ------------------------------------------------------------
-        // Value properties
+        // Public properties
         // ------------------------------------------------------------
+
+        public RadialGaugeStyle Style
+        {
+            get { return _style; }
+            set
+            {
+                _style = value;
+                Refresh();
+            }
+        }
 
         public double Minimum
         {
-            get
-            {
-                return _minimum;
-            }
-
+            get { return _minimum; }
             set
             {
-                if (!IsFinite(value) || value >= _maximum)
+                if (double.IsNaN(value) ||
+                    double.IsInfinity(value) ||
+                    value >= _maximum)
                 {
                     throw new ArgumentOutOfRangeException("Minimum");
                 }
@@ -117,14 +81,12 @@ namespace nanoFramework.Visualisations
 
         public double Maximum
         {
-            get
-            {
-                return _maximum;
-            }
-
+            get { return _maximum; }
             set
             {
-                if (!IsFinite(value) || value <= _minimum)
+                if (double.IsNaN(value) ||
+                    double.IsInfinity(value) ||
+                    value <= _minimum)
                 {
                     throw new ArgumentOutOfRangeException("Maximum");
                 }
@@ -136,16 +98,18 @@ namespace nanoFramework.Visualisations
 
         public double Value
         {
-            get
-            {
-                return _value;
-            }
-
+            get { return _value; }
             set
             {
-                if (!IsFinite(value))
+                if (double.IsNaN(value) ||
+                    double.IsInfinity(value))
                 {
                     throw new ArgumentOutOfRangeException("Value");
+                }
+
+                if (_value == value)
+                {
+                    return;
                 }
 
                 _value = value;
@@ -153,133 +117,46 @@ namespace nanoFramework.Visualisations
             }
         }
 
-        public int ArcThickness
-        {
-            get
-            {
-                return _arcThickness;
-            }
-
-            set
-            {
-                if (value < 2)
-                {
-                    throw new ArgumentOutOfRangeException(
-                        "ArcThickness");
-                }
-
-                _arcThickness = value;
-                _trackPoints = null;
-                Refresh();
-            }
-        }
-
-        public int TickCount
-        {
-            get
-            {
-                return _tickCount;
-            }
-
-            set
-            {
-                if (value < 1 || value > 20)
-                {
-                    throw new ArgumentOutOfRangeException(
-                        "TickCount");
-                }
-
-                _tickCount = value;
-                Refresh();
-            }
-        }
-
-        // ------------------------------------------------------------
-        // Colour properties
-        // ------------------------------------------------------------
-
         public Color ProgressColor
         {
-            get
-            {
-                return _progressColor;
-            }
-
-            set
-            {
-                _progressColor = value;
-                Refresh();
-            }
+            get { return _progressColor; }
+            set { _progressColor = value; Refresh(); }
         }
 
         public Color TrackColor
         {
-            get
-            {
-                return _trackColor;
-            }
-
-            set
-            {
-                _trackColor = value;
-                Refresh();
-            }
+            get { return _trackColor; }
+            set { _trackColor = value; Refresh(); }
         }
 
         public Color BackgroundColor
         {
-            get
-            {
-                return _backgroundColor;
-            }
-
-            set
-            {
-                _backgroundColor = value;
-                Refresh();
-            }
+            get { return _backgroundColor; }
+            set { _backgroundColor = value; Refresh(); }
         }
 
         public Color ScaleColor
         {
-            get
-            {
-                return _scaleColor;
-            }
-
-            set
-            {
-                _scaleColor = value;
-                Refresh();
-            }
+            get { return _scaleColor; }
+            set { _scaleColor = value; Refresh(); }
         }
 
         public Color ValueColor
         {
-            get
-            {
-                return _valueColor;
-            }
-
-            set
-            {
-                _valueColor = value;
-                Refresh();
-            }
+            get { return _valueColor; }
+            set { _valueColor = value; Refresh(); }
         }
 
         public Color TitleColor
         {
-            get
-            {
-                return _titleColor;
-            }
+            get { return _titleColor; }
+            set { _titleColor = value; Refresh(); }
+        }
 
-            set
-            {
-                _titleColor = value;
-                Refresh();
-            }
+        public GaugeZone[] Zones
+        {
+            get { return _zones; }
+            set { _zones = value; Refresh(); }
         }
 
         // ------------------------------------------------------------
@@ -296,304 +173,427 @@ namespace nanoFramework.Visualisations
                 return;
             }
 
-            // ------------------------------------------------------------
-            // Background
-            // ------------------------------------------------------------
-
             dc.DrawRectangle(
                 new SolidColorBrush(_backgroundColor),
-                null,
-                0,
-                0,
-                width,
-                height);
+                null, 0, 0, width, height);
 
-            // ------------------------------------------------------------
-            // Available drawing area
-            // ------------------------------------------------------------
+            int top = ShowTitle ? 24 : 8;
+            int bottom = 12;
 
-            int topMargin = 8;
-
-            if (ShowTitle && Title != null && Title.Length > 0)
-            {
-                topMargin += 18;
-            }
-
-            int bottomMargin = 12;
-            int sideMargin = 24;
-
-            int availableWidth = width - sideMargin * 2;
-            int availableHeight = height - topMargin - bottomMargin;
+            int availableWidth = width - 24;
+            int availableHeight = height - top - bottom;
 
             if (availableWidth <= 0 || availableHeight <= 0)
             {
                 return;
             }
 
-            // ------------------------------------------------------------
-            // Calculate gauge geometry
-            // ------------------------------------------------------------
-
             int centerX = width / 2;
             int centerY;
-            int outerRadius;
+            int radius;
 
-            if (Style == RadialGaugeStyle.SegmentedNeedle)
+            bool circular =
+                _style == RadialGaugeStyle.Speedometer ||
+                _style == RadialGaugeStyle.Segmented ||
+                _style == RadialGaugeStyle.Instrument;
+
+            if (circular)
             {
-                // 270-degree gauge.
-                // Centre within the space below the title.
+                radius = availableWidth / 2;
 
-                int radiusFromWidth = availableWidth / 2;
-                int radiusFromHeight = availableHeight / 2;
-
-                outerRadius = radiusFromWidth;
-
-                if (outerRadius > radiusFromHeight)
+                if (radius > availableHeight / 2)
                 {
-                    outerRadius = radiusFromHeight;
+                    radius = availableHeight / 2;
                 }
 
-                centerY = topMargin + availableHeight / 2;
+                centerY = top + availableHeight / 2;
             }
             else
             {
-                // Original 180-degree semicircular gauge.
+                radius = availableWidth / 2;
 
-                int radiusFromWidth = availableWidth / 2;
-                int radiusFromHeight = availableHeight;
-
-                outerRadius = radiusFromWidth;
-
-                if (outerRadius > radiusFromHeight)
+                if (radius > availableHeight)
                 {
-                    outerRadius = radiusFromHeight;
+                    radius = availableHeight;
                 }
 
-                centerY = height - bottomMargin;
+                centerY = height - bottom;
             }
 
-            if (outerRadius < MinimumRadius)
+            if (radius < MinimumRadius)
             {
                 return;
             }
 
-            int innerRadius = outerRadius - _arcThickness;
-
-            if (innerRadius < 1)
+            switch (_style)
             {
-                innerRadius = 1;
+                case RadialGaugeStyle.Classic:
+                    DrawClassic(dc, centerX, centerY, radius);
+                    break;
+
+                case RadialGaugeStyle.Segmented:
+                    DrawSegmented(dc, centerX, centerY, radius);
+                    break;
+
+                case RadialGaugeStyle.Speedometer:
+                    DrawSpeedometer(dc, centerX, centerY, radius);
+                    break;
+
+                case RadialGaugeStyle.Instrument:
+                    DrawInstrument(
+                        dc, centerX, centerY,
+                        radius * 90 / 100);
+                    break;
             }
 
-            // ------------------------------------------------------------
-            // Segmented needle gauge
-            // ------------------------------------------------------------
+            DrawTitle(dc, width);
+        }
 
-            if (Style == RadialGaugeStyle.SegmentedNeedle)
-            {
-                DrawSegmentedNeedle(
-                    dc,
-                    centerX,
-                    centerY,
-                    outerRadius,
-                    innerRadius);
+        // ------------------------------------------------------------
+        // Classic
+        // ------------------------------------------------------------
 
-                DrawTitle(dc, width);
-                DrawValue(dc, centerX, centerY, innerRadius);
+        private void DrawClassic(
+            DrawingContext dc,
+            int cx,
+            int cy,
+            int radius)
+        {
+            int inner = radius - 14;
 
-                return;
-            }
+            DrawArc(
+                dc, cx, cy, radius, inner,
+                180, 0, _trackColor);
 
-            // ------------------------------------------------------------
-            // Standard progress gauge
-            // ------------------------------------------------------------
-
-            DrawArcSegment(
-                dc,
-                centerX,
-                centerY,
-                outerRadius,
-                innerRadius,
-                Math.PI,
-                0,
-                _trackColor);
-
-            double fraction =
-                (_value - _minimum) /
-                (_maximum - _minimum);
-
-            if (fraction < 0)
-            {
-                fraction = 0;
-            }
-
-            if (fraction > 1)
-            {
-                fraction = 1;
-            }
+            double fraction = Fraction();
 
             if (fraction > 0)
             {
-                DrawArcSegment(
-                    dc,
-                    centerX,
-                    centerY,
-                    outerRadius,
-                    innerRadius,
-                    Math.PI,
-                    Math.PI * (1.0 - fraction),
+                DrawArc(
+                    dc, cx, cy, radius, inner,
+                    180, 180 - 180 * fraction,
                     _progressColor);
             }
 
-            // ------------------------------------------------------------
-            // Outlines and ticks
-            // ------------------------------------------------------------
-
-            DrawArcOutline(
-                dc,
-                centerX,
-                centerY,
-                outerRadius);
-
-            DrawArcOutline(
-                dc,
-                centerX,
-                centerY,
-                innerRadius);
-
             DrawTicks(
-                dc,
-                centerX,
-                centerY,
-                outerRadius);
+                dc, cx, cy, radius,
+                180, 180, 5, 0, true);
 
-            // ------------------------------------------------------------
-            // Text
-            // ------------------------------------------------------------
-
-            DrawTitle(dc, width);
-            DrawValue(dc, centerX, centerY, innerRadius);
-        }
-
-
-        // ------------------------------------------------------------
-        // Track polygon caching
-        // ------------------------------------------------------------
-
-        private int[] GetTrackPolygon(
-            int centerX,
-            int centerY,
-            int outerRadius,
-            int innerRadius)
-        {
-            if (_trackPoints == null ||
-                _cachedCenterX != centerX ||
-                _cachedCenterY != centerY ||
-                _cachedOuterRadius != outerRadius ||
-                _cachedInnerRadius != innerRadius)
-            {
-                _trackPoints = CreateArcPolygon(
-                    centerX,
-                    centerY,
-                    outerRadius,
-                    innerRadius,
-                    Math.PI,
-                    0,
-                    DefaultSegments);
-
-                _cachedCenterX = centerX;
-                _cachedCenterY = centerY;
-                _cachedOuterRadius = outerRadius;
-                _cachedInnerRadius = innerRadius;
-            }
-
-            return _trackPoints;
+            DrawValue(dc, cx, cy - radius / 3);
         }
 
         // ------------------------------------------------------------
-        // Arc polygon generation
+        // Segmented
         // ------------------------------------------------------------
 
-        private static int[] CreateArcPolygon(
-            int centerX,
-            int centerY,
-            int outerRadius,
-            int innerRadius,
-            double startAngle,
-            double endAngle,
-            int segments)
-        {
-            int pointCount = (segments + 1) * 2;
-
-            int[] points = new int[pointCount * 2];
-
-            int index = 0;
-
-            for (int i = 0; i <= segments; i++)
-            {
-                double angle =
-                    startAngle +
-                    (endAngle - startAngle) *
-                    i / segments;
-
-                points[index++] =
-                    centerX +
-                    (int)(Math.Cos(angle) * outerRadius);
-
-                points[index++] =
-                    centerY -
-                    (int)(Math.Sin(angle) * outerRadius);
-            }
-
-            for (int i = segments; i >= 0; i--)
-            {
-                double angle =
-                    startAngle +
-                    (endAngle - startAngle) *
-                    i / segments;
-
-                points[index++] =
-                    centerX +
-                    (int)(Math.Cos(angle) * innerRadius);
-
-                points[index++] =
-                    centerY -
-                    (int)(Math.Sin(angle) * innerRadius);
-            }
-
-            return points;
-        }
-
-        // ------------------------------------------------------------
-        // Arc outlines
-        // ------------------------------------------------------------
-
-        private void DrawArcOutline(
+        private void DrawSegmented(
             DrawingContext dc,
-            int centerX,
-            int centerY,
+            int cx,
+            int cy,
             int radius)
         {
-            double previousX = centerX - radius;
-            double previousY = centerY;
+            int inner = radius - 24;
 
-            for (int i = 1; i <= DefaultSegments; i++)
+            DrawZones(
+                dc, cx, cy, radius, inner,
+                225, 270);
+
+            DrawNeedle(
+                dc, cx, cy, radius - 8,
+                225 - 270 * Fraction());
+
+            DrawValue(dc, cx, cy + radius / 2);
+        }
+
+        // ------------------------------------------------------------
+        // Speedometer
+        // ------------------------------------------------------------
+
+        private void DrawSpeedometer(
+    DrawingContext dc,
+    int cx,
+    int cy,
+    int radius)
+        {
+            int arcRadius = radius - 22;
+
+            if (arcRadius < 20)
             {
+                return;
+            }
+
+            // Thick outer speedometer arc.
+            DrawArc(
+                dc, cx, cy,
+                arcRadius,
+                arcRadius - 10,
+                225, -45,
+                _trackColor);
+
+            // Red warning section: 240-280 km/h.
+            double redStart = 225 - 270 * (240.0 / 280.0);
+
+            DrawArc(
+                dc, cx, cy,
+                arcRadius,
+                arcRadius - 10,
+                redStart, -45,
+                Color.Red);
+
+            // Tick marks extend across the arc.
+            DrawSpeedometerTicks(
+                dc, cx, cy,
+                arcRadius,
+                225, 270);
+
+            // Needle.
+            DrawNeedle(
+                dc, cx, cy,
+                arcRadius - 24,
+                225 - 270 * Fraction());
+
+            // Digital speed readout.
+            DrawCenteredText(
+                dc,
+                ((int)_value).ToString(),
+                cx,
+                cy + radius / 3,
+                true);
+
+            DrawCenteredText(
+                dc,
+                "km/h",
+                cx,
+                cy + radius / 3 + 22,
+                false);
+        }
+
+        private void DrawSpeedometerTicks(
+    DrawingContext dc,
+    int cx,
+    int cy,
+    int arcRadius,
+    double start,
+    double sweep)
+        {
+            const int majorCount = 7;
+            const int minorCount = 4;
+
+            int divisions = majorCount * (minorCount + 1);
+
+            Pen majorPen = new Pen(_scaleColor, 2);
+            Pen minorPen = new Pen(_scaleColor, 1);
+
+            for (int i = 0; i <= divisions; i++)
+            {
+                bool major = i % (minorCount + 1) == 0;
+
+                double fraction = (double)i / divisions;
+
                 double angle =
-                    Math.PI -
-                    Math.PI * i / DefaultSegments;
+                    (start - sweep * fraction) *
+                    Math.PI / 180.0;
 
-                double x =
-                    centerX + Math.Cos(angle) * radius;
+                // Major ticks cross the full 10-pixel arc.
+                // Minor ticks cross part of it.
+                int outer = arcRadius + 3;
+                int inner = major
+                    ? arcRadius - 13
+                    : arcRadius - 8;
 
-                double y =
-                    centerY - Math.Sin(angle) * radius;
+                int x1 = cx +
+                    Round(Math.Cos(angle) * inner);
+
+                int y1 = cy -
+                    Round(Math.Sin(angle) * inner);
+
+                int x2 = cx +
+                    Round(Math.Cos(angle) * outer);
+
+                int y2 = cy -
+                    Round(Math.Sin(angle) * outer);
 
                 dc.DrawLine(
-                    new Pen(_scaleColor, 1),
-                    (int)previousX,
-                    (int)previousY,
-                    (int)x,
-                    (int)y);
+                    major ? majorPen : minorPen,
+                    x1, y1, x2, y2);
+
+                if (major && ShowTickLabels)
+                {
+                    int speed = i / (minorCount + 1) * 40;
+
+                    int labelRadius = arcRadius + 16;
+
+                    int lx = cx +
+                        Round(Math.Cos(angle) * labelRadius);
+
+                    int ly = cy -
+                        Round(Math.Sin(angle) * labelRadius);
+
+                    DrawCenteredText(
+                        dc,
+                        speed.ToString(),
+                        lx,
+                        ly,
+                        false);
+                }
+            }
+        }
+
+
+        // ------------------------------------------------------------
+        // Instrument
+        // ------------------------------------------------------------
+
+        private void DrawInstrument(
+            DrawingContext dc,
+            int cx,
+            int cy,
+            int radius)
+        {
+            dc.DrawEllipse(
+                new SolidColorBrush(
+                    Color.FromArgb(145, 164, 178)),
+                null, cx, cy, radius, radius);
+
+            dc.DrawEllipse(
+                new SolidColorBrush(
+                    Color.FromArgb(214, 226, 235)),
+                null, cx, cy, radius - 5, radius - 5);
+
+            int outer = radius - 24;
+            int inner = outer - 10;
+
+            DrawArc(
+                dc, cx, cy, outer, inner,
+                InstrumentStart,
+                InstrumentStart - InstrumentSweep * 0.60,
+                Color.Green);
+
+            DrawArc(
+                dc, cx, cy, outer, inner,
+                InstrumentStart - InstrumentSweep * 0.60,
+                InstrumentStart - InstrumentSweep * 0.80,
+                Color.Yellow);
+
+            DrawArc(
+                dc, cx, cy, outer, inner,
+                InstrumentStart - InstrumentSweep * 0.80,
+                InstrumentStart - InstrumentSweep,
+                Color.Red);
+
+            DrawTicks(
+                dc, cx, cy, radius - 14,
+                InstrumentStart, InstrumentSweep,
+                5, 4, true);
+
+            DrawNeedle(
+                dc, cx, cy, radius - 28,
+                InstrumentStart -
+                InstrumentSweep * Fraction());
+
+            dc.DrawEllipse(
+                new SolidColorBrush(
+                    Color.FromArgb(110, 140, 155)),
+                null, cx, cy, 12, 12);
+
+            dc.DrawEllipse(
+                new SolidColorBrush(
+                    Color.FromArgb(180, 200, 210)),
+                null, cx, cy, 8, 8);
+        }
+
+        // ------------------------------------------------------------
+        // Shared thick-line arc renderer
+        // ------------------------------------------------------------
+
+        private void DrawArc(
+            DrawingContext dc,
+            int cx,
+            int cy,
+            int outer,
+            int inner,
+            double startDegrees,
+            double endDegrees,
+            Color color)
+        {
+            if (outer <= inner ||
+                startDegrees <= endDegrees)
+            {
+                return;
+            }
+
+            int thickness = outer - inner;
+            int middleRadius = (outer + inner) / 2;
+
+            if (middleRadius < 1)
+            {
+                middleRadius = 1;
+            }
+
+            double sweep = startDegrees - endDegrees;
+
+            int segments = (int)(sweep / ArcStepDegrees);
+
+            if (segments < 2)
+            {
+                segments = 2;
+            }
+
+            if (segments > 90)
+            {
+                segments = 90;
+            }
+
+            Pen pen = new Pen(color, (ushort)thickness);
+
+            double startAngle =
+                startDegrees * Math.PI / 180.0;
+
+            int previousX = cx +
+                Round(Math.Cos(startAngle) * middleRadius);
+
+            int previousY = cy -
+                Round(Math.Sin(startAngle) * middleRadius);
+
+            for (int i = 1; i <= segments; i++)
+            {
+                double degrees =
+                    startDegrees - sweep * i / segments;
+
+                double angle =
+                    degrees * Math.PI / 180.0;
+
+                int x = cx +
+                    Round(Math.Cos(angle) * middleRadius);
+
+                int y = cy -
+                    Round(Math.Sin(angle) * middleRadius);
+
+                int dx = x - previousX;
+                int dy = y - previousY;
+
+                if (dx != 0 || dy != 0)
+                {
+                    double length =
+                        Math.Sqrt((double)dx * dx + (double)dy * dy);
+
+                    // Extend each segment by 2 pixels.
+                    const double overlap = 2.0;
+
+                    int x0 = Round(
+                        previousX - dx * overlap / length);
+
+                    int y0 = Round(
+                        previousY - dy * overlap / length);
+
+                    int x1 = Round(
+                        x + dx * overlap / length);
+
+                    int y1 = Round(
+                        y + dy * overlap / length);
+
+                    dc.DrawLine(pen, x0, y0, x1, y1);
+                }
 
                 previousX = x;
                 previousY = y;
@@ -601,100 +601,180 @@ namespace nanoFramework.Visualisations
         }
 
         // ------------------------------------------------------------
-        // Tick marks and labels
+        // Coloured zones
+        // ------------------------------------------------------------
+
+        private void DrawZones(
+            DrawingContext dc,
+            int cx,
+            int cy,
+            int outer,
+            int inner,
+            double start,
+            double sweep)
+        {
+            if (_zones == null || _zones.Length == 0)
+            {
+                DrawArc(
+                    dc, cx, cy, outer, inner,
+                    start, start - sweep, _trackColor);
+
+                return;
+            }
+
+            double range = _maximum - _minimum;
+
+            for (int i = 0; i < _zones.Length; i++)
+            {
+                GaugeZone zone = _zones[i];
+
+                double from =
+                    (zone.Minimum - _minimum) / range;
+
+                double to =
+                    (zone.Maximum - _minimum) / range;
+
+                if (from < 0) { from = 0; }
+                if (from > 1) { from = 1; }
+                if (to < 0) { to = 0; }
+                if (to > 1) { to = 1; }
+
+                if (to <= from)
+                {
+                    continue;
+                }
+
+                DrawArc(
+                    dc, cx, cy, outer, inner,
+                    start - sweep * from,
+                    start - sweep * to,
+                    zone.Color);
+
+                double angle =
+                    start - sweep * (from + to) / 2;
+
+                DrawZoneLabel(
+                    dc, zone.Label, cx, cy,
+                    (outer + inner) / 2, angle);
+            }
+        }
+
+        // ------------------------------------------------------------
+        // Needle using thick lines
+        // ------------------------------------------------------------
+
+        private void DrawNeedle(
+            DrawingContext dc,
+            int cx,
+            int cy,
+            int length,
+            double degrees)
+        {
+            double angle = degrees * Math.PI / 180.0;
+
+            int tipX = cx +
+                Round(Math.Cos(angle) * length);
+
+            int tipY = cy -
+                Round(Math.Sin(angle) * length);
+
+            dc.DrawLine(
+                new Pen(Color.DarkGray, 4),
+                cx, cy, tipX, tipY);
+
+            dc.DrawEllipse(
+                new SolidColorBrush(Color.DarkGray),
+                null, cx, cy, 4, 4);
+        }
+
+        // ------------------------------------------------------------
+        // Scale ticks
         // ------------------------------------------------------------
 
         private void DrawTicks(
             DrawingContext dc,
-            int centerX,
-            int centerY,
-            int radius)
+            int cx,
+            int cy,
+            int radius,
+            double start,
+            double sweep,
+            int majorCount,
+            int minorCount,
+            bool labels)
         {
-            for (int i = 0; i <= _tickCount; i++)
+            int divisions =
+                majorCount * (minorCount + 1);
+
+            Pen majorPen = new Pen(_scaleColor, 2);
+            Pen minorPen = new Pen(_scaleColor, 1);
+
+            for (int i = 0; i <= divisions; i++)
             {
+                bool major =
+                    i % (minorCount + 1) == 0;
+
                 double fraction =
-                    (double)i / _tickCount;
+                    (double)i / divisions;
 
                 double angle =
-                    Math.PI * (1.0 - fraction);
+                    (start - sweep * fraction) *
+                    Math.PI / 180.0;
 
-                int x1 =
-                    centerX +
-                    (int)(Math.Cos(angle) * (radius + 2));
+                int outer = radius + 8;
+                int inner =
+                    major ? radius - 4 : radius + 2;
 
-                int y1 =
-                    centerY -
-                    (int)(Math.Sin(angle) * (radius + 2));
+                int x1 = cx +
+                    Round(Math.Cos(angle) * inner);
 
-                int x2 =
-                    centerX +
-                    (int)(Math.Cos(angle) * (radius + 10));
+                int y1 = cy -
+                    Round(Math.Sin(angle) * inner);
 
-                int y2 =
-                    centerY -
-                    (int)(Math.Sin(angle) * (radius + 10));
+                int x2 = cx +
+                    Round(Math.Cos(angle) * outer);
+
+                int y2 = cy -
+                    Round(Math.Sin(angle) * outer);
 
                 dc.DrawLine(
-                    new Pen(_scaleColor, 1),
-                    x1,
-                    y1,
-                    x2,
-                    y2);
+                    major ? majorPen : minorPen,
+                    x1, y1, x2, y2);
 
-                if (ShowTickLabels &&
-                    Fonts != null &&
-                    Fonts.AxisValues != null)
+                if (major && labels && ShowTickLabels)
                 {
                     double value =
                         _minimum +
                         (_maximum - _minimum) * fraction;
 
-                    string label = FormatValue(value);
+                    int labelRadius = radius + 24;
 
-                    int labelWidth =
-                        TextHelper.GetTextWidth(
-                            Fonts.AxisValues,
-                            label);
+                    int lx = cx +
+                        Round(Math.Cos(angle) * labelRadius);
 
-                    int labelHeight =
-                        TextHelper.GetTextHeight(
-                            Fonts.AxisValues);
+                    int ly = cy -
+                        Round(Math.Sin(angle) * labelRadius);
 
-                    int labelRadius = radius + 25;
-
-                    int textX =
-                        centerX +
-                        (int)(Math.Cos(angle) * labelRadius) -
-                        labelWidth / 2;
-
-                    int textY =
-                        centerY -
-                        (int)(Math.Sin(angle) * labelRadius) -
-                        labelHeight / 2;
-
-                    dc.DrawText(
-                        label,
-                        Fonts.AxisValues,
-                        _scaleColor,
-                        textX,
-                        textY);
+                    DrawCenteredText(
+                        dc, FormatValue(value),
+                        lx, ly, false);
                 }
             }
         }
 
         // ------------------------------------------------------------
-        // Title
+        // Text
         // ------------------------------------------------------------
 
-        private void DrawTitle(
-            DrawingContext dc,
-            int width)
+        private void DrawTitle(DrawingContext dc, int width)
         {
             if (!ShowTitle ||
                 Title == null ||
-                Title.Length == 0 ||
-                Fonts == null ||
-                Fonts.Title == null)
+                Title.Length == 0)
+            {
+                return;
+            }
+
+            if (Fonts == null || Fonts.Title == null)
             {
                 return;
             }
@@ -702,59 +782,113 @@ namespace nanoFramework.Visualisations
             int textWidth =
                 TextHelper.GetTextWidth(Fonts.Title, Title);
 
-            int x = (width - textWidth) / 2;
-
             dc.DrawText(
                 Title,
                 Fonts.Title,
                 _titleColor,
-                x,
+                (width - textWidth) / 2,
                 4);
         }
 
-        // ------------------------------------------------------------
-        // Centre value
-        // ------------------------------------------------------------
-
         private void DrawValue(
             DrawingContext dc,
-            int centerX,
-            int centerY,
-            int innerRadius)
+            int cx,
+            int cy)
         {
-            if (!ShowValue ||
-                Fonts == null ||
-                Fonts.Title == null)
+            if (!ShowValue)
             {
                 return;
             }
 
-            string text = FormatValue(_value);
+            DrawCenteredText(
+                dc, FormatValue(_value),
+                cx, cy, true);
+        }
+
+        private void DrawZoneLabel(
+            DrawingContext dc,
+            string text,
+            int cx,
+            int cy,
+            int radius,
+            double degrees)
+        {
+            if (text == null || text.Length == 0)
+            {
+                return;
+            }
+
+            double angle = degrees * Math.PI / 180.0;
+
+            int x = cx +
+                Round(Math.Cos(angle) * radius);
+
+            int y = cy -
+                Round(Math.Sin(angle) * radius);
+
+            DrawCenteredText(
+                dc, text, x, y, false);
+        }
+
+        private void DrawCenteredText(
+            DrawingContext dc,
+            string text,
+            int cx,
+            int cy,
+            bool large)
+        {
+            if (Fonts == null)
+            {
+                return;
+            }
+
+            Font font =
+                large ? Fonts.Title : Fonts.AxisValues;
+
+            if (font == null)
+            {
+                return;
+            }
 
             int textWidth =
-                TextHelper.GetTextWidth(Fonts.Title, text);
+                TextHelper.GetTextWidth(font, text);
 
             int textHeight =
-                TextHelper.GetTextHeight(Fonts.Title);
-
-            int textX = centerX - textWidth / 2;
-
-            int textY =
-                centerY -
-                innerRadius / 2 -
-                textHeight / 2;
+                TextHelper.GetTextHeight(font);
 
             dc.DrawText(
                 text,
-                Fonts.Title,
-                _valueColor,
-                textX,
-                textY);
+                font,
+                large ? _valueColor : _scaleColor,
+                cx - textWidth / 2,
+                cy - textHeight / 2);
         }
 
         // ------------------------------------------------------------
-        // Value formatting
+        // Helpers
         // ------------------------------------------------------------
+
+        private static int Round(double value)
+        {
+            if (value >= 0)
+            {
+                return (int)(value + 0.5);
+            }
+
+            return (int)(value - 0.5);
+        }
+
+        private double Fraction()
+        {
+            double fraction =
+                (_value - _minimum) /
+                (_maximum - _minimum);
+
+            if (fraction < 0) { return 0; }
+            if (fraction > 1) { return 1; }
+
+            return fraction;
+        }
 
         private static string FormatValue(double value)
         {
@@ -772,246 +906,5 @@ namespace nanoFramework.Visualisations
 
             return value.ToString("F2");
         }
-        private static bool IsFinite(double value)
-        {
-            return !double.IsNaN(value) &&
-                   !double.IsInfinity(value);
-        }
-
-        private void DrawArcFill(
-    DrawingContext dc,
-    int centerX,
-    int centerY,
-    int outerRadius,
-    int innerRadius,
-    double startAngle,
-    double endAngle,
-    Color color)
-        {
-            int middleRadius = (outerRadius + innerRadius) / 2;
-            int thickness = outerRadius - innerRadius;
-
-            Pen pen = new Pen(color, (ushort)thickness);
-
-            double previousX = centerX +
-                Math.Cos(startAngle) * middleRadius;
-
-            double previousY = centerY -
-                Math.Sin(startAngle) * middleRadius;
-
-            for (int i = 1; i <= DefaultSegments; i++)
-            {
-                double angle = startAngle +
-                    (endAngle - startAngle) * i / DefaultSegments;
-
-                double x = centerX + Math.Cos(angle) * middleRadius;
-                double y = centerY - Math.Sin(angle) * middleRadius;
-
-                dc.DrawLine(
-                    pen,
-                    (int)previousX,
-                    (int)previousY,
-                    (int)x,
-                    (int)y);
-
-                previousX = x;
-                previousY = y;
-            }
-        }
-
-        private void DrawSegmentedNeedle(
-    DrawingContext dc,
-    int centerX,
-    int centerY,
-    int outerRadius,
-    int innerRadius)
-        {
-            if (Zones == null || Zones.Length == 0)
-            {
-                return;
-            }
-
-            double range = Maximum - Minimum;
-
-            for (int i = 0; i < Zones.Length; i++)
-            {
-                GaugeZone zone = Zones[i];
-
-                double startFraction =
-                    (zone.Minimum - Minimum) / range;
-
-                double endFraction =
-                    (zone.Maximum - Minimum) / range;
-
-                double start =
-                    StartAngle - SweepAngle * startFraction;
-
-                double end =
-                    StartAngle - SweepAngle * endFraction;
-
-                DrawArcFillDegrees(
-                    dc,
-                    centerX,
-                    centerY,
-                    outerRadius,
-                    innerRadius,
-                    start,
-                    end,
-                    zone.Color);
-
-                DrawZoneLabel(
-                    dc,
-                    zone,
-                    centerX,
-                    centerY,
-                    innerRadius,
-                    (start + end) / 2);
-            }
-
-            double valueFraction =
-                (_value - Minimum) / range;
-
-            if (valueFraction < 0)
-            {
-                valueFraction = 0;
-            }
-
-            if (valueFraction > 1)
-            {
-                valueFraction = 1;
-            }
-
-            double needleAngle =
-                StartAngle - SweepAngle * valueFraction;
-
-            double radians =
-                needleAngle * Math.PI / 180.0;
-
-            int needleRadius =
-                (outerRadius + innerRadius) / 2;
-
-            int needleX =
-                centerX +
-                (int)(Math.Cos(radians) * needleRadius);
-
-            int needleY =
-                centerY -
-                (int)(Math.Sin(radians) * needleRadius);
-
-            dc.DrawLine(
-                new Pen(NeedleColor, (ushort)NeedleThickness),
-                centerX,
-                centerY,
-                needleX,
-                needleY);
-        }
-
-        private void DrawArcFillDegrees(
-            DrawingContext dc,
-            int centerX,
-            int centerY,
-            int outerRadius,
-            int innerRadius,
-            double startDegrees,
-            double endDegrees,
-            Color color)
-        {
-            DrawArcSegment(
-                dc,
-                centerX,
-                centerY,
-                outerRadius,
-                innerRadius,
-                startDegrees * Math.PI / 180.0,
-                endDegrees * Math.PI / 180.0,
-                color);
-        }
-
-        private void DrawZoneLabel(
-    DrawingContext dc,
-    GaugeZone zone,
-    int centerX,
-    int centerY,
-    int innerRadius,
-    double angleDegrees)
-        {
-            if (zone.Label == null ||
-                zone.Label.Length == 0 ||
-                Fonts == null ||
-                Fonts.AxisValues == null)
-            {
-                return;
-            }
-
-            double radians =
-                angleDegrees * Math.PI / 180.0;
-
-            int labelRadius = innerRadius + _arcThickness / 2;
-
-            int x =
-                centerX +
-                (int)(Math.Cos(radians) * labelRadius);
-
-            int y =
-                centerY -
-                (int)(Math.Sin(radians) * labelRadius);
-
-            int textWidth =
-                TextHelper.GetTextWidth(
-                    Fonts.AxisValues,
-                    zone.Label);
-
-            int textHeight =
-                TextHelper.GetTextHeight(Fonts.AxisValues);
-
-            dc.DrawText(
-                zone.Label,
-                Fonts.AxisValues,
-                Color.DarkGray,
-                x - textWidth / 2,
-                y - textHeight / 2);
-        }
-
-        private void DrawArcSegment(
-            DrawingContext dc,
-            int centerX,
-            int centerY,
-            int outerRadius,
-            int innerRadius,
-            double startAngle,
-            double endAngle,
-            Color color)
-        {
-
-            double sweep = Math.Abs(startAngle - endAngle);
-
-            if (sweep <= 0)
-            {
-                return;
-            }
-
-            // Approximately one vertex per 3 degrees.
-            int segments = (int)(sweep * 180.0 / Math.PI / 3.0);
-
-            if (segments < 2)
-            {
-                segments = 2;
-            }
-
-            int[] points = CreateArcPolygon(
-                centerX,
-                centerY,
-                outerRadius,
-                innerRadius,
-                startAngle,
-                endAngle,
-                segments);
-            
-            dc.DrawPolygon(
-                new SolidColorBrush(color),
-                null,
-                points);
-        }
-
     }
 }

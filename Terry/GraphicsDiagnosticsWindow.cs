@@ -3,6 +3,7 @@ using nanoFramework.Presentation.Controls;
 using nanoFramework.Presentation.Media;
 using nanoFramework.UI;
 using nanoFramework.UI.Input;
+using System;
 using System.Drawing;
 using Terry;
 
@@ -10,18 +11,50 @@ namespace GraphicsDiagnostics
 {
     public sealed class GraphicsDiagnosticsWindow : Window
     {
-        private const int HeaderHeight = 28;
-        private const int ArrowHeight = 36;
+        // ------------------------------------------------------------
+        // Test labels
+        // ------------------------------------------------------------
+
         private static readonly string[] TestLabels = new string[]
         {
-            "1 Opacity",  "2 Gradient", "3 Aero", "4 Glass",
-            "5 Random Lines", "6 Matrix Rain", "7 Polygons", "8 Shapes", "9 Fireworks",
-            "10 Touch Drawing", "11 Set Pixel", "12 Console", "13 Oscilloscope","14 Line Graph","15 Rolling Graph",
-            "16 Radial Gauge"
-        };
+            "1 Opacity",
+            "2 Gradient",
+            "3 Random Lines",
+            "4 Matrix Rain",
+            "5 Polygons",
+            "6 Shapes",
+            "7 Fireworks",
+            "8 Touch Drawing",
+            "9 Set Pixel",
+            "10 Console",
+            "11 Oscilloscope",
+            "12 Line Graph",
+            "13 Rolling Graph",
+            "14 Radial Gauge",
+            "15 UI Buttons",
+            "16 Linear Gauge",
+            "17 Linear Dials",
+            "18 Radial Dials",
+            "19 Date Picker",
+            "20 Radial Gradients"
 
+   };
+
+        // ------------------------------------------------------------
+        // Fields
+        // ------------------------------------------------------------
+
+        private readonly RadialGradientBloomPanel _radialGradientTest;
+        private readonly RadialDialTest _radialDialTest;
+        private readonly LinearDialTest _linearDialTest;
+        private readonly DateTimePickerTest _dateTimePickerTest;
         private readonly int _navigationWidth;
+
+        private readonly RadialGaugeTest _radialGaugeTest;
+
         private readonly DiagnosticsPanel _diagnosticsPanel;
+        private readonly NavigationPanel _navigationPanel;
+
         private readonly RandomDrawLine _randomDrawLine;
         private readonly MatrixRainPanel _matrixRainPanel;
         private readonly PolygonPanel _polygonPanel;
@@ -31,22 +64,31 @@ namespace GraphicsDiagnostics
         private readonly SetPixelPanel _setPixelPanel;
         private readonly ConsolePanel _consolePanel;
         private readonly OscilloscopeControl _oscilloscopeControl;
-        private readonly NavigationPanel _navigationPanel;
-
         private readonly LineGraphTest _lineGraphTest;
-
         private readonly LineGraphRollingTest _lineGraphRollingTest;
+        private readonly LinearGaugeTest _linearGaugeTest;
+        private readonly UIButtonTest _uiButtonTest;
 
-        private readonly RadialGaugeTest _radialGaugeTest;
+        private const int BloomCount = 6;
+        private const int FramePeriodMs = 50;
+        private const int GrowthPerFrame = 5;
+        private const int StartStagger = 6;
+
+
+        // ------------------------------------------------------------
+        // Construction
+        // ------------------------------------------------------------
 
         public GraphicsDiagnosticsWindow()
         {
             Background = new SolidColorBrush(Color.Black);
             Visibility = Visibility.Visible;
+
             Width = DisplayControl.ScreenWidth;
             Height = DisplayControl.ScreenHeight;
 
             _navigationWidth = Width * 45 / 100;
+
             if (_navigationWidth < 120 && Width >= 240)
             {
                 _navigationWidth = 120;
@@ -65,77 +107,217 @@ namespace GraphicsDiagnostics
             Canvas root = new Canvas();
             Child = root;
 
-            _diagnosticsPanel = new DiagnosticsPanel(_navigationWidth, Width);
+            // --------------------------------------------------------
+            // Background diagnostics panel
+            // --------------------------------------------------------
+
+            _diagnosticsPanel =
+                new DiagnosticsPanel(_navigationWidth, Width);
+
             Canvas.SetLeft(_diagnosticsPanel, 0);
             Canvas.SetTop(_diagnosticsPanel, 0);
+
             _diagnosticsPanel.Width = Width;
             _diagnosticsPanel.Height = Height;
+
             root.Children.Add(_diagnosticsPanel);
 
-            _randomDrawLine = new RandomDrawLine(_navigationWidth, Width - _navigationWidth, Height);
+            // --------------------------------------------------------
+            // Graphics diagnostics
+            // --------------------------------------------------------
+
+            _randomDrawLine = new RandomDrawLine(
+                _navigationWidth,
+                Width - _navigationWidth,
+                Height);
+
             Canvas.SetLeft(_randomDrawLine, _navigationWidth);
             Canvas.SetTop(_randomDrawLine, 0);
             root.Children.Add(_randomDrawLine);
 
-            _matrixRainPanel = new MatrixRainPanel(_navigationWidth, Width - _navigationWidth, Height);
+            _matrixRainPanel = new MatrixRainPanel(
+                _navigationWidth,
+                Width - _navigationWidth,
+                Height);
+
             Canvas.SetLeft(_matrixRainPanel, _navigationWidth);
             Canvas.SetTop(_matrixRainPanel, 0);
             root.Children.Add(_matrixRainPanel);
 
-            _polygonPanel = new PolygonPanel(_navigationWidth, Width - _navigationWidth, Height);
+            _polygonPanel = new PolygonPanel(
+                _navigationWidth,
+                Width - _navigationWidth,
+                Height);
+
             Canvas.SetLeft(_polygonPanel, _navigationWidth);
             Canvas.SetTop(_polygonPanel, 0);
             root.Children.Add(_polygonPanel);
 
-            _shapesPanel = new ShapesPanel(_navigationWidth, Width - _navigationWidth, Height);
+            _shapesPanel = new ShapesPanel(
+                _navigationWidth,
+                Width - _navigationWidth,
+                Height);
+
             Canvas.SetLeft(_shapesPanel, _navigationWidth);
             Canvas.SetTop(_shapesPanel, 0);
             root.Children.Add(_shapesPanel);
 
-            _fireworksPanel = new FireworksPanel(_navigationWidth, Width - _navigationWidth, Height);
+            _fireworksPanel = new FireworksPanel(
+                _navigationWidth,
+                Width - _navigationWidth,
+                Height);
+
             Canvas.SetLeft(_fireworksPanel, _navigationWidth);
             Canvas.SetTop(_fireworksPanel, 0);
             root.Children.Add(_fireworksPanel);
 
-            _touchDisplayDrawingPanel = new TouchDisplayDrawingPanel(_navigationWidth, Width - _navigationWidth, Height);
-            Canvas.SetLeft(_touchDisplayDrawingPanel, _navigationWidth);
+            _touchDisplayDrawingPanel =
+                new TouchDisplayDrawingPanel(
+                    _navigationWidth,
+                    Width - _navigationWidth,
+                    Height);
+
+            Canvas.SetLeft(
+                _touchDisplayDrawingPanel,
+                _navigationWidth);
+
             Canvas.SetTop(_touchDisplayDrawingPanel, 0);
             root.Children.Add(_touchDisplayDrawingPanel);
 
-            _setPixelPanel = new SetPixelPanel(_navigationWidth, Width - _navigationWidth, Height);
+            _setPixelPanel = new SetPixelPanel(
+                _navigationWidth,
+                Width - _navigationWidth,
+                Height);
+
             Canvas.SetLeft(_setPixelPanel, _navigationWidth);
             Canvas.SetTop(_setPixelPanel, 0);
             root.Children.Add(_setPixelPanel);
 
-            _consolePanel = new ConsolePanel(_navigationWidth, Width - _navigationWidth, Height);
+            _consolePanel = new ConsolePanel(
+                _navigationWidth,
+                Width - _navigationWidth,
+                Height);
+
             Canvas.SetLeft(_consolePanel, _navigationWidth);
             Canvas.SetTop(_consolePanel, 0);
             root.Children.Add(_consolePanel);
 
-            _oscilloscopeControl = new OscilloscopeControl(_navigationWidth, Width - _navigationWidth, Height);
+            _oscilloscopeControl = new OscilloscopeControl(
+                _navigationWidth,
+                Width - _navigationWidth,
+                Height);
+
             Canvas.SetLeft(_oscilloscopeControl, _navigationWidth);
             Canvas.SetTop(_oscilloscopeControl, 0);
             root.Children.Add(_oscilloscopeControl);
 
-            _lineGraphTest = new LineGraphTest(Width - _navigationWidth, Height);
+            // --------------------------------------------------------
+            // Visualisation diagnostics
+            // --------------------------------------------------------
+
+            _lineGraphTest = new LineGraphTest(
+                Width - _navigationWidth,
+                Height);
+
             Canvas.SetLeft(_lineGraphTest, _navigationWidth);
             Canvas.SetTop(_lineGraphTest, 0);
             root.Children.Add(_lineGraphTest);
 
-            _lineGraphRollingTest = new LineGraphRollingTest(Width - _navigationWidth, Height);
-            Canvas.SetLeft(_lineGraphRollingTest, _navigationWidth);
+            _lineGraphRollingTest = new LineGraphRollingTest(
+                Width - _navigationWidth,
+                Height);
+
+            Canvas.SetLeft(
+                _lineGraphRollingTest,
+                _navigationWidth);
+
             Canvas.SetTop(_lineGraphRollingTest, 0);
             root.Children.Add(_lineGraphRollingTest);
 
-            _radialGaugeTest = new RadialGaugeTest(Width - _navigationWidth, Height);
+            _radialGaugeTest = new RadialGaugeTest(
+                Width - _navigationWidth,
+                Height);
+
             Canvas.SetLeft(_radialGaugeTest, _navigationWidth);
             Canvas.SetTop(_radialGaugeTest, 0);
             root.Children.Add(_radialGaugeTest);
 
-            _navigationPanel = new NavigationPanel(_navigationWidth, Height);
+            _linearGaugeTest = new LinearGaugeTest(
+                Width - _navigationWidth,
+                Height);
+
+            Canvas.SetLeft(_linearGaugeTest, _navigationWidth);
+            Canvas.SetTop(_linearGaugeTest, 0);
+
+            root.Children.Add(_linearGaugeTest);
+            _uiButtonTest = new UIButtonTest(Width - _navigationWidth, Height);
+            Canvas.SetLeft(_uiButtonTest, _navigationWidth);
+            Canvas.SetTop(_uiButtonTest, 0);
+            root.Children.Add(_uiButtonTest);
+
+            _linearDialTest = new LinearDialTest(Width - _navigationWidth, Height);
+            Canvas.SetLeft(_linearDialTest, _navigationWidth);
+            Canvas.SetTop(_linearDialTest, 0);
+            root.Children.Add(_linearDialTest);
+
+            _radialDialTest = new RadialDialTest(
+                Width - _navigationWidth,
+                Height);
+
+            _radialGradientTest = new RadialGradientBloomPanel(
+    _navigationWidth,
+    Width - _navigationWidth,
+    Height);
+
+            Canvas.SetLeft(_radialGradientTest, _navigationWidth);
+            Canvas.SetTop(_radialGradientTest, 0);
+
+            root.Children.Add(_radialGradientTest);
+
+            Canvas.SetLeft(_radialDialTest, _navigationWidth);
+            Canvas.SetTop(_radialDialTest, 0);
+
+            root.Children.Add(_radialDialTest);
+
+
+            // --------------------------------------------------------
+            // Date Picker diagnostics.
+            // --------------------------------------------------------
+
+            _dateTimePickerTest = new DateTimePickerTest(
+                Width - _navigationWidth,
+                Height);
+
+            Canvas.SetLeft(_dateTimePickerTest, _navigationWidth);
+            Canvas.SetTop(_dateTimePickerTest, 0);
+
+            root.Children.Add(_dateTimePickerTest);
+
+            // --------------------------------------------------------
+            // Navigation
+            // --------------------------------------------------------
+
+            _navigationPanel = new NavigationPanel(_navigationWidth, Height, TestLabels);
+
+            _navigationPanel.SelectedTestChanged += OnSelectedTestChanged;
+
+
+            Canvas.SetLeft(_navigationPanel, 0);
+            Canvas.SetTop(_navigationPanel, 0);
+
             root.Children.Add(_navigationPanel);
+
             TouchGestureChanged += OnTouchGestureChanged;
         }
+
+        private void OnSelectedTestChanged(object sender, EventArgs e)
+        {
+            SelectTest(_navigationPanel.SelectedTest);
+        }
+
+        // ------------------------------------------------------------
+        // Gesture handling
+        // ------------------------------------------------------------
 
         private void OnTouchGestureChanged(object sender, TouchGestureEventArgs e)
         {
@@ -145,51 +327,16 @@ namespace GraphicsDiagnostics
             }
         }
 
-        protected override void OnTouchDown(TouchEventArgs e)
-        {
-            base.OnTouchDown(e);
-
-            int x;
-            int y;
-            e.GetPosition((UIElement)this, 0, out x, out y);
-
-            if (x >= _navigationWidth)
-            {
-                return;
-            }
-
-            if (y >= HeaderHeight && y < HeaderHeight + ArrowHeight)
-            {
-                _navigationPanel.Scroll(-1);
-                e.Handled = true;
-                return;
-            }
-
-            if (y >= Height - ArrowHeight)
-            {
-                _navigationPanel.Scroll(1);
-                e.Handled = true;
-                return;
-            }
-
-            int testRow = _navigationPanel.GetTestRow(y);
-            if (testRow >= 0)
-            {
-                int testIndex = _navigationPanel.FirstVisibleTest + testRow;
-                if (testIndex < TestLabels.Length)
-                {
-                    SelectTest(testIndex + 1);
-                    e.Handled = true;
-                }
-            }
-        }
+        // ------------------------------------------------------------
+        // Select diagnostics test
+        // ------------------------------------------------------------
 
         private void SelectTest(int testNumber)
         {
             _diagnosticsPanel.CurrentTest = testNumber;
             _navigationPanel.SelectedTest = testNumber;
 
-            if (testNumber == 5)
+            if (testNumber == 3)
             {
                 _randomDrawLine.Start();
             }
@@ -198,7 +345,7 @@ namespace GraphicsDiagnostics
                 _randomDrawLine.Stop();
             }
 
-            if (testNumber == 6)
+            if (testNumber == 4)
             {
                 _matrixRainPanel.Start();
             }
@@ -207,7 +354,7 @@ namespace GraphicsDiagnostics
                 _matrixRainPanel.Stop();
             }
 
-            if (testNumber == 7)
+            if (testNumber == 5)
             {
                 _polygonPanel.Start();
             }
@@ -216,7 +363,7 @@ namespace GraphicsDiagnostics
                 _polygonPanel.Stop();
             }
 
-            if (testNumber == 8)
+            if (testNumber == 6)
             {
                 _shapesPanel.Start();
             }
@@ -225,7 +372,7 @@ namespace GraphicsDiagnostics
                 _shapesPanel.Stop();
             }
 
-            if (testNumber == 9)
+            if (testNumber == 7)
             {
                 _fireworksPanel.Start();
             }
@@ -234,7 +381,7 @@ namespace GraphicsDiagnostics
                 _fireworksPanel.Stop();
             }
 
-            if (testNumber == 10)
+            if (testNumber == 8)
             {
                 _touchDisplayDrawingPanel.Start();
             }
@@ -243,7 +390,7 @@ namespace GraphicsDiagnostics
                 _touchDisplayDrawingPanel.Stop();
             }
 
-            if (testNumber == 11)
+            if (testNumber == 9)
             {
                 _setPixelPanel.Start();
             }
@@ -252,7 +399,7 @@ namespace GraphicsDiagnostics
                 _setPixelPanel.Stop();
             }
 
-            if (testNumber == 12)
+            if (testNumber == 10)
             {
                 _consolePanel.Start();
             }
@@ -261,7 +408,7 @@ namespace GraphicsDiagnostics
                 _consolePanel.Stop();
             }
 
-            if (testNumber == 13)
+            if (testNumber == 11)
             {
                 _oscilloscopeControl.Start();
             }
@@ -269,7 +416,8 @@ namespace GraphicsDiagnostics
             {
                 _oscilloscopeControl.Stop();
             }
-            if (testNumber == 14)
+
+            if (testNumber == 12)
             {
                 _lineGraphTest.Start();
             }
@@ -278,7 +426,7 @@ namespace GraphicsDiagnostics
                 _lineGraphTest.Stop();
             }
 
-            if (testNumber == 15)
+            if (testNumber == 13)
             {
                 _lineGraphRollingTest.Start();
             }
@@ -286,7 +434,8 @@ namespace GraphicsDiagnostics
             {
                 _lineGraphRollingTest.Stop();
             }
-            if (testNumber == 16)
+
+            if (testNumber == 14)
             {
                 _radialGaugeTest.Start();
             }
@@ -294,11 +443,65 @@ namespace GraphicsDiagnostics
             {
                 _radialGaugeTest.Stop();
             }
+
+            if (testNumber == 15)
+            {
+                _uiButtonTest.Start();
+            }
+            else
+            {
+                _uiButtonTest.Stop();
+            }
+            if (testNumber == 16)
+            {
+                _linearGaugeTest.Start();
+            }
+            else
+            {
+                _linearGaugeTest.Stop();
+            }
+            if (testNumber == 17)
+            {
+                _linearDialTest.Start();
+            }
+            else
+            {
+                _linearDialTest.Stop();
+            }
+            if (testNumber == 18)
+            {
+                _radialDialTest.Start();
+            }
+            else
+            {
+                _radialDialTest.Stop();
+            }
+            if (testNumber == 19)
+            {
+                _dateTimePickerTest.Start();
+            }
+            else
+            {
+                _dateTimePickerTest.Stop();
+            }
+            if (testNumber == 20)
+            {
+                _radialGradientTest.Start();
+            }
+            else
+            {
+                _radialGradientTest.Stop();
+            }
         }
+
+        // ------------------------------------------------------------
+        // Diagnostics background panel
+        // ------------------------------------------------------------
 
         private sealed class DiagnosticsPanel : Panel
         {
             private int _currentTest = 1;
+
             private readonly int _contentLeft;
             private readonly int _contentWidth;
 
@@ -330,11 +533,23 @@ namespace GraphicsDiagnostics
 
             public override void OnRender(DrawingContext dc)
             {
-                if (_currentTest != 10 && _currentTest != 13 &&
-                    _currentTest != 14 && _currentTest != 15 &&
-                    _currentTest != 16 && _currentTest != 17)
+                if (_currentTest != 10 &&
+                    _currentTest != 13 &&
+                    _currentTest != 14 &&
+                    _currentTest != 15 &&
+                    _currentTest != 16 &&
+                    _currentTest != 17 &&
+                    _currentTest != 18 &&
+                    _currentTest != 19 &&
+                    _currentTest != 20)
                 {
-                    dc.Bitmap.FillRectangle(_contentLeft, 0, _contentWidth, ActualHeight, Color.Black);
+                    dc.Bitmap.FillRectangle(
+                        _contentLeft,
+                        0,
+                        _contentWidth,
+                        ActualHeight,
+                        Color.Black);
+
                     DrawCompactTest(dc);
                 }
             }
@@ -346,184 +561,10 @@ namespace GraphicsDiagnostics
                     case 1:
                         DrawOpacitySamples.Render(dc, _contentLeft, _contentWidth);
                         break;
+
                     case 2:
                         GradientPanel.Render(dc, _contentLeft, _contentWidth);
                         break;
-                    case 3:
-                        DrawAeroSamples.Render(dc, _contentLeft, _contentWidth);
-                        break;
-                    case 4:
-                        DrawGlassSamples.Render(dc, _contentLeft, _contentWidth);
-                        break;
-                }
-            }
-        }
-
-        private sealed class NavigationPanel : Panel
-        {
-            private const int ButtonHeight = 64;
-            private readonly int _panelWidth;
-            private readonly int _panelHeight;
-            private int _selectedTest = 1;
-            private int _firstVisibleTest;
-
-            public int SelectedTest
-            {
-                get { return _selectedTest; }
-                set
-                {
-                    _selectedTest = value;
-                    EnsureSelectedTestVisible();
-                    Invalidate();
-                }
-            }
-
-            public int FirstVisibleTest
-            {
-                get { return _firstVisibleTest; }
-            }
-
-            public NavigationPanel(int panelWidth, int panelHeight)
-            {
-                _panelWidth = panelWidth;
-                _panelHeight = panelHeight;
-                Width = panelWidth;
-                Height = panelHeight;
-            }
-
-            public int GetTestRow(int y)
-            {
-                int listTop = HeaderHeight + ArrowHeight + 4;
-                int listBottom = _panelHeight - ArrowHeight - 4;
-                if (y < listTop || y >= listBottom)
-                {
-                    return -1;
-                }
-
-                int rowOffset = y - listTop;
-                int row = rowOffset / ButtonHeight;
-                int positionInRow = rowOffset % ButtonHeight;
-                if (row >= GetVisibleTestCount() || positionInRow < 2 || positionInRow >= ButtonHeight - 2)
-                {
-                    return -1;
-                }
-
-                return row;
-            }
-
-            public void Scroll(int direction)
-            {
-                int maximumFirstTest = TestLabels.Length - GetVisibleTestCount();
-                _firstVisibleTest += direction;
-
-                if (_firstVisibleTest < 0)
-                {
-                    _firstVisibleTest = 0;
-                }
-                else if (_firstVisibleTest > maximumFirstTest)
-                {
-                    _firstVisibleTest = maximumFirstTest;
-                }
-
-                Invalidate();
-            }
-
-            protected override void MeasureOverride(int availableWidth, int availableHeight, out int desiredWidth, out int desiredHeight)
-            {
-                desiredWidth = _panelWidth;
-                desiredHeight = _panelHeight;
-            }
-
-            protected override void ArrangeOverride(int arrangeWidth, int arrangeHeight)
-            {
-            }
-
-            public override void OnRender(DrawingContext dc)
-            {
-                dc.Bitmap.FillRectangle(0, 0, _panelWidth, _panelHeight, Color.FromArgb(18, 24, 34));
-                dc.Bitmap.DrawText("TESTS", Program.TitleFont, Color.White, (_panelWidth - 40) / 2, 5);
-
-                int arrowWidth = _panelWidth - 8;
-                DrawArrowButton(dc, 4, HeaderHeight, arrowWidth, ArrowHeight, _firstVisibleTest > 0, false);
-                DrawArrowButton(dc, 4, _panelHeight - ArrowHeight, arrowWidth, ArrowHeight, _firstVisibleTest + GetVisibleTestCount() < TestLabels.Length, true);
-
-                int listTop = HeaderHeight + ArrowHeight + 4;
-
-                for (int row = 0; row < GetVisibleTestCount(); row++)
-                {
-                    int testIndex = _firstVisibleTest + row;
-                    if (testIndex >= TestLabels.Length)
-                    {
-                        break;
-                    }
-
-                    int x = 4;
-                    int y = listTop + row * ButtonHeight + 2;
-                    int buttonWidth = _panelWidth - 8;
-                    int buttonHeight = ButtonHeight - 4;
-                    Color fill = testIndex + 1 == _selectedTest ? Color.DarkBlue : Color.FromArgb(38, 48, 62);
-                    Color border = testIndex + 1 == _selectedTest ? Color.Cyan : Color.Gray;
-
-                    dc.Bitmap.FillRectangle(x, y, buttonWidth, buttonHeight, fill);
-                    dc.Bitmap.DrawRoundRectangle(x, y, buttonWidth, buttonHeight, 1, 6, 6, border);
-                    dc.Bitmap.DrawText(TestLabels[testIndex], Program.SmallFont, Color.White, x + 8, y + (buttonHeight - 16) / 2);
-                }
-            }
-
-            private int GetVisibleTestCount()
-            {
-                int listHeight = _panelHeight - HeaderHeight - 2 * ArrowHeight - 8;
-                int visibleCount = listHeight / ButtonHeight;
-                if (visibleCount < 1)
-                {
-                    visibleCount = 1;
-                }
-
-                if (visibleCount > TestLabels.Length)
-                {
-                    visibleCount = TestLabels.Length;
-                }
-
-                return visibleCount;
-            }
-
-            private void EnsureSelectedTestVisible()
-            {
-                int selectedIndex = _selectedTest - 1;
-                int visibleCount = GetVisibleTestCount();
-
-                if (selectedIndex < _firstVisibleTest)
-                {
-                    _firstVisibleTest = selectedIndex;
-                }
-                else if (selectedIndex >= _firstVisibleTest + visibleCount)
-                {
-                    _firstVisibleTest = selectedIndex - visibleCount + 1;
-                }
-
-                int maximumFirstTest = TestLabels.Length - visibleCount;
-                if (_firstVisibleTest > maximumFirstTest)
-                {
-                    _firstVisibleTest = maximumFirstTest;
-                }
-            }
-
-            private static void DrawArrowButton(DrawingContext dc, int x, int y, int width, int height, bool enabled, bool down)
-            {
-                Color fill = enabled ? Color.FromArgb(38, 48, 62) : Color.FromArgb(24, 30, 40);
-                Color arrow = enabled ? Color.White : Color.Gray;
-                dc.Bitmap.FillRectangle(x, y, width, height, fill);
-                dc.Bitmap.DrawRoundRectangle(x, y, width, height, 1, 6, 6, Color.Gray);
-
-                int centerX = x + width / 2;
-                int centerY = y + height / 2;
-                int halfHeight = 6;
-                for (int row = 0; row <= halfHeight; row++)
-                {
-                    int verticalOffset = -halfHeight + row * 2;
-                    int halfWidth = down ? halfHeight - row : row;
-                    halfWidth *= 2;
-                    dc.Bitmap.DrawLine(arrow, 2, centerX - halfWidth, centerY + verticalOffset, centerX + halfWidth, centerY + verticalOffset);
                 }
             }
         }
