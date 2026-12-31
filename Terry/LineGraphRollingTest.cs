@@ -64,7 +64,7 @@ namespace Terry
                 LegendTextColor = Color.White
             };
 
-            _graph.DragSensitivity = 3.0;
+            _graph.DragSensitivity = 3.0f;
 
             _graph.XAxis.Title = "Time (seconds)";
             _graph.YAxis.Title = "Temperature (C)";

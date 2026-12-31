@@ -20,6 +20,7 @@
   <ItemGroup>
     <Compile Include="Axis.cs" />
     <Compile Include="AxisHelper.cs" />
+    <Compile Include="BarGraph.cs" />
     <Compile Include="DataPoint.cs" />
     <Compile Include="DataSeries.cs" />
     <Compile Include="DatePicker.cs" />
@@ -57,6 +58,7 @@
     <Compile Include="UIButtonStyle.cs" />
     <Compile Include="Visualisation.cs" />
     <Compile Include="WindowFillMode.cs" />
+    <Compile Include="XYPlot.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\CoreV2\Collections\System.Collections\nanoFramework.System.Collections\nanoFramework.System.Collections.nfproj" />

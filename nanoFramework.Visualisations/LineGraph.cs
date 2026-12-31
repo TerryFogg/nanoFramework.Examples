@@ -28,10 +28,12 @@ namespace nanoFramework.Visualisations
         private int _touchDownX;
         private int _touchDownY;
 
+        // Retain double for historical data positions.
         private double _pausedLastX;
 
-        private double _dragRemainder;
-        private double _dragSensitivity = 2.0;
+        // Float is sufficient for screen movement.
+        private float _dragRemainder;
+        private float _dragSensitivity = 2.0f;
 
         private Timer _dragRefreshTimer;
         private bool _dragRefreshQueued;
@@ -43,38 +45,29 @@ namespace nanoFramework.Visualisations
         private readonly Pen _resumeBorderPen =
             new Pen(Color.White, 1);
 
-        // ------------------------------------------------------------
+        // --------------------------------------------------------
         // Properties
-        // ------------------------------------------------------------
+        // --------------------------------------------------------
 
         protected override bool NavigatorIsPaused
         {
-            get
-            {
-                return _isPaused;
-            }
+            get { return _isPaused; }
         }
 
         public bool IsPaused
         {
-            get
-            {
-                return _isPaused;
-            }
+            get { return _isPaused; }
         }
 
-        public double DragSensitivity
+        public float DragSensitivity
         {
-            get
-            {
-                return _dragSensitivity;
-            }
+            get { return _dragSensitivity; }
 
             set
             {
                 if (value <= 0 ||
-                    double.IsNaN(value) ||
-                    double.IsInfinity(value))
+                    float.IsNaN(value) ||
+                    float.IsInfinity(value))
                 {
                     throw new ArgumentOutOfRangeException(
                         "DragSensitivity");
@@ -88,14 +81,10 @@ namespace nanoFramework.Visualisations
         {
         }
 
-        // ------------------------------------------------------------
+        // --------------------------------------------------------
         // Data updates
-        // ------------------------------------------------------------
+        // --------------------------------------------------------
 
-        /// <summary>
-        /// Called after new readings have been added to the
-        /// graph's rolling buffer.
-        /// </summary>
         public void NotifyDataChanged()
         {
             VerifyAccess();
@@ -110,10 +99,6 @@ namespace nanoFramework.Visualisations
             }
         }
 
-        /// <summary>
-        /// Keeps the paused window inside the retained
-        /// rolling-buffer history.
-        /// </summary>
         private void ClampPausedPosition()
         {
             if (!_isPaused)
@@ -144,9 +129,9 @@ namespace nanoFramework.Visualisations
             }
         }
 
-        // ------------------------------------------------------------
+        // --------------------------------------------------------
         // Rendering
-        // ------------------------------------------------------------
+        // --------------------------------------------------------
 
         protected override void DrawSeries(DrawingContext dc)
         {
@@ -195,6 +180,10 @@ namespace nanoFramework.Visualisations
             }
         }
 
+        // --------------------------------------------------------
+        // Single point
+        // --------------------------------------------------------
+
         private void DrawSinglePoint(
             DrawingContext dc,
             DataSeries series,
@@ -207,8 +196,16 @@ namespace nanoFramework.Visualisations
                 return;
             }
 
-            double px = TransformXDouble(point.X);
-            double py = TransformYDouble(point.Y);
+            float xScale;
+            float yScale;
+
+            if (!GetScaleFactors(out xScale, out yScale))
+            {
+                return;
+            }
+
+            float px = TransformX(point.X, xScale);
+            float py = TransformY(point.Y, yScale);
 
             if (!IsFinite(px) || !IsFinite(py))
             {
@@ -234,16 +231,35 @@ namespace nanoFramework.Visualisations
             int y1 = y - MarkerSize;
             int y2 = y + MarkerSize;
 
-            if (x1 < left) { x1 = left; }
-            if (x2 > right) { x2 = right; }
-            if (y1 < top) { y1 = top; }
-            if (y2 > bottom) { y2 = bottom; }
+            if (x1 < left)
+            {
+                x1 = left;
+            }
+
+            if (x2 > right)
+            {
+                x2 = right;
+            }
+
+            if (y1 < top)
+            {
+                y1 = top;
+            }
+
+            if (y2 > bottom)
+            {
+                y2 = bottom;
+            }
 
             Pen pen = series.LinePen;
 
             dc.DrawLine(pen, x1, y, x2, y);
             dc.DrawLine(pen, x, y1, x, y2);
         }
+
+        // --------------------------------------------------------
+        // Optimised line-series rendering
+        // --------------------------------------------------------
 
         private void DrawLineSeries(
             DrawingContext dc,
@@ -255,81 +271,183 @@ namespace nanoFramework.Visualisations
 
             int endIndex = firstIndex + count;
 
-            DataPoint previous = series.GetPoint(firstIndex);
+            // Calculate scaling once per series.
+            float xScale;
+            float yScale;
 
-            for (int i = firstIndex + 1; i < endIndex; i++)
+            if (!GetScaleFactors(out xScale, out yScale))
             {
-                DataPoint current = series.GetPoint(i);
+                return;
+            }
 
-                if (IsValidPoint(previous) &&
-                    IsValidPoint(current))
+            // Transform the first point.
+            DataPoint previous =
+                series.GetPoint(firstIndex);
+
+            bool previousValid =
+                IsValidPoint(previous);
+
+            float previousX = 0;
+            float previousY = 0;
+
+            if (previousValid)
+            {
+                previousX =
+                    TransformX(previous.X, xScale);
+
+                previousY =
+                    TransformY(previous.Y, yScale);
+
+                previousValid =
+                    IsFinite(previousX) &&
+                    IsFinite(previousY);
+            }
+
+            // ----------------------------------------------------
+            // Transform each subsequent point only once.
+            // ----------------------------------------------------
+
+            for (int i = firstIndex + 1;
+                 i < endIndex;
+                 i++)
+            {
+                DataPoint current =
+                    series.GetPoint(i);
+
+                bool currentValid =
+                    IsValidPoint(current);
+
+                float currentX = 0;
+                float currentY = 0;
+
+                if (currentValid)
                 {
-                    double x1 = TransformXDouble(previous.X);
-                    double y1 = TransformYDouble(previous.Y);
+                    currentX =
+                        TransformX(current.X, xScale);
 
-                    double x2 = TransformXDouble(current.X);
-                    double y2 = TransformYDouble(current.Y);
+                    currentY =
+                        TransformY(current.Y, yScale);
 
-                    if (IsFinite(x1) && IsFinite(y1) &&
-                        IsFinite(x2) && IsFinite(y2))
+                    currentValid =
+                        IsFinite(currentX) &&
+                        IsFinite(currentY);
+                }
+
+                if (previousValid && currentValid)
+                {
+                    // Local copies because clipping
+                    // modifies the endpoints.
+                    float x1 = previousX;
+                    float y1 = previousY;
+
+                    float x2 = currentX;
+                    float y2 = currentY;
+
+                    if (ClipLine(
+                        ref x1,
+                        ref y1,
+                        ref x2,
+                        ref y2))
                     {
-                        if (ClipLine(
-                            ref x1,
-                            ref y1,
-                            ref x2,
-                            ref y2))
-                        {
-                            dc.DrawLine(
-                                linePen,
-                                (int)x1,
-                                (int)y1,
-                                (int)x2,
-                                (int)y2);
-                        }
+                        dc.DrawLine(
+                            linePen,
+                            (int)x1,
+                            (int)y1,
+                            (int)x2,
+                            (int)y2);
                     }
                 }
 
-                previous = current;
+                // Reuse this point as the next
+                // segment's starting point.
+                previousX = currentX;
+                previousY = currentY;
+                previousValid = currentValid;
             }
         }
 
-        // ------------------------------------------------------------
-        // Coordinate transformations
-        // ------------------------------------------------------------
+        // --------------------------------------------------------
+        // Precomputed coordinate scaling
+        // --------------------------------------------------------
 
-        private double TransformXDouble(double x)
+        private bool GetScaleFactors(
+            out float xScale,
+            out float yScale)
         {
-            double range = XAxis.Maximum - XAxis.Minimum;
+            xScale = 0;
+            yScale = 0;
 
-            if (!IsFinite(range) || range <= 0 ||
-                PlotArea.Width <= 1)
-            {
-                return PlotArea.X;
-            }
-
-            return PlotArea.X +
-                ((x - XAxis.Minimum) / range) *
-                (PlotArea.Width - 1);
-        }
-
-        private double TransformYDouble(double y)
-        {
-            double range = YAxis.Maximum - YAxis.Minimum;
-
-            if (!IsFinite(range) || range <= 0 ||
+            if (PlotArea.Width <= 1 ||
                 PlotArea.Height <= 1)
             {
-                return PlotArea.Y;
+                return false;
             }
 
-            return PlotArea.Y + PlotArea.Height - 1 -
-                ((y - YAxis.Minimum) / range) *
-                (PlotArea.Height - 1);
+            double xRange =
+                XAxis.Maximum - XAxis.Minimum;
+
+            double yRange =
+                YAxis.Maximum - YAxis.Minimum;
+
+            if (!IsFinite(xRange) ||
+                !IsFinite(yRange) ||
+                xRange <= 0 ||
+                yRange <= 0)
+            {
+                return false;
+            }
+
+            xScale =
+                (float)((PlotArea.Width - 1) / xRange);
+
+            yScale =
+                (float)((PlotArea.Height - 1) / yRange);
+
+            return IsFinite(xScale) &&
+                   IsFinite(yScale) &&
+                   xScale > 0 &&
+                   yScale > 0;
         }
+
+        // --------------------------------------------------------
+        // Coordinate transformations
+        //
+        // Subtract the double-precision axis origin
+        // before converting to float.
+        //
+        // This preserves accuracy when X values are
+        // large timestamps or sample positions.
+        // --------------------------------------------------------
+
+        private float TransformX(
+            double x,
+            float scale)
+        {
+            double relativeX = x - XAxis.Minimum;
+
+            return PlotArea.X +
+                (float)relativeX * scale;
+        }
+
+        private float TransformY(
+            double y,
+            float scale)
+        {
+            double relativeY = y - YAxis.Minimum;
+
+            return PlotArea.Y +
+                PlotArea.Height - 1 -
+                (float)relativeY * scale;
+        }
+
+        // --------------------------------------------------------
+        // Validation
+        // --------------------------------------------------------
 
         private static bool IsValidPoint(DataPoint point)
         {
-            return IsFinite(point.X) && IsFinite(point.Y);
+            return IsFinite(point.X) &&
+                   IsFinite(point.Y);
         }
 
         private static bool IsFinite(double value)
@@ -338,42 +456,56 @@ namespace nanoFramework.Visualisations
                    !double.IsInfinity(value);
         }
 
-        // ------------------------------------------------------------
-        // Line clipping
-        // ------------------------------------------------------------
+        private static bool IsFinite(float value)
+        {
+            return !float.IsNaN(value) &&
+                   !float.IsInfinity(value);
+        }
+
+        // --------------------------------------------------------
+        // Float-based line clipping
+        // --------------------------------------------------------
 
         private bool ClipLine(
-            ref double x1,
-            ref double y1,
-            ref double x2,
-            ref double y2)
+            ref float x1,
+            ref float y1,
+            ref float x2,
+            ref float y2)
         {
-            double left = PlotArea.X;
-            double top = PlotArea.Y;
-            double right = PlotArea.X + PlotArea.Width - 1;
-            double bottom = PlotArea.Y + PlotArea.Height - 1;
+            float left = PlotArea.X;
+            float top = PlotArea.Y;
 
-            double dx = x2 - x1;
-            double dy = y2 - y1;
+            float right =
+                PlotArea.X + PlotArea.Width - 1;
+
+            float bottom =
+                PlotArea.Y + PlotArea.Height - 1;
+
+            float dx = x2 - x1;
+            float dy = y2 - y1;
 
             if (!IsFinite(dx) || !IsFinite(dy))
             {
                 return false;
             }
 
-            double t0 = 0;
-            double t1 = 1;
+            float t0 = 0.0f;
+            float t1 = 1.0f;
 
-            if (!ClipTest(-dx, x1 - left, ref t0, ref t1) ||
-                !ClipTest(dx, right - x1, ref t0, ref t1) ||
-                !ClipTest(-dy, y1 - top, ref t0, ref t1) ||
-                !ClipTest(dy, bottom - y1, ref t0, ref t1))
+            if (!ClipTest(
+                    -dx, x1 - left, ref t0, ref t1) ||
+                !ClipTest(
+                    dx, right - x1, ref t0, ref t1) ||
+                !ClipTest(
+                    -dy, y1 - top, ref t0, ref t1) ||
+                !ClipTest(
+                    dy, bottom - y1, ref t0, ref t1))
             {
                 return false;
             }
 
-            double startX = x1;
-            double startY = y1;
+            float startX = x1;
+            float startY = y1;
 
             x1 = startX + t0 * dx;
             y1 = startY + t0 * dy;
@@ -381,29 +513,31 @@ namespace nanoFramework.Visualisations
             x2 = startX + t1 * dx;
             y2 = startY + t1 * dy;
 
-            return IsFinite(x1) && IsFinite(y1) &&
-                   IsFinite(x2) && IsFinite(y2);
+            return IsFinite(x1) &&
+                   IsFinite(y1) &&
+                   IsFinite(x2) &&
+                   IsFinite(y2);
         }
 
         private static bool ClipTest(
-            double p,
-            double q,
-            ref double t0,
-            ref double t1)
+            float p,
+            float q,
+            ref float t0,
+            ref float t1)
         {
-            if (p == 0)
+            if (p == 0.0f)
             {
-                return q >= 0;
+                return q >= 0.0f;
             }
 
-            double r = q / p;
+            float r = q / p;
 
             if (!IsFinite(r))
             {
                 return false;
             }
 
-            if (p < 0)
+            if (p < 0.0f)
             {
                 if (r > t1)
                 {
@@ -431,9 +565,9 @@ namespace nanoFramework.Visualisations
             return true;
         }
 
-        // ------------------------------------------------------------
+        // --------------------------------------------------------
         // Pause / Resume
-        // ------------------------------------------------------------
+        // --------------------------------------------------------
 
         public void Pause()
         {
@@ -443,7 +577,8 @@ namespace nanoFramework.Visualisations
                 return;
             }
 
-            DataSeries series = GetNavigationSeries();
+            DataSeries series =
+                GetNavigationSeries();
 
             if (series == null || series.Count == 0)
             {
@@ -492,9 +627,9 @@ namespace nanoFramework.Visualisations
             return null;
         }
 
-        // ------------------------------------------------------------
+        // --------------------------------------------------------
         // Historical lookup
-        // ------------------------------------------------------------
+        // --------------------------------------------------------
 
         private int FindPointAtOrBefore(
             DataSeries series,
@@ -526,9 +661,9 @@ namespace nanoFramework.Visualisations
             return result;
         }
 
-        // ------------------------------------------------------------
+        // --------------------------------------------------------
         // Visible range
-        // ------------------------------------------------------------
+        // --------------------------------------------------------
 
         protected override void GetVisibleRange(
             DataSeries series,
@@ -557,9 +692,10 @@ namespace nanoFramework.Visualisations
                 count = totalCount;
             }
 
-            int lastIndex = FindPointAtOrBefore(
-                series,
-                _pausedLastX);
+            int lastIndex =
+                FindPointAtOrBefore(
+                    series,
+                    _pausedLastX);
 
             if (lastIndex < 0)
             {
@@ -581,9 +717,9 @@ namespace nanoFramework.Visualisations
             }
         }
 
-        // ------------------------------------------------------------
+        // --------------------------------------------------------
         // Historical navigation
-        // ------------------------------------------------------------
+        // --------------------------------------------------------
 
         private void ScrollBy(int pointOffset)
         {
@@ -592,7 +728,8 @@ namespace nanoFramework.Visualisations
                 return;
             }
 
-            DataSeries series = GetNavigationSeries();
+            DataSeries series =
+                GetNavigationSeries();
 
             if (series == null || series.Count == 0)
             {
@@ -608,20 +745,21 @@ namespace nanoFramework.Visualisations
                 visibleCount = totalCount;
             }
 
-            // The first visible index can range from zero
-            // to the last complete window in the buffer.
-            int maximumStart = totalCount - visibleCount;
+            int maximumStart =
+                totalCount - visibleCount;
 
-            int lastIndex = FindPointAtOrBefore(
-                series,
-                _pausedLastX);
+            int lastIndex =
+                FindPointAtOrBefore(
+                    series,
+                    _pausedLastX);
 
             if (lastIndex < 0)
             {
                 lastIndex = 0;
             }
 
-            int firstIndex = lastIndex - visibleCount + 1;
+            int firstIndex =
+                lastIndex - visibleCount + 1;
 
             if (firstIndex < 0)
             {
@@ -633,8 +771,8 @@ namespace nanoFramework.Visualisations
                 firstIndex = maximumStart;
             }
 
-            // Move the complete visible window.
-            int newFirstIndex = firstIndex + pointOffset;
+            int newFirstIndex =
+                firstIndex + pointOffset;
 
             if (newFirstIndex < 0)
             {
@@ -646,13 +784,11 @@ namespace nanoFramework.Visualisations
                 newFirstIndex = maximumStart;
             }
 
-            // Stop if we've reached either boundary.
             if (newFirstIndex == firstIndex)
             {
                 return;
             }
 
-            // Store the X coordinate of the last visible point.
             int newLastIndex =
                 newFirstIndex + visibleCount - 1;
 
@@ -662,9 +798,9 @@ namespace nanoFramework.Visualisations
             RequestDragRefresh();
         }
 
-        // ------------------------------------------------------------
+        // --------------------------------------------------------
         // Touch handling
-        // ------------------------------------------------------------
+        // --------------------------------------------------------
 
         protected override void OnTouchDown(TouchEventArgs e)
         {
@@ -677,7 +813,11 @@ namespace nanoFramework.Visualisations
             int x;
             int y;
 
-            e.GetPosition((UIElement)this, 0, out x, out y);
+            e.GetPosition(
+                (UIElement)this,
+                0,
+                out x,
+                out y);
 
             if (IsResumeButtonTouch(x, y))
             {
@@ -738,7 +878,11 @@ namespace nanoFramework.Visualisations
             int x;
             int y;
 
-            e.GetPosition((UIElement)this, 0, out x, out y);
+            e.GetPosition(
+                (UIElement)this,
+                0,
+                out x,
+                out y);
 
             int totalX = x - _touchDownX;
             int totalY = y - _touchDownY;
@@ -762,17 +906,21 @@ namespace nanoFramework.Visualisations
                 return;
             }
 
-            double movement =
-                deltaX * VisiblePointCount *
-                _dragSensitivity / plotWidth;
+            float movement =
+                (float)deltaX *
+                VisiblePointCount *
+                _dragSensitivity /
+                plotWidth;
 
             _dragRemainder += movement;
 
-            int pointOffset = (int)_dragRemainder;
+            int pointOffset =
+                (int)_dragRemainder;
 
             if (pointOffset != 0)
             {
                 ScrollBy(-pointOffset);
+
                 _dragRemainder -= pointOffset;
             }
 
@@ -797,9 +945,9 @@ namespace nanoFramework.Visualisations
             e.Handled = true;
         }
 
-        // ------------------------------------------------------------
+        // --------------------------------------------------------
         // Drag refresh scheduling
-        // ------------------------------------------------------------
+        // --------------------------------------------------------
 
         private void RequestDragRefresh()
         {
@@ -852,9 +1000,9 @@ namespace nanoFramework.Visualisations
             _dragRefreshNeeded = false;
         }
 
-        // ------------------------------------------------------------
+        // --------------------------------------------------------
         // Resume button
-        // ------------------------------------------------------------
+        // --------------------------------------------------------
 
         private void DrawResumeButton(DrawingContext dc)
         {
@@ -923,13 +1071,20 @@ namespace nanoFramework.Visualisations
                 y < buttonY + ResumeButtonHeight;
         }
 
+        // --------------------------------------------------------
+        // Diagnostics
+        // --------------------------------------------------------
+
         public int DiagnosticBufferCount
         {
             get
             {
-                DataSeries series = GetNavigationSeries();
+                DataSeries series =
+                    GetNavigationSeries();
 
-                return series == null ? 0 : series.Count;
+                return series == null
+                    ? 0
+                    : series.Count;
             }
         }
 
@@ -937,7 +1092,8 @@ namespace nanoFramework.Visualisations
         {
             get
             {
-                DataSeries series = GetNavigationSeries();
+                DataSeries series =
+                    GetNavigationSeries();
 
                 if (series == null)
                 {
@@ -952,7 +1108,9 @@ namespace nanoFramework.Visualisations
                     out firstIndex,
                     out count);
 
-                return count > 0 ? firstIndex : -1;
+                return count > 0
+                    ? firstIndex
+                    : -1;
             }
         }
 
@@ -960,7 +1118,8 @@ namespace nanoFramework.Visualisations
         {
             get
             {
-                DataSeries series = GetNavigationSeries();
+                DataSeries series =
+                    GetNavigationSeries();
 
                 if (series == null)
                 {
@@ -983,11 +1142,9 @@ namespace nanoFramework.Visualisations
 
         public double DiagnosticPausedLastX
         {
-            get
-            {
-                return _pausedLastX;
-            }
+            get { return _pausedLastX; }
         }
+
 
     }
 }

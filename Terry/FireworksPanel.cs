@@ -12,7 +12,7 @@ namespace GraphicsDiagnostics
 {
     public sealed class FireworksPanel : Panel
     {
-        private const int FireworkCount = 6;
+        private const int FireworkCount = 16;
         private const int HeaderHeight = 84;
         private const int GroundMargin = 8;
         private const int DotSpacing = 2;

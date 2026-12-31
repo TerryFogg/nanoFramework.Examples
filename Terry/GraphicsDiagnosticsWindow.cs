@@ -36,14 +36,18 @@ namespace GraphicsDiagnostics
             "17 Linear Dials",
             "18 Radial Dials",
             "19 Date Picker",
-            "20 Radial Gradients"
+            "20 Radial Gradients",
+            "21 XY Plots",
+            "22 Bar Graphs"
+
 
    };
 
         // ------------------------------------------------------------
         // Fields
         // ------------------------------------------------------------
-
+        private readonly BarGraphTest _barGraphTest;
+        private readonly XYPlotTest _xyPlotTest;
         private readonly RadialGradientBloomPanel _radialGradientTest;
         private readonly RadialDialTest _radialDialTest;
         private readonly LinearDialTest _linearDialTest;
@@ -269,6 +273,15 @@ namespace GraphicsDiagnostics
     Width - _navigationWidth,
     Height);
 
+            _barGraphTest = new BarGraphTest(
+    Width - _navigationWidth,
+    Height);
+
+            Canvas.SetLeft(_barGraphTest, _navigationWidth);
+            Canvas.SetTop(_barGraphTest, 0);
+
+            root.Children.Add(_barGraphTest);
+
             Canvas.SetLeft(_radialGradientTest, _navigationWidth);
             Canvas.SetTop(_radialGradientTest, 0);
 
@@ -292,6 +305,18 @@ namespace GraphicsDiagnostics
             Canvas.SetTop(_dateTimePickerTest, 0);
 
             root.Children.Add(_dateTimePickerTest);
+
+            // --------------------------------------------------------
+            // XY Plot diagnostics
+            // --------------------------------------------------------
+
+            _xyPlotTest = new XYPlotTest(
+                Width - _navigationWidth,
+                Height);
+
+            Canvas.SetLeft(_xyPlotTest, _navigationWidth);
+            Canvas.SetTop(_xyPlotTest, 0);
+            root.Children.Add(_xyPlotTest);
 
             // --------------------------------------------------------
             // Navigation
@@ -492,6 +517,22 @@ namespace GraphicsDiagnostics
             {
                 _radialGradientTest.Stop();
             }
+            if (testNumber == 21)
+            {
+                _xyPlotTest.Start();
+            }
+            else
+            {
+                _xyPlotTest.Stop();
+            }
+            if (testNumber == 22)
+            {
+                _barGraphTest.Start();
+            }
+            else
+            {
+                _barGraphTest.Stop();
+            }
         }
 
         // ------------------------------------------------------------
@@ -541,7 +582,9 @@ namespace GraphicsDiagnostics
                     _currentTest != 17 &&
                     _currentTest != 18 &&
                     _currentTest != 19 &&
-                    _currentTest != 20)
+                    _currentTest != 20 &&
+                    _currentTest != 21 &&
+                     _currentTest != 22)
                 {
                     dc.Bitmap.FillRectangle(
                         _contentLeft,

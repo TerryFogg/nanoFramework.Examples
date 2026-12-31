@@ -22,6 +22,7 @@
   </PropertyGroup>
   <Import Project="$(NanoFrameworkProjectSystemPath)NFProjectSystem.props" Condition="Exists('$(NanoFrameworkProjectSystemPath)NFProjectSystem.props')" />
   <ItemGroup>
+    <Compile Include="BarGraphTest.cs" />
     <Compile Include="ConsolePanel.cs" />
     <Compile Include="DiagnosticSample.cs" />
     <Compile Include="DateTimePickerTest.cs" />
@@ -54,6 +55,7 @@
     <Compile Include="TouchDisplayDrawingPanel.cs" />
     <Compile Include="UIButtonTest.cs" />
     <Compile Include="RadialGradientBloomPanel.cs" />
+    <Compile Include="XYPlotTest.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\Arial14.tinyfnt" />
