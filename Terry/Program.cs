@@ -2,6 +2,7 @@ using nanoFramework.Presentation;
 using nanoFramework.UI;
 using nanoFramework.UI.Input;
 using GraphicsDiagnostics;
+using nanoFramework.Diagnostics;
 
 namespace Terry
 {
@@ -28,7 +29,7 @@ namespace Terry
 
         public Window CreateWindow()
         {
-            mainWindow = new GraphicsDiagnosticsWindow();
+            mainWindow = new nanoFrameworkDiagnostics();
             mainWindow.Height = DisplayControl.ScreenHeight;
             mainWindow.Width = DisplayControl.ScreenWidth;
             mainWindow.Visibility = Visibility.Visible;

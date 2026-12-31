@@ -31,6 +31,7 @@
     <Compile Include="GraphFonts.cs" />
     <Compile Include="GraphRect.cs" />
     <Compile Include="GraphViewMode.cs" />
+    <Compile Include="HeatMap.cs" />
     <Compile Include="LinearDial.cs" />
     <Compile Include="LinearDialOrientation.cs" />
     <Compile Include="LinearDialStyle.cs" />
@@ -52,6 +53,7 @@
     </Compile>
     <Compile Include="RollingDataBuffer.cs" />
     <Compile Include="ScaleHelper.cs" />
+    <Compile Include="StatusIndicators.cs" />
     <Compile Include="TextHelper.cs" />
     <Compile Include="TimeSelector.cs" />
     <Compile Include="UIButton.cs" />
