@@ -8,7 +8,7 @@ using Terry;
 
 namespace GraphicsDiagnostics
 {
-    public sealed class PolygonPanel : Panel
+    public sealed class PolygonPanel : Panel, IDiagnosticTest
     {
         private const int PolygonCount = 12;
         private const int FirstSideCount = 3;

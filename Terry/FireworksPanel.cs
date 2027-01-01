@@ -10,7 +10,7 @@ using Terry;
 
 namespace GraphicsDiagnostics
 {
-    public sealed class FireworksPanel : Panel
+    public sealed class FireworksPanel : Panel, IDiagnosticTest
     {
         private const int FireworkCount = 16;
         private const int HeaderHeight = 84;

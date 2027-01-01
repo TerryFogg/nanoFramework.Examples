@@ -1,13 +1,14 @@
-﻿using System;
-using System.Drawing;
+﻿using GraphicsDiagnostics;
 using nanoFramework.Presentation;
 using nanoFramework.Presentation.Controls;
 using nanoFramework.UI;
 using nanoFramework.Visualisations;
+using System;
+using System.Drawing;
 
 namespace Terry
 {
-    internal sealed class XYPlotTest : Canvas
+    internal sealed class XYPlotTest : Canvas, IDiagnosticTest
     {
         private const int PlotCount = 3;
         private const int Margin = 12;

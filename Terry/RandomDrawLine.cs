@@ -9,7 +9,7 @@ using Terry;
 
 namespace GraphicsDiagnostics
 {
-    public sealed class RandomDrawLine : Panel
+    public sealed class RandomDrawLine : Panel, IDiagnosticTest
     {
         private const int AccumulatedLineCount = 100;
         private const int MaximumLineThickness = 25;

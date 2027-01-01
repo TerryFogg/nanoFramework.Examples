@@ -32,13 +32,29 @@ namespace Terry
         [System.SerializableAttribute()]
         internal enum FontResources : short
         {
+            Geostar_Regular_40 = -30104,
             courierregular10 = -25095,
+            CourierPrime_Regular_14 = -21715,
+            GentiumBookPlus_BoldItalic_32 = -20147,
+            Aboreto_Regular_24 = -16616,
             DotMatrix24 = -8374,
+            GoblinOne_24 = -6065,
+            HankenGrotesk_Italic_24 = -4937,
+            Gulim_Regular_32 = -825,
+            Chango_Regular_24 = -231,
+            AguafinaScript_Regular_24 = 2055,
+            AreYouSerious_Regular_24 = 4163,
+            CossetteTitre_Bold_24 = 7574,
+            HennyPenny_Regular_24 = 9602,
+            Catamaran_24 = 10062,
+            CossetteTitre_Regular_24 = 11221,
             small = 13070,
+            Chicle_Regular_24 = 13970,
             Verdana48b = 17603,
             Verdana20 = 18123,
             comicsansms16 = 18566,
             nina14 = 19188,
+            Flavors_Regular_24 = 24270,
             MatrixFont = 28174,
         }
     }

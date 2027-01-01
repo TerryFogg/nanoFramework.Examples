@@ -1,16 +1,16 @@
-﻿using System;
-using System.Drawing;
-using System.Threading;
-
+﻿using GraphicsDiagnostics;
 using nanoFramework.Presentation;
 using nanoFramework.Presentation.Controls;
 using nanoFramework.UI;
 using nanoFramework.UI.Threading;
 using nanoFramework.Visualisations;
+using System;
+using System.Drawing;
+using System.Threading;
 
 namespace Terry
 {
-    internal sealed class RadialGaugeTest : Canvas
+    internal sealed class RadialGaugeTest : Canvas, IDiagnosticTest
     {
         private const int UpdateIntervalMs = 100;
         private const int Columns = 2;

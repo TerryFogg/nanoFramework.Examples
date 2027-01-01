@@ -118,14 +118,62 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="Aboreto_Regular_24" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Aboreto_Regular_24.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="AguafinaScript_Regular_24" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\AguafinaScript_Regular_24.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="AreYouSerious_Regular_24" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\AreYouSerious_Regular_24.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Catamaran_24" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Catamaran_24.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Chango_Regular_24" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Chango_Regular_24.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Chicle_Regular_24" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Chicle_Regular_24.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="comicsansms16" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Resources\comicsansms16.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="CossetteTitre_Bold_24" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\CossetteTitre_Bold_24.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="CossetteTitre_Regular_24" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\CossetteTitre_Regular_24.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="CourierPrime_Regular_14" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\CourierPrime_Regular_14.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="courierregular10" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Resources\courierregular10.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="DotMatrix24" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Resources\DotMatrix24.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Flavors_Regular_24" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Flavors_Regular_24.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="GentiumBookPlus_BoldItalic_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\GentiumBookPlus_BoldItalic_32.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Geostar_Regular_40" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Geostar_Regular_40.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="GoblinOne_24" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\GoblinOne_24.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Gulim_Regular_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\Gulim_Regular_32.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="HankenGrotesk_Italic_24" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\HankenGrotesk_Italic_24.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="HennyPenny_Regular_24" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\HennyPenny_Regular_24.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="MatrixFont" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Resources\MatrixFont.tinyfnt;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>

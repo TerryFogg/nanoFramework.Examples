@@ -10,7 +10,7 @@ using Terry;
 
 namespace GraphicsDiagnostics
 {
-    public sealed class SetPixelPanel : Panel
+    public sealed class SetPixelPanel : Panel, IDiagnosticTest
     {
         private const int HeaderHeight = 84;
         private const int GroupCount = 80;

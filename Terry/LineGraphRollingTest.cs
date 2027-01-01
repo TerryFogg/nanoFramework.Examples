@@ -1,16 +1,16 @@
-﻿using System;
-using System.Drawing;
-using System.Threading;
-
-using nanoFramework.Presentation.Controls;
+﻿using GraphicsDiagnostics;
 using nanoFramework.Presentation;
+using nanoFramework.Presentation.Controls;
 using nanoFramework.UI;
 using nanoFramework.UI.Threading;
 using nanoFramework.Visualisations;
+using System;
+using System.Drawing;
+using System.Threading;
 
 namespace Terry
 {
-    internal sealed class LineGraphRollingTest : Canvas
+    internal sealed class LineGraphRollingTest : Canvas, IDiagnosticTest
     {
         private const int SampleIntervalMs = 100;
         private const int RefreshIntervalMs = 200;

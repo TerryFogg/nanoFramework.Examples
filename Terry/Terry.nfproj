@@ -26,12 +26,12 @@
     <Compile Include="ConsolePanel.cs" />
     <Compile Include="DiagnosticSample.cs" />
     <Compile Include="DateTimePickerTest.cs" />
-    <Compile Include="DrawAeroSamples.cs" />
-    <Compile Include="DrawGlassSamples.cs" />
     <Compile Include="DrawOpacitySamples.cs" />
     <Compile Include="FireworksPanel.cs" />
+    <Compile Include="FontFamilyPanel.cs" />
     <Compile Include="GradientPanel.cs" />
     <Compile Include="HeatMapTest.cs" />
+    <Compile Include="IDiagnosticTest.cs" />
     <Compile Include="nanoFrameworkDiagnostics.cs" />
     <Compile Include="LinearDialTest.cs" />
     <Compile Include="LinearGaugeTest.cs" />
@@ -39,6 +39,7 @@
     <Compile Include="LineGraphTest.cs" />
     <Compile Include="MatrixRainPanel.cs" />
     <Compile Include="NavigationPanel.cs" />
+    <Compile Include="NumericDisplayTest.cs" />
     <Compile Include="OscilloscopeControl.cs" />
     <Compile Include="PolygonPanel.cs" />
     <Compile Include="Program.cs" />
@@ -54,6 +55,7 @@
     <Compile Include="SetPixelPanel.cs" />
     <Compile Include="ShapesPanel.cs" />
     <Compile Include="StatusIndicatorsTest.cs" />
+    <Compile Include="StripChartTest.cs" />
     <Compile Include="TouchDisplayDrawingPanel.cs" />
     <Compile Include="UIButtonTest.cs" />
     <Compile Include="RadialGradientBloomPanel.cs" />

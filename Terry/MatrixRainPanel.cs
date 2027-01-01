@@ -35,7 +35,7 @@ using Terry;
 
 namespace GraphicsDiagnostics
 {
-    public sealed class MatrixRainPanel : UIElement
+    public sealed class MatrixRainPanel : UIElement, IDiagnosticTest
     {
         private const string AvailableLetterChars = "abcdefghijklmnopqrstuvwxyz1234567890";
         private const ushort FadeOpacity = 1;

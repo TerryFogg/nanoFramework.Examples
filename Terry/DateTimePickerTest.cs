@@ -1,13 +1,13 @@
-using System;
-
+using GraphicsDiagnostics;
 using nanoFramework.Presentation;
 using nanoFramework.Presentation.Controls;
 using nanoFramework.UI;
 using nanoFramework.Visualisations;
+using System;
 
 namespace Terry
 {
-    internal sealed class DateTimePickerTest : Canvas
+    internal sealed class DateTimePickerTest : Canvas, IDiagnosticTest
     {
         private const int Margin = 4;
         private const int Spacing = 6;

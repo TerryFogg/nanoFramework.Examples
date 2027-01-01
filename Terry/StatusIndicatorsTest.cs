@@ -1,13 +1,14 @@
-using System;
-using System.Drawing;
+using GraphicsDiagnostics;
 using nanoFramework.Presentation;
 using nanoFramework.Presentation.Controls;
 using nanoFramework.UI;
 using nanoFramework.Visualisations;
+using System;
+using System.Drawing;
 
 namespace Terry
 {
-    internal sealed class StatusIndicatorsTest : Canvas
+    internal sealed class StatusIndicatorsTest : Canvas, IDiagnosticTest
     {
         private const int Columns = 6;
         private const int Rows = 3;

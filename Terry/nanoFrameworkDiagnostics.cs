@@ -39,7 +39,10 @@ namespace nanoFramework.Diagnostics
             XYPlots = 21,
             BarGraphs = 22,
             HeatMaps = 23,
-            StatusIndicators = 24
+            StatusIndicators = 24,
+            FontFamilies = 25,
+            StripChart = 26,
+            NumericDisplay = 27
         }
 
         // ------------------------------------------------------------
@@ -71,12 +74,19 @@ namespace nanoFramework.Diagnostics
             "21 XY Plots",
             "22 Bar Graphs",
             "23 Heat Maps",
-            "24 Status Indicators"
+            "24 Status Indicators",
+            "25 Font Families",
+            "26 Strip Chart",
+            "27 Numeric Display"
         };
 
         // ------------------------------------------------------------
         // Fields
         // ------------------------------------------------------------
+        private IDiagnosticTest _runningTest;
+        private readonly NumericDisplayTest _numericDisplayTest;
+        private readonly StripChartTest _stripChartTest;
+        private readonly FontFamilyPanel _fontFamilyPanel;
 
         private readonly StatusIndicatorsTest _statusIndicatorsTest;
         private readonly int _navigationWidth;
@@ -150,9 +160,7 @@ namespace nanoFramework.Diagnostics
             // Background diagnostics panel
             // --------------------------------------------------------
 
-            _diagnosticsPanel =
-                new DiagnosticsPanel(_navigationWidth, Width);
-
+            _diagnosticsPanel = new DiagnosticsPanel(_navigationWidth, Width);
             _diagnosticsPanel.Width = Width;
             _diagnosticsPanel.Height = Height;
 
@@ -161,135 +169,72 @@ namespace nanoFramework.Diagnostics
 
             root.Children.Add(_diagnosticsPanel);
 
-            _randomDrawLine = new RandomDrawLine(
-                _navigationWidth,
-                contentWidth,
-                Height);
+            // --------------------------------------------------------
+            // Graphics diagnostics
+            // --------------------------------------------------------
 
+            _randomDrawLine = new RandomDrawLine(_navigationWidth, contentWidth, Height);
             AddTestPanel(root, _randomDrawLine);
 
-            _matrixRainPanel = new MatrixRainPanel(
-                _navigationWidth,
-                contentWidth,
-                Height);
-
+            _matrixRainPanel = new MatrixRainPanel(_navigationWidth, contentWidth, Height);
             AddTestPanel(root, _matrixRainPanel);
 
-            _polygonPanel = new PolygonPanel(
-                _navigationWidth,
-                contentWidth,
-                Height);
-
+            _polygonPanel = new PolygonPanel(_navigationWidth, contentWidth, Height);
             AddTestPanel(root, _polygonPanel);
 
-            _shapesPanel = new ShapesPanel(
-                _navigationWidth,
-                contentWidth,
-                Height);
-
+            _shapesPanel = new ShapesPanel(_navigationWidth, contentWidth, Height);
             AddTestPanel(root, _shapesPanel);
 
-            _fireworksPanel = new FireworksPanel(
-                _navigationWidth,
-                contentWidth,
-                Height);
-
+            _fireworksPanel = new FireworksPanel(_navigationWidth, contentWidth, Height);
             AddTestPanel(root, _fireworksPanel);
 
-            _touchDisplayDrawingPanel =
-                new TouchDisplayDrawingPanel(
-                    _navigationWidth,
-                    contentWidth,
-                    Height);
-
+            _touchDisplayDrawingPanel = new TouchDisplayDrawingPanel(_navigationWidth, contentWidth, Height);
             AddTestPanel(root, _touchDisplayDrawingPanel);
 
-            _setPixelPanel = new SetPixelPanel(
-                _navigationWidth,
-                contentWidth,
-                Height);
-
+            _setPixelPanel = new SetPixelPanel(_navigationWidth, contentWidth, Height);
             AddTestPanel(root, _setPixelPanel);
 
-            _consolePanel = new ConsolePanel(
-                _navigationWidth,
-                contentWidth,
-                Height);
-
+            _consolePanel = new ConsolePanel(_navigationWidth, contentWidth, Height);
             AddTestPanel(root, _consolePanel);
 
-            _oscilloscopeControl = new OscilloscopeControl(
-                _navigationWidth,
-                contentWidth,
-                Height);
-
+            _oscilloscopeControl = new OscilloscopeControl(_navigationWidth, contentWidth, Height);
             AddTestPanel(root, _oscilloscopeControl);
 
-            _lineGraphTest = new LineGraphTest(
-                contentWidth,
-                Height);
+            // --------------------------------------------------------
+            // Visualisation diagnostics
+            // --------------------------------------------------------
 
+            _lineGraphTest = new LineGraphTest(contentWidth, Height);
             AddTestPanel(root, _lineGraphTest);
 
-            _lineGraphRollingTest = new LineGraphRollingTest(
-                contentWidth,
-                Height);
-
+            _lineGraphRollingTest = new LineGraphRollingTest(contentWidth, Height);
             AddTestPanel(root, _lineGraphRollingTest);
 
-            _radialGaugeTest = new RadialGaugeTest(
-                contentWidth,
-                Height);
-
+            _radialGaugeTest = new RadialGaugeTest(contentWidth, Height);
             AddTestPanel(root, _radialGaugeTest);
 
-            _uiButtonTest = new UIButtonTest(
-                contentWidth,
-                Height);
-
+            _uiButtonTest = new UIButtonTest(contentWidth, Height);
             AddTestPanel(root, _uiButtonTest);
 
-            _linearGaugeTest = new LinearGaugeTest(
-                contentWidth,
-                Height);
-
+            _linearGaugeTest = new LinearGaugeTest(contentWidth, Height);
             AddTestPanel(root, _linearGaugeTest);
 
-            _linearDialTest = new LinearDialTest(
-                contentWidth,
-                Height);
-
+            _linearDialTest = new LinearDialTest(contentWidth, Height);
             AddTestPanel(root, _linearDialTest);
 
-            _radialDialTest = new RadialDialTest(
-                contentWidth,
-                Height);
-
+            _radialDialTest = new RadialDialTest(contentWidth, Height);
             AddTestPanel(root, _radialDialTest);
 
-            _dateTimePickerTest = new DateTimePickerTest(
-                contentWidth,
-                Height);
-
+            _dateTimePickerTest = new DateTimePickerTest(contentWidth, Height);
             AddTestPanel(root, _dateTimePickerTest);
 
-            _radialGradientTest = new RadialGradientBloomPanel(
-                _navigationWidth,
-                contentWidth,
-                Height);
-
+            _radialGradientTest = new RadialGradientBloomPanel(_navigationWidth, contentWidth, Height);
             AddTestPanel(root, _radialGradientTest);
 
-            _xyPlotTest = new XYPlotTest(
-                contentWidth,
-                Height);
-
+            _xyPlotTest = new XYPlotTest(contentWidth, Height);
             AddTestPanel(root, _xyPlotTest);
 
-            _barGraphTest = new BarGraphTest(
-                contentWidth,
-                Height);
-
+            _barGraphTest = new BarGraphTest(contentWidth, Height);
             AddTestPanel(root, _barGraphTest);
 
             _heatMapTest = new HeatMapTest(contentWidth, Height);
@@ -299,16 +244,24 @@ namespace nanoFramework.Diagnostics
             AddTestPanel(root, _statusIndicatorsTest);
 
             // --------------------------------------------------------
+            // Font and numeric diagnostics
+            // --------------------------------------------------------
+
+            _fontFamilyPanel = new FontFamilyPanel(_navigationWidth, contentWidth, Height);
+            AddTestPanel(root, _fontFamilyPanel);
+
+            _stripChartTest = new StripChartTest(_navigationWidth, contentWidth, Height);
+            AddTestPanel(root, _stripChartTest);
+
+            _numericDisplayTest = new NumericDisplayTest(_navigationWidth, contentWidth, Height);
+            AddTestPanel(root, _numericDisplayTest);
+
+            // --------------------------------------------------------
             // Navigation
             // --------------------------------------------------------
 
-            _navigationPanel = new NavigationPanel(
-                _navigationWidth,
-                Height,
-                TestLabels);
-
-            _navigationPanel.SelectedTestChanged +=
-                OnSelectedTestChanged;
+            _navigationPanel = new NavigationPanel(_navigationWidth, Height, TestLabels);
+            _navigationPanel.SelectedTestChanged += OnSelectedTestChanged;
 
             Canvas.SetLeft(_navigationPanel, 0);
             Canvas.SetTop(_navigationPanel, 0);
@@ -317,11 +270,13 @@ namespace nanoFramework.Diagnostics
 
             TouchGestureChanged += OnTouchGestureChanged;
 
-            // Initialise the first diagnostic.
+            // --------------------------------------------------------
+            // Initialise first diagnostic
+            // --------------------------------------------------------
+
             _activeTest = DiagnosticTest.None;
             SelectTest((int)DiagnosticTest.Opacity);
         }
-
         // ------------------------------------------------------------
         // Common panel positioning
         // ------------------------------------------------------------
@@ -379,8 +334,7 @@ namespace nanoFramework.Diagnostics
                 return;
             }
 
-            StopTest(_activeTest);
-
+            StopCurrentTest();
             _activeTest = selectedTest;
 
             _diagnosticsPanel.Clear();
@@ -397,201 +351,165 @@ namespace nanoFramework.Diagnostics
         // Start selected test
         // ------------------------------------------------------------
 
+        // ------------------------------------------------------------
+        // Start selected diagnostic
+        //
+        // All standard diagnostics implement IDiagnosticTest.
+        // The active instance is retained for automatic Stop().
+        //
+        // Opacity and Gradient are handled separately.
+        // ------------------------------------------------------------
+
         private void StartTest(DiagnosticTest test)
         {
+            _runningTest = null;
+
             switch (test)
             {
+                // ----------------------------------------------------
+                // Built-in diagnostics
+                // ----------------------------------------------------
+
                 case DiagnosticTest.Opacity:
                     _diagnosticsPanel.ShowOpacity();
-                    break;
+                    return;
 
                 case DiagnosticTest.Gradient:
                     _diagnosticsPanel.ShowGradient();
-                    break;
+                    return;
+
+                // ----------------------------------------------------
+                // Graphics diagnostics
+                // ----------------------------------------------------
 
                 case DiagnosticTest.RandomLines:
-                    _randomDrawLine.Start();
+                    _runningTest = _randomDrawLine;
                     break;
 
                 case DiagnosticTest.MatrixRain:
-                    _matrixRainPanel.Start();
+                    _runningTest = _matrixRainPanel;
                     break;
 
                 case DiagnosticTest.Polygons:
-                    _polygonPanel.Start();
+                    _runningTest = _polygonPanel;
                     break;
 
                 case DiagnosticTest.Shapes:
-                    _shapesPanel.Start();
+                    _runningTest = _shapesPanel;
                     break;
 
                 case DiagnosticTest.Fireworks:
-                    _fireworksPanel.Start();
+                    _runningTest = _fireworksPanel;
                     break;
 
                 case DiagnosticTest.TouchDrawing:
-                    _touchDisplayDrawingPanel.Start();
+                    _runningTest = _touchDisplayDrawingPanel;
                     break;
 
                 case DiagnosticTest.SetPixel:
-                    _setPixelPanel.Start();
+                    _runningTest = _setPixelPanel;
                     break;
 
                 case DiagnosticTest.Console:
-                    _consolePanel.Start();
+                    _runningTest = _consolePanel;
                     break;
 
                 case DiagnosticTest.Oscilloscope:
-                    _oscilloscopeControl.Start();
+                    _runningTest = _oscilloscopeControl;
                     break;
 
+                // ----------------------------------------------------
+                // Visualisation diagnostics
+                // ----------------------------------------------------
+
                 case DiagnosticTest.LineGraph:
-                    _lineGraphTest.Start();
+                    _runningTest = _lineGraphTest;
                     break;
 
                 case DiagnosticTest.RollingGraph:
-                    _lineGraphRollingTest.Start();
+                    _runningTest = _lineGraphRollingTest;
                     break;
 
                 case DiagnosticTest.RadialGauge:
-                    _radialGaugeTest.Start();
+                    _runningTest = _radialGaugeTest;
                     break;
 
                 case DiagnosticTest.UIButtons:
-                    _uiButtonTest.Start();
+                    _runningTest = _uiButtonTest;
                     break;
 
                 case DiagnosticTest.LinearGauge:
-                    _linearGaugeTest.Start();
+                    _runningTest = _linearGaugeTest;
                     break;
 
                 case DiagnosticTest.LinearDials:
-                    _linearDialTest.Start();
+                    _runningTest = _linearDialTest;
                     break;
 
                 case DiagnosticTest.RadialDials:
-                    _radialDialTest.Start();
+                    _runningTest = _radialDialTest;
                     break;
 
                 case DiagnosticTest.DatePicker:
-                    _dateTimePickerTest.Start();
+                    _runningTest = _dateTimePickerTest;
                     break;
 
                 case DiagnosticTest.RadialGradients:
-                    _radialGradientTest.Start();
+                    _runningTest = _radialGradientTest;
                     break;
 
                 case DiagnosticTest.XYPlots:
-                    _xyPlotTest.Start();
+                    _runningTest = _xyPlotTest;
                     break;
 
                 case DiagnosticTest.BarGraphs:
-                    _barGraphTest.Start();
+                    _runningTest = _barGraphTest;
                     break;
 
                 case DiagnosticTest.HeatMaps:
-                    _heatMapTest.Start();
+                    _runningTest = _heatMapTest;
                     break;
 
                 case DiagnosticTest.StatusIndicators:
-                    _statusIndicatorsTest.Start();
+                    _runningTest = _statusIndicatorsTest;
                     break;
+
+                // ----------------------------------------------------
+                // Additional diagnostics
+                // ----------------------------------------------------
+
+                case DiagnosticTest.FontFamilies:
+                    _runningTest = _fontFamilyPanel;
+                    break;
+
+                case DiagnosticTest.StripChart:
+                    _runningTest = _stripChartTest;
+                    break;
+
+                case DiagnosticTest.NumericDisplay:
+                    _runningTest = _numericDisplayTest;
+                    break;
+            }
+
+            // --------------------------------------------------------
+            // Start the selected diagnostic
+            // --------------------------------------------------------
+
+            if (_runningTest != null)
+            {
+                _runningTest.Start();
             }
         }
         // ------------------------------------------------------------
         // Stop previous test
         // ------------------------------------------------------------
 
-        private void StopTest(DiagnosticTest test)
+        private void StopCurrentTest()
         {
-            switch (test)
+            if (_runningTest != null)
             {
-                case DiagnosticTest.RandomLines:
-                    _randomDrawLine.Stop();
-                    break;
-
-                case DiagnosticTest.MatrixRain:
-                    _matrixRainPanel.Stop();
-                    break;
-
-                case DiagnosticTest.Polygons:
-                    _polygonPanel.Stop();
-                    break;
-
-                case DiagnosticTest.Shapes:
-                    _shapesPanel.Stop();
-                    break;
-
-                case DiagnosticTest.Fireworks:
-                    _fireworksPanel.Stop();
-                    break;
-
-                case DiagnosticTest.TouchDrawing:
-                    _touchDisplayDrawingPanel.Stop();
-                    break;
-
-                case DiagnosticTest.SetPixel:
-                    _setPixelPanel.Stop();
-                    break;
-
-                case DiagnosticTest.Console:
-                    _consolePanel.Stop();
-                    break;
-
-                case DiagnosticTest.Oscilloscope:
-                    _oscilloscopeControl.Stop();
-                    break;
-
-                case DiagnosticTest.LineGraph:
-                    _lineGraphTest.Stop();
-                    break;
-
-                case DiagnosticTest.RollingGraph:
-                    _lineGraphRollingTest.Stop();
-                    break;
-
-                case DiagnosticTest.RadialGauge:
-                    _radialGaugeTest.Stop();
-                    break;
-
-                case DiagnosticTest.UIButtons:
-                    _uiButtonTest.Stop();
-                    break;
-
-                case DiagnosticTest.LinearGauge:
-                    _linearGaugeTest.Stop();
-                    break;
-
-                case DiagnosticTest.LinearDials:
-                    _linearDialTest.Stop();
-                    break;
-
-                case DiagnosticTest.RadialDials:
-                    _radialDialTest.Stop();
-                    break;
-
-                case DiagnosticTest.DatePicker:
-                    _dateTimePickerTest.Stop();
-                    break;
-
-                case DiagnosticTest.RadialGradients:
-                    _radialGradientTest.Stop();
-                    break;
-
-                case DiagnosticTest.XYPlots:
-                    _xyPlotTest.Stop();
-                    break;
-
-                case DiagnosticTest.BarGraphs:
-                    _barGraphTest.Stop();
-                    break;
-                case DiagnosticTest.HeatMaps:
-                    _heatMapTest.Stop();
-                    break;
-
-                case DiagnosticTest.StatusIndicators:
-                    _statusIndicatorsTest.Stop();
-                    break;
+                _runningTest.Stop();
+                _runningTest = null;
             }
         }
 

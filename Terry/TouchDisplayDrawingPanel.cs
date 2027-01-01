@@ -8,7 +8,7 @@ using Terry;
 
 namespace GraphicsDiagnostics
 {
-    public sealed class TouchDisplayDrawingPanel : Panel
+    public sealed class TouchDisplayDrawingPanel : Panel, IDiagnosticTest
     {
         private const int HeaderHeight = 84;
         private const int StatusHeight = 24;

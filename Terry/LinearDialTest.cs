@@ -1,14 +1,14 @@
-﻿using System;
-using System.Drawing;
-
+﻿using GraphicsDiagnostics;
 using nanoFramework.Presentation;
 using nanoFramework.Presentation.Controls;
 using nanoFramework.UI;
 using nanoFramework.Visualisations;
+using System;
+using System.Drawing;
 
 namespace Terry
 {
-    internal sealed class LinearDialTest : Canvas
+    internal sealed class LinearDialTest : Canvas, IDiagnosticTest
     {
         private readonly LinearDial _horizontalDial;
         private readonly LinearDial _verticalDial;

@@ -9,7 +9,7 @@ using nanoFramework.UI.Threading;
 
 namespace GraphicsDiagnostics
 {
-    public sealed class RadialGradientBloomPanel : Panel
+    public sealed class RadialGradientBloomPanel : Panel, IDiagnosticTest
     {
         private const int MaximumRadius = 400;
         private const int GrowthPerFrame = 5;

@@ -39,6 +39,7 @@
     <Compile Include="LinearGaugeOrientation.cs" />
     <Compile Include="LinearGaugeStyle.cs" />
     <Compile Include="LineGraph.cs" />
+    <Compile Include="NumericDisplay.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RadialDial.cs" />
     <Compile Include="RadialDialStyle.cs" />
@@ -54,6 +55,7 @@
     <Compile Include="RollingDataBuffer.cs" />
     <Compile Include="ScaleHelper.cs" />
     <Compile Include="StatusIndicators.cs" />
+    <Compile Include="StripChart.cs" />
     <Compile Include="TextHelper.cs" />
     <Compile Include="TimeSelector.cs" />
     <Compile Include="UIButton.cs" />

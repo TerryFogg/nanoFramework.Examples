@@ -10,7 +10,7 @@ using Terry;
 
 namespace GraphicsDiagnostics
 {
-    public sealed class OscilloscopeControl : Panel
+    public sealed class OscilloscopeControl : Panel, IDiagnosticTest
     {
         // ------------------------------------------------------------
         // Layout and timing

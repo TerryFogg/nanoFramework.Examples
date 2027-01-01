@@ -9,7 +9,7 @@ using Terry;
 
 namespace GraphicsDiagnostics
 {
-    public sealed class ShapesPanel : Panel
+    public sealed class ShapesPanel : Panel, IDiagnosticTest
     {
         private const int AccumulatedShapeCount = 100;
         private const int HeaderHeight = 84;

@@ -1,16 +1,16 @@
-﻿using System;
-using System.Drawing;
-using System.Threading;
-
+﻿using GraphicsDiagnostics;
 using nanoFramework.Presentation;
 using nanoFramework.Presentation.Controls;
 using nanoFramework.UI;
 using nanoFramework.UI.Threading;
 using nanoFramework.Visualisations;
+using System;
+using System.Drawing;
+using System.Threading;
 
 namespace Terry
 {
-    internal sealed class LinearGaugeTest : Canvas
+    internal sealed class LinearGaugeTest : Canvas, IDiagnosticTest
     {
         private const int GaugeCount = 4;
         private const int Columns = 2;

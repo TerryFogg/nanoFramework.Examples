@@ -1,15 +1,15 @@
-﻿using System;
-using System.Drawing;
-
+﻿using GraphicsDiagnostics;
 using nanoFramework.Presentation;
 using nanoFramework.Presentation.Controls;
 using nanoFramework.Presentation.Media;
 using nanoFramework.UI;
 using nanoFramework.Visualisations;
+using System;
+using System.Drawing;
 
 namespace Terry
 {
-    internal sealed class UIButtonTest : Canvas
+    internal sealed class UIButtonTest : Canvas, IDiagnosticTest
     {
         private const int Columns = 3;
         private const int GalleryRows = 7;

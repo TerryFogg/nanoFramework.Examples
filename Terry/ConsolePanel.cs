@@ -10,7 +10,7 @@ using Terry;
 
 namespace GraphicsDiagnostics
 {
-    public sealed class ConsolePanel : Canvas
+    public sealed class ConsolePanel : Canvas, IDiagnosticTest
     {
         private const int HeaderHeight = 84;
         private const int QuickLineCount = 20;
