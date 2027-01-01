@@ -1,9 +1,8 @@
 using nanoFramework.Presentation.Media;
 using nanoFramework.UI;
 using System.Drawing;
-using Terry;
 
-namespace GraphicsDiagnostics
+namespace nanoFramework.Diagnostics
 {
     internal static class DiagnosticSample
     {

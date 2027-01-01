@@ -1,8 +1,7 @@
 using nanoFramework.Presentation.Media;
 using System.Drawing;
-using Terry;
 
-namespace GraphicsDiagnostics
+namespace nanoFramework.Diagnostics
 {
     internal static class DrawOpacitySamples
     {

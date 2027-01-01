@@ -1,5 +1,4 @@
-﻿using GraphicsDiagnostics;
-using nanoFramework.Presentation;
+﻿using nanoFramework.Presentation;
 using nanoFramework.Presentation.Controls;
 using nanoFramework.UI;
 using nanoFramework.UI.Threading;
@@ -7,10 +6,12 @@ using nanoFramework.Visualisations;
 using System;
 using System.Drawing;
 using System.Threading;
+using static nanoFramework.Diagnostics.nanoFrameworkDiagnostics;
 
-namespace Terry
+namespace nanoFramework.Diagnostics
 {
-    internal sealed class LineGraphRollingTest : Canvas, IDiagnosticTest
+    [Diagnostic("Rolling Graph", 13)]
+    public sealed class LineGraphRollingTest : Canvas, IDiagnosticTest
     {
         private const int SampleIntervalMs = 100;
         private const int RefreshIntervalMs = 200;
@@ -38,7 +39,7 @@ namespace Terry
         // Construction
         // ------------------------------------------------------------
 
-        public LineGraphRollingTest(int width, int height)
+        public LineGraphRollingTest(int screenLeft,int width, int height)
         {
             _panelWidth = width;
             _panelHeight = height;

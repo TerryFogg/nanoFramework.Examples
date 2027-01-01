@@ -1,14 +1,15 @@
-﻿using GraphicsDiagnostics;
-using nanoFramework.Presentation;
+﻿using nanoFramework.Presentation;
 using nanoFramework.Presentation.Controls;
 using nanoFramework.UI;
 using nanoFramework.Visualisations;
 using System;
 using System.Drawing;
+using static nanoFramework.Diagnostics.nanoFrameworkDiagnostics;
 
-namespace Terry
+namespace nanoFramework.Diagnostics
 {
-    internal sealed class XYPlotTest : Canvas, IDiagnosticTest
+    [Diagnostic("XY Plots", 21)]
+    public sealed class XYPlotTest : Canvas, IDiagnosticTest
     {
         private const int PlotCount = 3;
         private const int Margin = 12;
@@ -19,7 +20,7 @@ namespace Terry
 
         private bool _running;
 
-        public XYPlotTest(int width, int height)
+        public XYPlotTest(int screenLeft,int width, int height)
         {
             Width = width;
             Height = height;

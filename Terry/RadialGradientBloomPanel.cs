@@ -1,15 +1,17 @@
-using System;
-using System.Drawing;
-using System.Diagnostics;
 using nanoFramework.Presentation;
 using nanoFramework.Presentation.Controls;
 using nanoFramework.Presentation.Media;
 using nanoFramework.UI;
 using nanoFramework.UI.Threading;
+using System;
+using System.Diagnostics;
+using System.Drawing;
+using static nanoFramework.Diagnostics.nanoFrameworkDiagnostics;
 
-namespace GraphicsDiagnostics
+namespace nanoFramework.Diagnostics
 {
-    public sealed class RadialGradientBloomPanel : Panel, IDiagnosticTest
+    [Diagnostic("Radial Gradients", 20)]
+    public sealed class RadialGradientBloomPanel : Canvas, IDiagnosticTest
     {
         private const int MaximumRadius = 400;
         private const int GrowthPerFrame = 5;
@@ -27,8 +29,6 @@ namespace GraphicsDiagnostics
         private bool _frameQueued;
         private bool _completed;
         private int _radius;
-        private int _samplesTaken;
-        private long _previousFrameTicks;
         private string _csv = "";
 
 

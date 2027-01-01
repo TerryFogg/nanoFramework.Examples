@@ -6,9 +6,7 @@ using nanoFramework.Presentation.Controls;
 using nanoFramework.UI;
 using nanoFramework.Visualisations;
 
-using Terry;
-
-namespace GraphicsDiagnostics
+namespace nanoFramework.Diagnostics
 {
     public sealed class NavigationPanel : Canvas
     {

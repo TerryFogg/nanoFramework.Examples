@@ -2,7 +2,7 @@ using nanoFramework.Presentation.Media;
 using nanoFramework.UI;
 using System.Drawing;
 
-namespace GraphicsDiagnostics
+namespace nanoFramework.Diagnostics
 {
     internal static class GradientPanel
     {

@@ -5,11 +5,12 @@ using nanoFramework.UI;
 using nanoFramework.UI.Threading;
 using System;
 using System.Drawing;
-using Terry;
+using static nanoFramework.Diagnostics.nanoFrameworkDiagnostics;
 
-namespace GraphicsDiagnostics
+namespace nanoFramework.Diagnostics
 {
-    public sealed class RandomDrawLine : Panel, IDiagnosticTest
+    [Diagnostic("Random Lines", 3)]
+    public sealed class RandomDrawLine : Canvas, IDiagnosticTest
     {
         private const int AccumulatedLineCount = 100;
         private const int MaximumLineThickness = 25;

@@ -1,14 +1,15 @@
-using GraphicsDiagnostics;
 using nanoFramework.Presentation;
 using nanoFramework.Presentation.Controls;
 using nanoFramework.UI;
 using nanoFramework.Visualisations;
 using System;
 using System.Drawing;
+using static nanoFramework.Diagnostics.nanoFrameworkDiagnostics;
 
-namespace Terry
+namespace nanoFramework.Diagnostics
 {
-    internal sealed class StatusIndicatorsTest : Canvas, IDiagnosticTest
+    [Diagnostic("Status Indicators", 24)]
+    public sealed class StatusIndicatorsTest : Canvas, IDiagnosticTest
     {
         private const int Columns = 6;
         private const int Rows = 3;
@@ -28,7 +29,7 @@ namespace Terry
         // Constructor
         // ------------------------------------------------------------
 
-        public StatusIndicatorsTest(int width, int height)
+        public StatusIndicatorsTest(int screenLeft,int width, int height)
         {
             Width = width;
             Height = height;

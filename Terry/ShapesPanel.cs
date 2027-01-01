@@ -5,11 +5,12 @@ using nanoFramework.UI;
 using nanoFramework.UI.Threading;
 using System;
 using System.Drawing;
-using Terry;
+using static nanoFramework.Diagnostics.nanoFrameworkDiagnostics;
 
-namespace GraphicsDiagnostics
+namespace nanoFramework.Diagnostics
 {
-    public sealed class ShapesPanel : Panel, IDiagnosticTest
+    [Diagnostic("Shapes", 6)]
+    public sealed class ShapesPanel : Canvas, IDiagnosticTest
     {
         private const int AccumulatedShapeCount = 100;
         private const int HeaderHeight = 84;

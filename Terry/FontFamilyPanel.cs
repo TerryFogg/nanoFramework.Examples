@@ -3,10 +3,11 @@ using nanoFramework.Presentation.Controls;
 using nanoFramework.Presentation.Media;
 using nanoFramework.UI;
 using System.Drawing;
-using Terry;
+using static nanoFramework.Diagnostics.nanoFrameworkDiagnostics;
 
-namespace GraphicsDiagnostics
+namespace nanoFramework.Diagnostics
 {
+    [Diagnostic("Font Families", 25)]
     public sealed class FontFamilyPanel : Canvas, IDiagnosticTest
     {
         private const int HeaderHeight = 84;

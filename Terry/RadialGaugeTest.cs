@@ -1,5 +1,4 @@
-﻿using GraphicsDiagnostics;
-using nanoFramework.Presentation;
+﻿using nanoFramework.Presentation;
 using nanoFramework.Presentation.Controls;
 using nanoFramework.UI;
 using nanoFramework.UI.Threading;
@@ -7,10 +6,12 @@ using nanoFramework.Visualisations;
 using System;
 using System.Drawing;
 using System.Threading;
+using static nanoFramework.Diagnostics.nanoFrameworkDiagnostics;
 
-namespace Terry
+namespace nanoFramework.Diagnostics
 {
-    internal sealed class RadialGaugeTest : Canvas, IDiagnosticTest
+    [Diagnostic("Radial Gauge", 14)]
+    public sealed class RadialGaugeTest : Canvas, IDiagnosticTest
     {
         private const int UpdateIntervalMs = 100;
         private const int Columns = 2;
@@ -27,7 +28,7 @@ namespace Terry
         private bool _running;
         private bool _queued;
 
-        public RadialGaugeTest(int width, int height)
+        public RadialGaugeTest(int screenLeft,int width, int height)
         {
             Width = width;
             Height = height;

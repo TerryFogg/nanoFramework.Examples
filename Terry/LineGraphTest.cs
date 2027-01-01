@@ -1,5 +1,4 @@
-﻿using GraphicsDiagnostics;
-using nanoFramework.Presentation;
+﻿using nanoFramework.Presentation;
 using nanoFramework.Presentation.Controls;
 using nanoFramework.UI;
 using nanoFramework.UI.Threading;
@@ -7,11 +6,13 @@ using nanoFramework.Visualisations;
 using System;
 using System.Drawing;
 using System.Threading;
+using static nanoFramework.Diagnostics.nanoFrameworkDiagnostics;
 
 
-namespace Terry
+namespace nanoFramework.Diagnostics
 {
-    internal sealed class LineGraphTest : Canvas, IDiagnosticTest
+    [Diagnostic("Line Graph", 12)]
+    public sealed class LineGraphTest : Canvas, IDiagnosticTest
     {
         private const int TestIntervalMs = 1500;
 
@@ -27,13 +28,13 @@ namespace Terry
 
         private readonly DataPoint[][] _testData;
 
-        public LineGraphTest(int width, int height)
+        public LineGraphTest(int screenLeft, int panelWidth, int panelHeight)
         {
-            _panelWidth = width;
-            _panelHeight = height;
+            _panelWidth = panelWidth;
+            _panelHeight = panelHeight;
 
-            Width = width;
-            Height = height;
+            Width = panelWidth;
+            Height = panelHeight;
 
             Visibility = Visibility.Collapsed;
 
@@ -41,8 +42,8 @@ namespace Terry
 
             _graph = new LineGraph
             {
-                Width = width - 20,
-                Height = height - 40,
+                Width = panelWidth - 20,
+                Height = panelHeight - 40,
 
                 Title = "LineGraph - Static Test",
                 ShowTitle = true,

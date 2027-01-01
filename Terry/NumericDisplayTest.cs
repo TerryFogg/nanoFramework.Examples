@@ -1,18 +1,17 @@
-﻿using System;
-using System.Drawing;
-using System.Threading;
-
-using nanoFramework.Presentation;
+﻿using nanoFramework.Presentation;
 using nanoFramework.Presentation.Controls;
 using nanoFramework.Presentation.Media;
 using nanoFramework.UI;
 using nanoFramework.UI.Threading;
-
 using nanoFramework.Visualisations;
-using Terry;
+using System;
+using System.Drawing;
+using System.Threading;
+using static nanoFramework.Diagnostics.nanoFrameworkDiagnostics;
 
-namespace GraphicsDiagnostics
+namespace nanoFramework.Diagnostics
 {
+    [Diagnostic("Numeric Display", 27)]
     public sealed class NumericDisplayTest : Canvas, IDiagnosticTest
     {
         // ----------------------------------------------------

@@ -1,14 +1,14 @@
-﻿using GraphicsDiagnostics;
-using nanoFramework.Presentation;
+﻿using nanoFramework.Presentation;
 using nanoFramework.Presentation.Controls;
-using nanoFramework.UI;
 using nanoFramework.Visualisations;
 using System;
 using System.Drawing;
+using static nanoFramework.Diagnostics.nanoFrameworkDiagnostics;
 
-namespace Terry
+namespace nanoFramework.Diagnostics
 {
-    internal sealed class RadialDialTest : Canvas, IDiagnosticTest
+    [Diagnostic("Radial Dials", 18)]
+    public sealed class RadialDialTest : Canvas, IDiagnosticTest
     {
         private const int DialCount = 4;
         private const int Columns = 2;
@@ -21,7 +21,7 @@ namespace Terry
 
         private bool _running;
 
-        public RadialDialTest(int width, int height)
+        public RadialDialTest(int screenLeft,int width, int height)
         {
             Width = width;
             Height = height;

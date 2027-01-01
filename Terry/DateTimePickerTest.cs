@@ -1,13 +1,15 @@
-using GraphicsDiagnostics;
 using nanoFramework.Presentation;
 using nanoFramework.Presentation.Controls;
 using nanoFramework.UI;
 using nanoFramework.Visualisations;
 using System;
+using static nanoFramework.Diagnostics.nanoFrameworkDiagnostics;
 
-namespace Terry
+namespace nanoFramework.Diagnostics
 {
-    internal sealed class DateTimePickerTest : Canvas, IDiagnosticTest
+    [Diagnostic("Date Picker", 19)]
+    public sealed class DateTimePickerTest : Canvas, IDiagnosticTest
+
     {
         private const int Margin = 4;
         private const int Spacing = 6;
@@ -32,7 +34,7 @@ namespace Terry
         // Construction
         // --------------------------------------------------------
 
-        public DateTimePickerTest(int width, int height)
+        public DateTimePickerTest(int screenLeft,int width, int height)
         {
             Width = width;
             Height = height;

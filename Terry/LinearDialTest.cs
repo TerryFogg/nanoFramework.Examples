@@ -1,21 +1,22 @@
-﻿using GraphicsDiagnostics;
-using nanoFramework.Presentation;
+﻿using nanoFramework.Presentation;
 using nanoFramework.Presentation.Controls;
 using nanoFramework.UI;
 using nanoFramework.Visualisations;
 using System;
 using System.Drawing;
+using static nanoFramework.Diagnostics.nanoFrameworkDiagnostics;
 
-namespace Terry
+namespace nanoFramework.Diagnostics
 {
-    internal sealed class LinearDialTest : Canvas, IDiagnosticTest
+    [Diagnostic("Linear Dials", 17)]
+    public sealed class LinearDialTest : Canvas, IDiagnosticTest
     {
         private readonly LinearDial _horizontalDial;
         private readonly LinearDial _verticalDial;
 
         private bool _running;
 
-        public LinearDialTest(int width, int height)
+        public LinearDialTest(int screenLeft,int width, int height)
         {
             Width = width;
             Height = height;

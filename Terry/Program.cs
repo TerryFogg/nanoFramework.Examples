@@ -1,10 +1,9 @@
 using nanoFramework.Presentation;
 using nanoFramework.UI;
 using nanoFramework.UI.Input;
-using GraphicsDiagnostics;
 using nanoFramework.Diagnostics;
 
-namespace Terry
+namespace nanoFramework.Diagnostics
 {
     public class Program : Application
     {

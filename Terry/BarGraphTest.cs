@@ -1,14 +1,15 @@
-﻿using GraphicsDiagnostics;
-using nanoFramework.Presentation;
+﻿using nanoFramework.Presentation;
 using nanoFramework.Presentation.Controls;
 using nanoFramework.UI;
 using nanoFramework.Visualisations;
 using System;
 using System.Drawing;
+using static nanoFramework.Diagnostics.nanoFrameworkDiagnostics;
 
-namespace Terry
+namespace nanoFramework.Diagnostics
 {
-    internal sealed class BarGraphTest : Canvas, IDiagnosticTest
+    [Diagnostic("Bar Graphs", 22)]
+    public sealed class BarGraphTest : Canvas, IDiagnosticTest
     {
         private const int GraphCount = 3;
         private const int Margin = 12;
@@ -19,7 +20,7 @@ namespace Terry
 
         private bool _running;
 
-        public BarGraphTest(int width, int height)
+        public BarGraphTest(int screenLeft,int width, int height)
         {
             Width = width;
             Height = height;

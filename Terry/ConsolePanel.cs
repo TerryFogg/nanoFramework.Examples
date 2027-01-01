@@ -6,10 +6,11 @@ using nanoFramework.UI.Input;
 using nanoFramework.UI.Threading;
 using System.Drawing;
 using System.Threading;
-using Terry;
+using static nanoFramework.Diagnostics.nanoFrameworkDiagnostics;
 
-namespace GraphicsDiagnostics
+namespace nanoFramework.Diagnostics
 {
+    [Diagnostic("Console", 10)]
     public sealed class ConsolePanel : Canvas, IDiagnosticTest
     {
         private const int HeaderHeight = 84;

@@ -1,4 +1,4 @@
-﻿namespace GraphicsDiagnostics
+﻿namespace nanoFramework.Diagnostics
 {
     public interface IDiagnosticTest
     {

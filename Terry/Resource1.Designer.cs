@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace Terry
+namespace nanoFramework.Diagnostics
 {
     
     internal partial class Resource1

@@ -6,7 +6,7 @@ using nanoFramework.UI.Threading;
 using System;
 using System.Drawing;
 using System.Threading;
-using Terry;
+using static nanoFramework.Diagnostics.nanoFrameworkDiagnostics;
 
 //
 // This sample was adapted from work by Andreoli Carlo who published his original work on CodeProject at this URL
@@ -33,9 +33,10 @@ using Terry;
 // http://www.norfok.com
 //-----------------------------------------------------------
 
-namespace GraphicsDiagnostics
+namespace nanoFramework.Diagnostics
 {
-    public sealed class MatrixRainPanel : UIElement, IDiagnosticTest
+    [Diagnostic("Matrix Rain", 4)]
+    public sealed class MatrixRainPanel : Canvas, IDiagnosticTest
     {
         private const string AvailableLetterChars = "abcdefghijklmnopqrstuvwxyz1234567890";
         private const ushort FadeOpacity = 1;

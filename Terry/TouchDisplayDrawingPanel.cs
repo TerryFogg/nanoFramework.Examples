@@ -4,11 +4,12 @@ using nanoFramework.Presentation.Media;
 using nanoFramework.UI;
 using nanoFramework.UI.Input;
 using System.Drawing;
-using Terry;
+using static nanoFramework.Diagnostics.nanoFrameworkDiagnostics;
 
-namespace GraphicsDiagnostics
+namespace nanoFramework.Diagnostics
 {
-    public sealed class TouchDisplayDrawingPanel : Panel, IDiagnosticTest
+    [Diagnostic("Touch Drawing", 8)]
+    public sealed class TouchDisplayDrawingPanel : Canvas, IDiagnosticTest
     {
         private const int HeaderHeight = 84;
         private const int StatusHeight = 24;

@@ -6,11 +6,12 @@ using nanoFramework.UI.Threading;
 using System;
 using System.Drawing;
 using System.Threading;
-using Terry;
+using static nanoFramework.Diagnostics.nanoFrameworkDiagnostics;
 
-namespace GraphicsDiagnostics
+namespace nanoFramework.Diagnostics
 {
-    public sealed class SetPixelPanel : Panel, IDiagnosticTest
+    [Diagnostic("Set Pixel", 9)]
+    public sealed class SetPixelPanel : Canvas, IDiagnosticTest
     {
         private const int HeaderHeight = 84;
         private const int GroupCount = 80;

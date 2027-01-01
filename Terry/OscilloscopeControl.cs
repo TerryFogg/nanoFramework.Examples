@@ -6,11 +6,13 @@ using nanoFramework.UI.Threading;
 using System;
 using System.Drawing;
 using System.Threading;
-using Terry;
+using static nanoFramework.Diagnostics.nanoFrameworkDiagnostics;
 
-namespace GraphicsDiagnostics
+namespace nanoFramework.Diagnostics
 {
+    [Diagnostic("Oscilloscope", 11)]
     public sealed class OscilloscopeControl : Panel, IDiagnosticTest
+
     {
         // ------------------------------------------------------------
         // Layout and timing

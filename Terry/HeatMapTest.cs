@@ -1,14 +1,15 @@
-using GraphicsDiagnostics;
 using nanoFramework.Presentation;
 using nanoFramework.Presentation.Controls;
 using nanoFramework.UI;
 using nanoFramework.Visualisations;
 using System;
 using System.Drawing;
+using static nanoFramework.Diagnostics.nanoFrameworkDiagnostics;
 
-namespace Terry
+namespace nanoFramework.Diagnostics
 {
-    internal sealed class HeatMapTest : Canvas, IDiagnosticTest
+    [Diagnostic("Heat Maps", 23)]
+    public sealed class HeatMapTest : Canvas, IDiagnosticTest
     {
         private const int MapCount = 3;
         private const int Margin = 12;
@@ -16,7 +17,7 @@ namespace Terry
         private readonly HeatMap[] _maps = new HeatMap[MapCount];
         private bool _running;
 
-        public HeatMapTest(int width, int height)
+        public HeatMapTest(int screenLeft,int width, int height)
         {
             Width = width;
             Height = height;

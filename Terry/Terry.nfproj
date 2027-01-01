@@ -24,12 +24,15 @@
   <ItemGroup>
     <Compile Include="BarGraphTest.cs" />
     <Compile Include="ConsolePanel.cs" />
+    <Compile Include="DiagnosticAttribute.cs" />
+    <Compile Include="DiagnosticRegistry.cs" />
     <Compile Include="DiagnosticSample.cs" />
     <Compile Include="DateTimePickerTest.cs" />
     <Compile Include="DrawOpacitySamples.cs" />
     <Compile Include="FireworksPanel.cs" />
     <Compile Include="FontFamilyPanel.cs" />
     <Compile Include="GradientPanel.cs" />
+    <Compile Include="GradientTest.cs" />
     <Compile Include="HeatMapTest.cs" />
     <Compile Include="IDiagnosticTest.cs" />
     <Compile Include="nanoFrameworkDiagnostics.cs" />
@@ -40,6 +43,7 @@
     <Compile Include="MatrixRainPanel.cs" />
     <Compile Include="NavigationPanel.cs" />
     <Compile Include="NumericDisplayTest.cs" />
+    <Compile Include="OpacityTest.cs" />
     <Compile Include="OscilloscopeControl.cs" />
     <Compile Include="PolygonPanel.cs" />
     <Compile Include="Program.cs" />

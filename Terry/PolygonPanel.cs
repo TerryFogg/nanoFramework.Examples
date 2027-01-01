@@ -4,11 +4,12 @@ using nanoFramework.Presentation.Media;
 using nanoFramework.UI;
 using System;
 using System.Drawing;
-using Terry;
+using static nanoFramework.Diagnostics.nanoFrameworkDiagnostics;
 
-namespace GraphicsDiagnostics
+namespace nanoFramework.Diagnostics
 {
-    public sealed class PolygonPanel : Panel, IDiagnosticTest
+    [Diagnostic("Polygons", 5)]
+    public sealed class PolygonPanel : Canvas, IDiagnosticTest
     {
         private const int PolygonCount = 12;
         private const int FirstSideCount = 3;

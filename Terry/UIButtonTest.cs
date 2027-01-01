@@ -1,15 +1,16 @@
-﻿using GraphicsDiagnostics;
-using nanoFramework.Presentation;
+﻿using nanoFramework.Presentation;
 using nanoFramework.Presentation.Controls;
 using nanoFramework.Presentation.Media;
 using nanoFramework.UI;
 using nanoFramework.Visualisations;
 using System;
 using System.Drawing;
+using static nanoFramework.Diagnostics.nanoFrameworkDiagnostics;
 
-namespace Terry
+namespace nanoFramework.Diagnostics
 {
-    internal sealed class UIButtonTest : Canvas, IDiagnosticTest
+    [Diagnostic("UI Buttons", 15)]
+    public sealed class UIButtonTest : Canvas, IDiagnosticTest
     {
         private const int Columns = 3;
         private const int GalleryRows = 7;
@@ -38,7 +39,7 @@ namespace Terry
         // Construction
         // ------------------------------------------------------------
 
-        public UIButtonTest(int width, int height)
+        public UIButtonTest(int screenLeft,int width, int height)
         {
             _panelWidth = width;
             _panelHeight = height;

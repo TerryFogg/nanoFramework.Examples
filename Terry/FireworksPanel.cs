@@ -6,11 +6,12 @@ using nanoFramework.UI.Threading;
 using System;
 using System.Drawing;
 using System.Threading;
-using Terry;
+using static nanoFramework.Diagnostics.nanoFrameworkDiagnostics;
 
-namespace GraphicsDiagnostics
+namespace nanoFramework.Diagnostics
 {
-    public sealed class FireworksPanel : Panel, IDiagnosticTest
+    [Diagnostic("Fireworks", 7)]
+    public sealed class FireworksPanel : Canvas, IDiagnosticTest
     {
         private const int FireworkCount = 16;
         private const int HeaderHeight = 84;
